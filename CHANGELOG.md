@@ -1,0 +1,1 @@
+# Senstride (SE) Changelog
