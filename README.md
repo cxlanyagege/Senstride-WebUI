@@ -20,6 +20,8 @@ The Redback team consists of the following members:
 │       ├── baxton_persona.png
 │       ├── isabella_persona.jpg
 │       └── micheal_persona.jpg
+│       └── motivational_model.png
+│       └── motivational_model.drawio
 │   ├── pdf/                          # Exported Wiki
 |   ├── workflow-guideline.md
 ├── src/                              # Source code
