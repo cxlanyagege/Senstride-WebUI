@@ -23,5 +23,6 @@ The Redback team consists of the following members:
 ```plaintext
 ├── docs/                # Documentation files
 ├── src/                 # Source code
+├── CHANGELOG.md         # Project updates tracker
 └── README.md
 ```
