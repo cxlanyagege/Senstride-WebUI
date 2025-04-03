@@ -12,17 +12,30 @@ The Redback team consists of the following members:
 - [Zhiman Zhang (Rachael)](https://github.com/Raquuu)
 - [Zeyu Wang (Dennis)](https://github.com/dennnnnnnnnis)
 
+## Repository Structure
+
+```plaintext
+├── docs/                # Documentations
+│   ├── img/             # Images
+│       ├── baxton_persona.png
+│       ├── isabella_persona.jpg
+│       └── micheal_persona.jpg
+│   ├── pdf/             # Exported Wiki
+├── src/                 # Source code
+├── CHANGELOG.md         # Updates tracker
+└── README.md
+```
+
 ## Documentation
 
 - [**Changelog**](./CHANGELOG.md): View the project's update history.
 - [**GitHub Wiki**](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/wiki): Access detailed documentation and guides.
 - [**GitHub Project**](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38): Track project progress and tasks.
 
-## Repository Structure
+## Communication
 
-```plaintext
-├── docs/                # Documentation files
-├── src/                 # Source code
-├── CHANGELOG.md         # Project updates tracker
-└── README.md
-```
+For team communication and collaboration, please use the following resources:
+
+- [**Slack**](https://app.slack.com/client/T08GZN88TU3): Primary platform for team discussions.
+- [**Zoom**](https://lms.unimelb.edu.au/learning-technologies/zoom): For virtual meetings and video conferencing.
+- [**Book a Room on Campus**](https://unimelb.emscloudservice.com/web/Default.aspx): Reserve a room for in-person meetings.
