@@ -15,6 +15,7 @@
 - 1st mentor meeting notes [#21](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/21)
 - 2nd mentor meeting notes [#22](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/22)
 - 3rd mentor meeting notes [#23](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/23)
+- 4th mentor meeting notes [#36](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/36)
 - 1st industry meeting notes [#6](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/6)
 - User stories for user authentication [#11](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/11)
 - User stories for web user [#12](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/12)
