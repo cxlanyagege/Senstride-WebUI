@@ -28,5 +28,5 @@
 - Version control plan [#31](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/31)
 - Motivational model [#26](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/26)
 - Group contract [#27](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/26)
-- Prototype [#19](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/19)
+- Prototype [#19](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/19) [#37](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/37)
 - Sprint 2 Planning [#28](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/28)
