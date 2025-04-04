@@ -24,6 +24,7 @@
 - Personas [#14](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/14) [#17](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/17)
 - Project goal [#29](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/29)
 - Functional requirements [#33](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/33)
+- Non-Functional requirements [#39](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/39)
 - Workflow guidelines [#30](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/30)
 - Version control plan [#31](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/31)
 - Motivational model [#26](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/26)
