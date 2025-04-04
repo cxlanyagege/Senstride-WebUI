@@ -17,13 +17,8 @@ The Redback team consists of the following members:
 ```plaintext
 ├── docs/                             # Documentations
 │   ├── img/                          # Images
-│       ├── baxton_persona.png
-│       ├── isabella_persona.jpg
-│       └── micheal_persona.jpg
-│       └── motivational_model.png
-│       └── motivational_model.drawio
 │   ├── pdf/                          # Exported Wiki
-|   ├── workflow-guideline.md
+|   ├── workflow-guideline.md         # Workflow Guideline (Version Control Plan)
 ├── src/                              # Source code
 ├── CHANGELOG.md                      # Updates tracker
 └── README.md
@@ -32,7 +27,7 @@ The Redback team consists of the following members:
 ## Documentation
 
 - [**Changelog**](./CHANGELOG.md): View the project's update history.
-- [**Workflow & Version Control Guideline**](./docs/workflow-guideline.md): Learn about the team's development workflow.
+- [**Workflow & Version Control**](./docs/workflow-guideline.md): Learn about the team's development workflow.
 - [**GitHub Wiki**](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/wiki): Access detailed documentation and guides.
 - [**GitHub Project**](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38): Track project progress and tasks.
 

@@ -1,4 +1,4 @@
-# Workflow & Version Control Guideline
+# Workflow Guideline (Version Control Plan)
 
 ## Tools
 
