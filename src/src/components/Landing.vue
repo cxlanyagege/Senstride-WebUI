@@ -67,7 +67,7 @@
                     <a class="nav-link text-black" href="/">Sign Up</a>
                 </button>
                 <button type="button" class="btn ms-2" style="background-color: transparent; border: 1px solid black;">
-                    <a class="nav-link text-black" href="/">Log In</a>
+                    <router-link class="nav-link text-black" to="/login">Log In</router-link>
                 </button>
             </div>
         </div>

@@ -136,7 +136,7 @@ input[type="password"] {
 }
 
 .btn-primary:hover {
-  background-color: #fb8c00;
+  background-color:rgb(93, 89, 128);
 }
 
 .links {
