@@ -17,7 +17,7 @@ const selectedKeys = ref(['1']);
         <!-- Sidebar -->
         <a-layout-sider width="220" theme="light">
             <div class="logo-container">
-                <a-avatar :size="100" icon="user">
+                <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }" icon="user">
                     <template #icon><UserOutlined /></template>
                 </a-avatar>
             </div>
@@ -54,6 +54,12 @@ const selectedKeys = ref(['1']);
             <a-layout-content style="margin: 24px 16px 0">
                 <h1 style="margin-bottom: 24px; font-size: 28px">Risk Score: 1-100</h1>
 
+                <a-card title="Details" :bordered="false" style="margin-bottom: 24px;">
+                    <template #extra><a href="#">more</a></template>
+                    <p>card content</p>
+                    <p>card content</p>
+                    <p>card content</p>
+                </a-card>
                 <a-row :gutter="[16, 16]">
                     <a-col :span="12">
                         <a-card :bordered="false" class="dashboard-card"></a-card>
@@ -88,6 +94,6 @@ const selectedKeys = ref(['1']);
 }
 
 :deep(.ant-menu-item-selected) {
-  background-color: #b3b3b3 !important;
+  background-color: #b3b3b3;
 }
 </style>
