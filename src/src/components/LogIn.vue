@@ -1,0 +1,219 @@
+<template>
+    <header class="header fixed-top">
+        <div class="d-flex justify-content-between align-items-centre">
+            <a class="text-decoration-none fs-5 fw-bold text-black" href="/">Senstride</a>
+        </div>
+    </header>
+    <div class="login-container">
+        <div class="login-card">
+            <h2>Log in to My Account</h2>
+
+            <form style="margin-top: 14%">
+            <div class="form-group">
+                <input type="email" placeholder="Account Numebr/Email Address" required>
+            </div>
+
+            <div class="form-group password-group">
+                <input type="password" placeholder="Password" required>
+                <span class="toggle-password">👁️‍🗨️</span>
+            </div>
+
+            <div class="form-check">
+                <input type="checkbox" id="remember">
+                <label for="remember">Remember me</label>
+            </div>
+
+            <button type="submit" class="btn-primary">Log in</button>
+
+            <div class="links">
+                <a href="#">Forgot my password</a>
+                <a href="#">Forgot my email</a>
+            </div>
+
+            <p class="bottom-text" style="margin-top:5%; color: #adadad;">
+                Don't have an account? <a href="#">Register now</a>
+            </p>
+            </form>
+        </div>
+    </div>
+
+
+</template>
+  
+<script scoped>
+export default {
+    name: 'Login',
+
+}
+</script>
+<style>
+.header{
+    position:relative;
+    height: 5vh;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f1f1f1;
+}
+
+.login-container {
+  position:relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 95vh;
+  background-color: #eaeaea;
+}
+
+.login-card {
+  background-color: white;
+  border-radius: 12px;
+  width: 35%;
+  height: 70%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  padding: 4%
+}
+
+.login-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  position: relative;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.password-group {
+  display: flex;
+  align-items: center;
+}
+
+.password-group input {
+  padding-right: 40px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #666;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.form-check input {
+  margin-right: 10px;
+  accent-color: orange;
+}
+
+.btn-primary {
+  background-color: #ffa726;
+  color: white;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-primary:hover {
+  background-color:rgb(93, 89, 128);
+}
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  margin-top: 15px;
+}
+
+.links a {
+  color: #333;
+  text-decoration: underline;
+}
+
+.divider {
+  text-align: center;
+  margin: 30px 0;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  background: #ccc;
+  position: absolute;
+  top: 50%;
+  width: 45%;
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.divider span {
+  background: white;
+  padding: 0 10px;
+  color: #777;
+}
+
+.btn-secondary {
+  padding: 12px;
+  width: 100%;
+  border-radius: 30px;
+  font-size: 1rem;
+  background: transparent;
+  border: 1px solid orange;
+  color: orange;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: orange;
+  color: white;
+}
+
+.note {
+  font-size: 0.85rem;
+  color: #555;
+  text-align: center;
+  margin: 15px 0;
+}
+
+.bottom-text {
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.bottom-text a {
+  color: #adadad;
+  text-decoration: underline;
+}
+
+
+</style>
