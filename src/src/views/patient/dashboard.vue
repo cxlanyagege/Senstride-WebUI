@@ -13,6 +13,10 @@ import graph1 from '@/components/graph1.vue';
 import graph2 from '@/components/graph2.vue';
 
 const selectedKeys = ref(['1']);
+
+function showProfile() {
+    selectedKeys.value = ['6'];
+}
 </script>
 
 <template>
@@ -48,7 +52,7 @@ const selectedKeys = ref(['1']);
                     <AreaChartOutlined />
                     <span>Chart 4</span>
                 </a-menu-item>
-                <a-menu-item key="6">
+                <a-menu-item key="6" @click="showProfile">
                     <UserOutlined />
                     <span>Profile</span>
                 </a-menu-item>
@@ -58,50 +62,66 @@ const selectedKeys = ref(['1']);
         <!-- Main Content -->
         <a-layout>
             <a-layout-content style="margin: 24px 16px 0">
-                <h1 style="margin-bottom: 24px; font-size: 28px">Risk Score: 1-100</h1>
+                <template v-if="selectedKeys[0] === '6'">
+                    <h1 style="margin-bottom: 24px; font-size: 28px">Profile</h1>
+                    <a-card :bordered="false" style="margin-bottom: 24px;">
+                        <p><strong>Full Name:</strong> Isabella</p>
+                        <p><strong>Role/Occupation:</strong> Retired; Grandma</p>
+                        <p><strong>Age Group:</strong> 60+</p>
+                        <p><strong>Location:</strong> Melbourne, Australia, Boxhill</p>
+                        <p><strong>Tech Proficiency:</strong> Low</p>
+                        <p><strong>Preferred Communication Channels:</strong> Email</p>
+                        <p><strong>Information Sources:</strong> News Sites, Blogs</p>
+                        <p><strong>Common Tools & Technologies Used:</strong> None</p>
+                    </a-card>
+                    <a-button type="primary" style="position: fixed; bottom: 16px; right: 16px;">Log out</a-button>
+                </template>
+                <template v-else>
+                    <h1 style="margin-bottom: 24px; font-size: 28px">Risk Score: 1-100</h1>
 
-                <a-card :bordered="false" style="margin-bottom: 24px;">
-                    <template #title>
-                        <div class="card-title">
-                            <warning-outlined />
-                            <span>Warnings</span>
-                        </div>
-                    </template>
-                    <p>Item in walkway: (photo/image)</p>
-                    <p>Stability on uneven ground deteriorating: 10</p>
-                    <p>Near miss: 7:21 AM, 22/3/2025 (Wet floor, bathroom)</p>
-                    <p>Near miss: 8:27 PM, 1/4/2025 (Clutter, hallway)</p>
-                </a-card>
-                <a-row :gutter="[16, 16]">
-                    <a-col :span="12">
-                        <a-card :bordered="false" class="dashboard-card">
-                            <template #title>
-                                <div class="card-title">
-                                    <BarChartOutlined />
-                                    <span>Stability - Straight Walking</span>
-                                </div>
-                            </template>
-                            <graph1 />
-                        </a-card>
-                    </a-col>
-                    <a-col :span="12">
-                        <a-card :bordered="false" class="dashboard-card">
-                            <template #title>
-                                <div class="card-title">
-                                    <LineChartOutlined />
-                                    <span>Stability - Uneven Ground</span>
-                                </div>
-                            </template>
-                            <graph2 />
-                        </a-card>
-                    </a-col>
-                    <a-col :span="12">
-                        <a-card :bordered="false" class="dashboard-card"></a-card>
-                    </a-col>
-                    <a-col :span="12">
-                        <a-card :bordered="false" class="dashboard-card"></a-card>
-                    </a-col>
-                </a-row>
+                    <a-card :bordered="false" style="margin-bottom: 24px;">
+                        <template #title>
+                            <div class="card-title">
+                                <warning-outlined />
+                                <span>Warnings</span>
+                            </div>
+                        </template>
+                        <p>Item in walkway: (photo/image)</p>
+                        <p>Stability on uneven ground deteriorating: 10</p>
+                        <p>Near miss: 7:21 AM, 22/3/2025 (Wet floor, bathroom)</p>
+                        <p>Near miss: 8:27 PM, 1/4/2025 (Clutter, hallway)</p>
+                    </a-card>
+                    <a-row :gutter="[16, 16]">
+                        <a-col :span="12">
+                            <a-card :bordered="false" class="dashboard-card">
+                                <template #title>
+                                    <div class="card-title">
+                                        <BarChartOutlined />
+                                        <span>Stability - Straight Walking</span>
+                                    </div>
+                                </template>
+                                <graph1 />
+                            </a-card>
+                        </a-col>
+                        <a-col :span="12">
+                            <a-card :bordered="false" class="dashboard-card">
+                                <template #title>
+                                    <div class="card-title">
+                                        <LineChartOutlined />
+                                        <span>Stability - Uneven Ground</span>
+                                    </div>
+                                </template>
+                                <graph2 />
+                            </a-card>
+                        </a-col>
+                        <a-col :span="12">
+                            <a-card :bordered="false" class="dashboard-card"></a-card>
+                        </a-col>
+                        <a-col :span="12">
+                            <a-card :bordered="false" class="dashboard-card"></a-card>
+                        </a-col>
+                    </a-row>
+                </template>
             </a-layout-content>
         </a-layout>
     </a-layout>
