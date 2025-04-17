@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { 
     UserOutlined, 
@@ -12,10 +12,12 @@ import {
 } from '@ant-design/icons-vue';
 import graph1 from '@/components/graph1.vue';
 import graph2 from '@/components/graph2.vue';
+import { getUserProfile } from '@/api/mockUser';
 
 const selectedKeys = ref(['1']);
 const showLogoutModal = ref(false);
 const router = useRouter();
+const userProfile = ref(null);
 
 function showProfile() {
     selectedKeys.value = ['6'];
@@ -29,6 +31,12 @@ function confirmLogout() {
     showLogoutModal.value = false;
     router.push('/');
 }
+
+// Get user profile data
+onMounted(async () => {
+  userProfile.value = await getUserProfile();
+});
+
 </script>
 
 <template>
@@ -76,15 +84,15 @@ function confirmLogout() {
             <a-layout-content style="margin: 24px 16px 0">
                 <template v-if="selectedKeys[0] === '6'">
                     <h1 style="margin-bottom: 24px; font-size: 28px">Profile</h1>
-                    <a-card :bordered="false" style="margin-bottom: 24px;">
-                        <p><strong>Full Name:</strong> Isabella</p>
-                        <p><strong>Role/Occupation:</strong> Retired; Grandma</p>
-                        <p><strong>Age Group:</strong> 60+</p>
-                        <p><strong>Location:</strong> Melbourne, Australia, Boxhill</p>
-                        <p><strong>Tech Proficiency:</strong> Low</p>
-                        <p><strong>Preferred Communication Channels:</strong> Email</p>
-                        <p><strong>Information Sources:</strong> News Sites, Blogs</p>
-                        <p><strong>Common Tools & Technologies Used:</strong> None</p>
+                    <a-card v-if="userProfile" :bordered="false" style="margin-bottom: 24px;">
+                        <p><strong>Full Name:</strong> {{ userProfile.fullName }}</p>
+                        <p><strong>Role/Occupation:</strong> {{ userProfile.role }}</p>
+                        <p><strong>Age Group:</strong> {{ userProfile.ageGroup }}</p>
+                        <p><strong>Location:</strong> {{ userProfile.location }}</p>
+                        <p><strong>Tech Proficiency:</strong> {{ userProfile.techProficiency }}</p>
+                        <p><strong>Preferred Communication Channels:</strong> {{ userProfile.preferredCommunication }}</p>
+                        <p><strong>Information Sources:</strong> {{ userProfile.informationSources }}</p>
+                        <p><strong>Common Tools & Technologies Used:</strong> {{ userProfile.toolsUsed }}</p>
                     </a-card>
                     <a-button type="primary" style="position: fixed; bottom: 16px; right: 16px;" @click="handleLogout">Log out</a-button>
                 </template>
