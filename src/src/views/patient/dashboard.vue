@@ -84,16 +84,56 @@ onMounted(async () => {
             <a-layout-content style="margin: 24px 16px 0">
                 <template v-if="selectedKeys[0] === '6'">
                     <h1 style="margin-bottom: 24px; font-size: 28px">Profile</h1>
-                    <a-card v-if="userProfile" :bordered="false" style="margin-bottom: 24px;">
-                        <p><strong>Full Name:</strong> {{ userProfile.fullName }}</p>
-                        <p><strong>Role/Occupation:</strong> {{ userProfile.role }}</p>
-                        <p><strong>Age Group:</strong> {{ userProfile.ageGroup }}</p>
-                        <p><strong>Location:</strong> {{ userProfile.location }}</p>
-                        <p><strong>Tech Proficiency:</strong> {{ userProfile.techProficiency }}</p>
-                        <p><strong>Preferred Communication Channels:</strong> {{ userProfile.preferredCommunication }}</p>
-                        <p><strong>Information Sources:</strong> {{ userProfile.informationSources }}</p>
-                        <p><strong>Common Tools & Technologies Used:</strong> {{ userProfile.toolsUsed }}</p>
-                    </a-card>
+                    <a-row gutter="16">
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card full-name" style="margin-bottom: 24px;">
+                                <h3>Full Name</h3>
+                                <p>{{ userProfile.fullName }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card role" style="margin-bottom: 24px;">
+                                <h3>Role/Occupation</h3>
+                                <p>{{ userProfile.role }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card age-group" style="margin-bottom: 24px;">
+                                <h3>Age Group</h3>
+                                <p>{{ userProfile.ageGroup }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card location" style="margin-bottom: 24px;">
+                                <h3>Location</h3>
+                                <p>{{ userProfile.location }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card tech-proficiency" style="margin-bottom: 24px;">
+                                <h3>Tech Proficiency</h3>
+                                <p>{{ userProfile.techProficiency }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card pref-communication" style="margin-bottom: 24px;">                                
+                                <h3>Preferred Communication Channels</h3>
+                                <p>{{ userProfile.preferredCommunication }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card info-sources" style="margin-bottom: 24px;">                                
+                                <h3>Information Sources</h3>
+                                <p>{{ userProfile.informationSources }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card tools-used" style="margin-bottom: 24px;">                                
+                                <h3>Common Tools & Technologies Used</h3>
+                                <p>{{ userProfile.toolsUsed }}</p>
+                            </a-card>
+                        </a-col>
+                    </a-row>
                     <a-button type="primary" style="position: fixed; bottom: 16px; right: 16px;" @click="handleLogout">Log out</a-button>
                 </template>
                 <template v-else>
@@ -190,5 +230,55 @@ onMounted(async () => {
 
 :deep(.ant-menu-item-selected) {
   background-color: #b3b3b3;
+}
+
+.profile-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-card::after {
+  content: '';
+  position: absolute;
+  bottom: 16px; /* 调整距离底部的距离 */
+  right: 16px; /* 调整距离右侧的距离 */
+  width: 40px; /* 图标宽度 */
+  height: 40px; /* 图标高度 */
+  background-size: contain; /* 确保图标按比例缩放 */
+  background-repeat: no-repeat;
+  opacity: 0.5; /* 设置图标透明度 */
+  pointer-events: none; /* 确保图标不会影响交互 */
+}
+
+.profile-card.full-name::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.role::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.age-group::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.location::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.tech-proficiency::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.pref-communication::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.info-sources::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.tools-used::after {
+  background-image: url('@/assets/full_name.svg');
 }
 </style>
