@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
 import { 
     UserOutlined, 
     HomeOutlined, 
@@ -13,9 +14,20 @@ import graph1 from '@/components/graph1.vue';
 import graph2 from '@/components/graph2.vue';
 
 const selectedKeys = ref(['1']);
+const showLogoutModal = ref(false);
+const router = useRouter();
 
 function showProfile() {
     selectedKeys.value = ['6'];
+}
+
+function handleLogout() {
+    showLogoutModal.value = true;
+}
+
+function confirmLogout() {
+    showLogoutModal.value = false;
+    router.push('/');
 }
 </script>
 
@@ -74,7 +86,7 @@ function showProfile() {
                         <p><strong>Information Sources:</strong> News Sites, Blogs</p>
                         <p><strong>Common Tools & Technologies Used:</strong> None</p>
                     </a-card>
-                    <a-button type="primary" style="position: fixed; bottom: 16px; right: 16px;">Log out</a-button>
+                    <a-button type="primary" style="position: fixed; bottom: 16px; right: 16px;" @click="handleLogout">Log out</a-button>
                 </template>
                 <template v-else>
                     <h1 style="margin-bottom: 24px; font-size: 28px">Risk Score: 1-100</h1>
@@ -125,6 +137,10 @@ function showProfile() {
             </a-layout-content>
         </a-layout>
     </a-layout>
+
+    <a-modal v-model:open="showLogoutModal" title="Confirm Logout" @ok="confirmLogout" @cancel="() => showLogoutModal.value = false">
+        <p>Are you sure you want to log out?</p>
+    </a-modal>
 </template>
 
 <style scoped>
