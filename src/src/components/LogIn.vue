@@ -1,21 +1,20 @@
 <template>
-    <header class="header fixed-top">
+    <div style="height:6vh;background-color: white;padding-top: 0.5rem;padding-left: 1rem;">
         <div class="d-flex justify-content-between align-items-centre">
             <a class="text-decoration-none fs-5 fw-bold text-black" href="/">Senstride</a>
         </div>
-    </header>
+    </div>
     <div class="login-container">
         <div class="login-card">
-            <h2>Log in to My Account</h2>
+            <h2>Log in</h2>
 
-            <form style="margin-top: 14%">
+            <form style="margin-top:15%;">
             <div class="form-group">
                 <input type="email" placeholder="Account Numebr/Email Address" required>
             </div>
 
             <div class="form-group password-group">
                 <input type="password" placeholder="Password" required>
-                <span class="toggle-password">👁️‍🗨️</span>
             </div>
 
             <div class="form-check">
@@ -27,7 +26,7 @@
 
             <div class="links">
                 <a href="#">Forgot my password</a>
-                <a href="#">Forgot my email</a>
+                <a href="#">Forgot my account number/email</a>
             </div>
 
             <p class="bottom-text" style="margin-top:5%; color: #adadad;">
@@ -43,8 +42,15 @@
 <script scoped>
 export default {
     name: 'Login',
+    data() {
+      return {
+        showPassword: false,
+      }
+    },
+    
 
 }
+
 </script>
 <style>
 .header{
@@ -66,13 +72,16 @@ body {
   background-color: #eaeaea;
 }
 
+
+
 .login-card {
   background-color: white;
   border-radius: 12px;
-  width: 35%;
+  width: 35vw;
   height: 70%;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  padding: 4%
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  padding: 4%;
+  min-width: 300px;
 }
 
 .login-card h2 {
@@ -120,11 +129,11 @@ input[type="password"] {
 
 .form-check input {
   margin-right: 10px;
-  accent-color: orange;
+  accent-color: rgb(33, 33, 69);
 }
 
 .btn-primary {
-  background-color: #ffa726;
+  background-color: rgb(93, 89, 128);
   color: white;
   padding: 12px;
   width: 100%;
@@ -136,7 +145,7 @@ input[type="password"] {
 }
 
 .btn-primary:hover {
-  background-color:rgb(93, 89, 128);
+  background-color:rgb(135, 131, 179);
 }
 
 .links {
@@ -213,6 +222,15 @@ input[type="password"] {
 .bottom-text a {
   color: #adadad;
   text-decoration: underline;
+}
+
+@media(max-width: 800px){
+
+}
+
+@media(min-width:801px){
+
+
 }
 
 
