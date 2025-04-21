@@ -1,4 +1,4 @@
-<style>
+<style scoped>
 .header{
     padding-left: 5vw;
     padding-right: 5vw;
