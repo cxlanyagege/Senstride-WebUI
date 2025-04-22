@@ -12,6 +12,8 @@ import {
 } from '@ant-design/icons-vue';
 import graph1 from '@/components/graph1.vue';
 import graph2 from '@/components/graph2.vue';
+import graph3 from '@/components/graph3.vue';
+import graph4 from '@/components/graph4.vue';
 import { getUserProfile } from '@/api/mockUser';
 
 const selectedKeys = ref(['1']);
@@ -175,10 +177,26 @@ onMounted(async () => {
                             </a-card>
                         </a-col>
                         <a-col :span="12">
-                            <a-card :bordered="false" class="dashboard-card"></a-card>
+                            <a-card :bordered="false" class="dashboard-card">
+                                <template #title>
+                                    <div class="card-title">
+                                        <LineChartOutlined />
+                                        <span>Stability - Wet Environment</span>
+                                    </div>
+                                </template>
+                                <graph3 />
+                            </a-card>
                         </a-col>
                         <a-col :span="12">
-                            <a-card :bordered="false" class="dashboard-card"></a-card>
+                            <a-card :bordered="false" class="dashboard-card">
+                                <template #title>
+                                    <div class="card-title">
+                                        <LineChartOutlined />
+                                        <span>Stability - Stair Climbing</span>
+                                    </div>
+                                </template>
+                                <graph4 />
+                            </a-card>
                         </a-col>
                     </a-row>
                 </template>
