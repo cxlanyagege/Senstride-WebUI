@@ -1,0 +1,150 @@
+<script setup>
+import { ref } from 'vue';
+import { 
+    UserOutlined, 
+    HomeOutlined, 
+    BarChartOutlined,
+    LineChartOutlined,
+    PieChartOutlined, 
+    AreaChartOutlined,
+    WarningOutlined
+} from '@ant-design/icons-vue';
+import graph1 from '@/components/graph1.vue';
+import graph2 from '@/components/graph2.vue';
+
+const selectedKeys = ref(['1']);
+</script>
+
+<template>
+    <a-layout style="min-height: 100vh">
+        <!-- Sidebar -->
+        <a-layout-sider width="220" theme="light">
+            <div class="logo-container">
+                <div class="avatar-container">
+                    <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }" icon="user">
+                        <template #icon><UserOutlined /></template>
+                    </a-avatar>
+                    <div class="username">user haha</div>
+                </div>
+            </div>
+            <a-menu v-model:selectedKeys="selectedKeys" theme="light" mode="inline">
+                <a-menu-item key="1">
+                    <HomeOutlined />
+                    <span>Main</span>
+                </a-menu-item>
+                <a-menu-item key="2">
+                    <BarChartOutlined />
+                    <span>Chart 1</span>
+                </a-menu-item>
+                <a-menu-item key="3">
+                    <LineChartOutlined />
+                    <span>Chart 2</span>
+                </a-menu-item>
+                <a-menu-item key="4">
+                    <PieChartOutlined />
+                    <span>Chart 3</span>
+                </a-menu-item>
+                <a-menu-item key="5">
+                    <AreaChartOutlined />
+                    <span>Chart 4</span>
+                </a-menu-item>
+                <a-menu-item key="6">
+                    <UserOutlined />
+                    <span>Profile</span>
+                </a-menu-item>
+            </a-menu>
+        </a-layout-sider>
+
+        <!-- Main Content -->
+        <a-layout>
+            <a-layout-content style="margin: 24px 16px 0">
+                <h1 style="margin-bottom: 24px; font-size: 28px">Risk Score: 1-100</h1>
+
+                <a-card :bordered="false" style="margin-bottom: 24px;">
+                    <template #title>
+                        <div class="card-title">
+                            <warning-outlined />
+                            <span>Warnings</span>
+                        </div>
+                    </template>
+                    <p>Item in walkway: (photo/image)</p>
+                    <p>Stability on uneven ground deteriorating: 10</p>
+                    <p>Near miss: 7:21 AM, 22/3/2025 (Wet floor, bathroom)</p>
+                    <p>Near miss: 8:27 PM, 1/4/2025 (Clutter, hallway)</p>
+                </a-card>
+                <a-row :gutter="[16, 16]">
+                    <a-col :span="12">
+                        <a-card :bordered="false" class="dashboard-card">
+                            <template #title>
+                                <div class="card-title">
+                                    <BarChartOutlined />
+                                    <span>Stability - Straight Walking</span>
+                                </div>
+                            </template>
+                            <graph1 />
+                        </a-card>
+                    </a-col>
+                    <a-col :span="12">
+                        <a-card :bordered="false" class="dashboard-card">
+                            <template #title>
+                                <div class="card-title">
+                                    <LineChartOutlined />
+                                    <span>Stability - Uneven Ground</span>
+                                </div>
+                            </template>
+                            <graph2 />
+                        </a-card>
+                    </a-col>
+                    <a-col :span="12">
+                        <a-card :bordered="false" class="dashboard-card"></a-card>
+                    </a-col>
+                    <a-col :span="12">
+                        <a-card :bordered="false" class="dashboard-card"></a-card>
+                    </a-col>
+                </a-row>
+            </a-layout-content>
+        </a-layout>
+    </a-layout>
+</template>
+
+<style scoped>
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  background-color: #e6e6e6;
+}
+
+.avatar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.username {
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title span {
+  font-weight: 500;
+}
+
+.dashboard-card {
+  height: 350px;
+  background-color: #e6e6e6;
+}
+
+:deep(.ant-menu-item-selected) {
+  background-color: #b3b3b3;
+}
+</style>
