@@ -1,22 +1,50 @@
 <template>
-    <header class="header fixed-top">
+    <div style="height:6vh;background-color: white;padding-top: 0.5rem;padding-left: 1rem;">
         <div class="d-flex justify-content-between align-items-centre">
             <a class="text-decoration-none fs-5 fw-bold text-black" href="/">Senstride</a>
         </div>
-    </header>
+    </div>
     <div class="login-container">
         <div class="login-card">
-            <h2>Log in to My Account</h2>
+            <h2>Log in</h2>
 
-            <form style="margin-top: 14%">
+            <form>
             <div class="form-group">
                 <input type="email" placeholder="Account Numebr/Email Address" required>
             </div>
 
-            <div class="form-group password-group">
-                <input type="password" placeholder="Password" required>
-                <span class="toggle-password">👁️‍🗨️</span>
-            </div>
+            <div class="form-group password-group" style="position: relative;">
+            <!-- Password input -->
+            <input
+              placeholder="Enter password"
+              :type="showPassword ? 'text' : 'password'"
+              class="input"
+              v-model="password"
+              required
+              style="padding-right: 40px;"
+            />
+
+            <!-- Toggle button -->
+            <button
+              type="button"
+              @click="showPassword = !showPassword"
+              style="
+                position: absolute;
+                top: 50%;
+                right: 10px;
+                transform: translateY(-50%);
+                background: none;
+                border: none;
+                cursor: pointer;
+              "
+            >
+            <img
+                :src="passwordIcon"
+                alt="Toggle visibility"
+                style="width: 20px; height: 20px;"
+              />
+            </button>
+          </div>
 
             <div class="form-check">
                 <input type="checkbox" id="remember">
@@ -26,14 +54,14 @@
             <button type="submit" class="btn-primary">Log in</button>
 
             <div class="links">
-                <a href="#">Forgot my password</a>
-                <a href="#">Forgot my email</a>
+                <a href="/forgotpw">Forgot my password</a>
             </div>
 
             <p class="bottom-text" style="margin-top:5%; color: #adadad;">
                 Don't have an account? <a href="#">Register now</a>
             </p>
             </form>
+            <a class="back" href="/">< Back to homepage</a>
         </div>
     </div>
 
@@ -41,12 +69,32 @@
 </template>
   
 <script scoped>
+import eyeOpen from './icons/visible.png'
+import eyeClosed from './icons/eye.png'
+
 export default {
     name: 'Login',
+    data() {
+    return {
+      showPassword: false,
+      password: null
+    };
+  },
+  computed: {
+    passwordIcon() {
+      return (this.showPassword) ? eyeOpen : eyeClosed;
+    }
+  },
+  methods: {
+    toggleShow() {
+      this.showPassword = !this.showPassword;
+    }
+  }    
 
 }
+
 </script>
-<style>
+<style scoped>
 .header{
     position:relative;
     height: 5vh;
@@ -66,18 +114,20 @@ body {
   background-color: #eaeaea;
 }
 
-.login-card {
-  background-color: white;
-  border-radius: 12px;
-  width: 35%;
-  height: 70%;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  padding: 4%
+.back {
+  font-size: 0.7rem;
+  color: grey;
+
+}
+
+.back:hover{
+  text-decoration: underline;
 }
 
 .login-card h2 {
   font-size: 1.5rem;
-  margin-bottom: 25px;
+  margin-top:0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .form-group {
@@ -86,7 +136,8 @@ body {
 }
 
 input[type="email"],
-input[type="password"] {
+input[type="password"],
+input[type="text"] {
   width: 100%;
   padding: 12px;
   border-radius: 10px;
@@ -120,11 +171,11 @@ input[type="password"] {
 
 .form-check input {
   margin-right: 10px;
-  accent-color: orange;
+  accent-color: rgb(33, 33, 69);
 }
 
 .btn-primary {
-  background-color: #ffa726;
+  background-color: rgb(93, 89, 128);
   color: white;
   padding: 12px;
   width: 100%;
@@ -136,12 +187,12 @@ input[type="password"] {
 }
 
 .btn-primary:hover {
-  background-color:rgb(93, 89, 128);
+  background-color:rgb(135, 131, 179);
 }
 
 .links {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   font-size: 0.7rem;
   margin-top: 15px;
 }
@@ -149,6 +200,10 @@ input[type="password"] {
 .links a {
   color: #333;
   text-decoration: underline;
+}
+
+.links a:hover{
+  color:rgb(135, 131, 179);
 }
 
 .divider {
@@ -181,22 +236,6 @@ input[type="password"] {
   color: #777;
 }
 
-.btn-secondary {
-  padding: 12px;
-  width: 100%;
-  border-radius: 30px;
-  font-size: 1rem;
-  background: transparent;
-  border: 1px solid orange;
-  color: orange;
-  cursor: pointer;
-}
-
-.btn-secondary:hover {
-  background: orange;
-  color: white;
-}
-
 .note {
   font-size: 0.85rem;
   color: #555;
@@ -213,6 +252,45 @@ input[type="password"] {
 .bottom-text a {
   color: #adadad;
   text-decoration: underline;
+}
+
+.bottom-text a:hover{
+  color:rgb(135, 131, 179);
+}
+
+@media(max-width: 800px){
+
+  .login-card {
+    background-color: white;
+    border-radius: 12px;
+    width: 80vw;
+    height: 50%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 4%;
+  }
+
+  form{
+    margin-top:10%;
+  }
+
+}
+
+@media(min-width:801px){
+
+  .login-card {
+    background-color: white;
+    border-radius: 12px;
+    width: 35vw;
+    height: 70%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 4%;
+    min-width: 300px;
+  }
+  
+  form{
+    margin-top:15%;
+  }
+
 }
 
 
