@@ -4,15 +4,16 @@ import Landing from './components/Landing.vue'
 export default {
   name: 'App',
   components: {
-    Landing
+    Landing,
   }
 }
 
 </script>
 
 <template>
-  <Landing />
-
+  <div id="app">
+    <router-view />
+  </div>
 </template>
 
 <style>
