@@ -8,18 +8,15 @@
 
 ## Branching Strategy
 
-- **Main Branch (`main`)**: Always contains production-ready code. Only merge tested and reviewed code here.
-- **Development Branch (`dev`)**:
-  - Used for integrating features and bug fixes before merging into `main`.
-  - All feature branches are merged here first.
-- **Feature Branches (`feature/<name>`)**: Used for developing new features. Create a branch for each feature.
-- **Bugfix Branches (`bugfix/<name>`)**: Used for fixing bugs. Create a branch for each bug fix.
+- **Main Branch (`main`)**: Always contains latest ready-to-use code. Only merge tested and reviewed code here.
+- **Feature Branches (`<dev_name>-<feat_name>`)**: Used for developing new features. Create a branch for each feature.
+- **Bugfix Branches (`bugfix-<bug_name>`)**: Used for fixing bugs. Create a branch for each bug fix.
 
 ### Branch Naming Convention
 
 - Use clear and descriptive names:
-  - `feature/<feature-name>` (e.g., `feature/login-page`)
-  - `bugfix/<bug-name>` (e.g., `bugfix/fix-login-error`)
+  - `<dev_name>-<feat_name>` (e.g., `Xin-landing`)
+  - `bugfix-<bug_name>` (e.g., `bugfix-login-error`)
 
 ## Commit Messages
 
@@ -40,7 +37,7 @@
 
 1. Create a branch for your changes.
 2. Push the branch to the remote repository.
-3. Open a Pull Request (PR) to merge your branch into `dev` or `main`.
+3. Open a Pull Request (PR) to merge your branch into `main`.
 4. Add a clear title and description of the changes.
 5. Assign at least one reviewer.
 6. Ensure all tests pass before requesting a review.
