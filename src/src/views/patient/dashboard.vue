@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { useRouter } from 'vue-router';
 import { 
     UserOutlined, 
@@ -20,6 +20,7 @@ const selectedKeys = ref(['1']);
 const showLogoutModal = ref(false);
 const router = useRouter();
 const userProfile = ref(null);
+const isCollapsed = ref(false); // Sidebar collapsed state
 
 function showProfile() {
     selectedKeys.value = ['6'];
@@ -39,12 +40,59 @@ onMounted(async () => {
   userProfile.value = await getUserProfile();
 });
 
+// Function to handle accessibility button click
+function toggleAccessibility() {
+    console.log('Accessibility button clicked');
+    // TODO
+}
+
+// Function to handle window resize event
+function handleResize() {
+    isCollapsed.value = window.innerWidth <= 768;
+}
+
+onMounted(() => {
+    handleResize();
+    window.addEventListener('resize', handleResize);
+});
+
+onBeforeUnmount(() => {
+    window.removeEventListener('resize', handleResize);
+});
+
+const graphs = [
+    {
+        title: 'Stability - Straight Walking',
+        icon: 'BarChartOutlined',
+        component: graph1,
+    },
+    {
+        title: 'Stability - Uneven Ground',
+        icon: 'LineChartOutlined',
+        component: graph2,
+    },
+    {
+        title: 'Stability - Wet Environment',
+        icon: 'LineChartOutlined',
+        component: graph3,
+    },
+    {
+        title: 'Stability - Stair Climbing',
+        icon: 'LineChartOutlined',
+        component: graph4,
+    },
+];
 </script>
 
 <template>
     <a-layout style="min-height: 100vh">
         <!-- Sidebar -->
-        <a-layout-sider width="220" theme="light">
+        <a-layout-sider 
+            :collapsed="isCollapsed" 
+            collapsible 
+            @collapse="isCollapsed = !isCollapsed" 
+            width="220" 
+            theme="light">
             <div class="logo-container">
                 <div class="avatar-container">
                     <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }" icon="user">
@@ -83,6 +131,15 @@ onMounted(async () => {
 
         <!-- Main Content -->
         <a-layout>
+            <a-layout-header style="background: #fff; padding: 0;">
+                <a-button 
+                    type="text" 
+                    icon="menu" 
+                    class="hamburger-menu" 
+                    @click="isCollapsed = !isCollapsed" 
+                    style="margin-left: 16px; display: none;"
+                />
+            </a-layout-header>
             <a-layout-content style="margin: 24px 16px 0">
                 <template v-if="selectedKeys[0] === '6'">
                     <h1 style="margin-bottom: 24px; font-size: 28px">Profile</h1>
@@ -154,48 +211,15 @@ onMounted(async () => {
                         <p>Near miss: 8:27 PM, 1/4/2025 (Clutter, hallway)</p>
                     </a-card>
                     <a-row :gutter="[16, 16]">
-                        <a-col :span="12">
+                        <a-col :span="24" :md="12" v-for="(graph, index) in graphs" :key="index">
                             <a-card :bordered="false" class="dashboard-card">
                                 <template #title>
                                     <div class="card-title">
-                                        <BarChartOutlined />
-                                        <span>Stability - Straight Walking</span>
+                                        <component :is="graph.icon" />
+                                        <span>{{ graph.title }}</span>
                                     </div>
                                 </template>
-                                <graph1 />
-                            </a-card>
-                        </a-col>
-                        <a-col :span="12">
-                            <a-card :bordered="false" class="dashboard-card">
-                                <template #title>
-                                    <div class="card-title">
-                                        <LineChartOutlined />
-                                        <span>Stability - Uneven Ground</span>
-                                    </div>
-                                </template>
-                                <graph2 />
-                            </a-card>
-                        </a-col>
-                        <a-col :span="12">
-                            <a-card :bordered="false" class="dashboard-card">
-                                <template #title>
-                                    <div class="card-title">
-                                        <LineChartOutlined />
-                                        <span>Stability - Wet Environment</span>
-                                    </div>
-                                </template>
-                                <graph3 />
-                            </a-card>
-                        </a-col>
-                        <a-col :span="12">
-                            <a-card :bordered="false" class="dashboard-card">
-                                <template #title>
-                                    <div class="card-title">
-                                        <LineChartOutlined />
-                                        <span>Stability - Stair Climbing</span>
-                                    </div>
-                                </template>
-                                <graph4 />
+                                <component :is="graph.component" />
                             </a-card>
                         </a-col>
                     </a-row>
@@ -203,6 +227,14 @@ onMounted(async () => {
             </a-layout-content>
         </a-layout>
     </a-layout>
+
+    <a-button 
+        type="primary" 
+        shape="circle" 
+        style="position: fixed; bottom: 80px; right: 16px; z-index: 1000;" 
+        @click="toggleAccessibility">
+        ♿
+    </a-button>
 
     <a-modal v-model:open="showLogoutModal" title="Confirm Logout" @ok="confirmLogout" @cancel="() => showLogoutModal.value = false">
         <p>Are you sure you want to log out?</p>
@@ -298,5 +330,15 @@ onMounted(async () => {
 
 .profile-card.tools-used::after {
   background-image: url('@/assets/full_name.svg');
+}
+
+.hamburger-menu {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .hamburger-menu {
+        display: inline-block;
+    }
 }
 </style>
