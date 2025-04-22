@@ -1,5 +1,6 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
 import { 
     UserOutlined, 
     HomeOutlined, 
@@ -11,8 +12,31 @@ import {
 } from '@ant-design/icons-vue';
 import graph1 from '@/components/graph1.vue';
 import graph2 from '@/components/graph2.vue';
+import { getUserProfile } from '@/api/mockUser';
 
 const selectedKeys = ref(['1']);
+const showLogoutModal = ref(false);
+const router = useRouter();
+const userProfile = ref(null);
+
+function showProfile() {
+    selectedKeys.value = ['6'];
+}
+
+function handleLogout() {
+    showLogoutModal.value = true;
+}
+
+function confirmLogout() {
+    showLogoutModal.value = false;
+    router.push('/');
+}
+
+// Get user profile data
+onMounted(async () => {
+  userProfile.value = await getUserProfile();
+});
+
 </script>
 
 <template>
@@ -48,7 +72,7 @@ const selectedKeys = ref(['1']);
                     <AreaChartOutlined />
                     <span>Chart 4</span>
                 </a-menu-item>
-                <a-menu-item key="6">
+                <a-menu-item key="6" @click="showProfile">
                     <UserOutlined />
                     <span>Profile</span>
                 </a-menu-item>
@@ -58,53 +82,113 @@ const selectedKeys = ref(['1']);
         <!-- Main Content -->
         <a-layout>
             <a-layout-content style="margin: 24px 16px 0">
-                <h1 style="margin-bottom: 24px; font-size: 28px">Risk Score: 1-100</h1>
+                <template v-if="selectedKeys[0] === '6'">
+                    <h1 style="margin-bottom: 24px; font-size: 28px">Profile</h1>
+                    <a-row gutter="16">
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card full-name" style="margin-bottom: 24px;">
+                                <h3>Full Name</h3>
+                                <p>{{ userProfile.fullName }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card role" style="margin-bottom: 24px;">
+                                <h3>Role/Occupation</h3>
+                                <p>{{ userProfile.role }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card age-group" style="margin-bottom: 24px;">
+                                <h3>Age Group</h3>
+                                <p>{{ userProfile.ageGroup }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card location" style="margin-bottom: 24px;">
+                                <h3>Location</h3>
+                                <p>{{ userProfile.location }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card tech-proficiency" style="margin-bottom: 24px;">
+                                <h3>Tech Proficiency</h3>
+                                <p>{{ userProfile.techProficiency }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card pref-communication" style="margin-bottom: 24px;">                                
+                                <h3>Preferred Communication Channels</h3>
+                                <p>{{ userProfile.preferredCommunication }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card info-sources" style="margin-bottom: 24px;">                                
+                                <h3>Information Sources</h3>
+                                <p>{{ userProfile.informationSources }}</p>
+                            </a-card>
+                        </a-col>
+                        <a-col :span="8">
+                            <a-card :bordered="false" class="profile-card tools-used" style="margin-bottom: 24px;">                                
+                                <h3>Common Tools & Technologies Used</h3>
+                                <p>{{ userProfile.toolsUsed }}</p>
+                            </a-card>
+                        </a-col>
+                    </a-row>
+                    <a-button type="primary" style="position: fixed; bottom: 16px; right: 16px;" @click="handleLogout">Log out</a-button>
+                </template>
+                <template v-else>
+                    <h1 style="margin-bottom: 24px; font-size: 28px">Risk Score: 1-100</h1>
 
-                <a-card :bordered="false" style="margin-bottom: 24px;">
-                    <template #title>
-                        <div class="card-title">
-                            <warning-outlined />
-                            <span>Warnings</span>
-                        </div>
-                    </template>
-                    <p>Item in walkway: (photo/image)</p>
-                    <p>Stability on uneven ground deteriorating: 10</p>
-                    <p>Near miss: 7:21 AM, 22/3/2025 (Wet floor, bathroom)</p>
-                    <p>Near miss: 8:27 PM, 1/4/2025 (Clutter, hallway)</p>
-                </a-card>
-                <a-row :gutter="[16, 16]">
-                    <a-col :span="12">
-                        <a-card :bordered="false" class="dashboard-card">
-                            <template #title>
-                                <div class="card-title">
-                                    <BarChartOutlined />
-                                    <span>Stability - Straight Walking</span>
-                                </div>
-                            </template>
-                            <graph1 />
-                        </a-card>
-                    </a-col>
-                    <a-col :span="12">
-                        <a-card :bordered="false" class="dashboard-card">
-                            <template #title>
-                                <div class="card-title">
-                                    <LineChartOutlined />
-                                    <span>Stability - Uneven Ground</span>
-                                </div>
-                            </template>
-                            <graph2 />
-                        </a-card>
-                    </a-col>
-                    <a-col :span="12">
-                        <a-card :bordered="false" class="dashboard-card"></a-card>
-                    </a-col>
-                    <a-col :span="12">
-                        <a-card :bordered="false" class="dashboard-card"></a-card>
-                    </a-col>
-                </a-row>
+                    <a-card :bordered="false" style="margin-bottom: 24px;">
+                        <template #title>
+                            <div class="card-title">
+                                <warning-outlined />
+                                <span>Warnings</span>
+                            </div>
+                        </template>
+                        <p>Item in walkway: (photo/image)</p>
+                        <p>Stability on uneven ground deteriorating: 10</p>
+                        <p>Near miss: 7:21 AM, 22/3/2025 (Wet floor, bathroom)</p>
+                        <p>Near miss: 8:27 PM, 1/4/2025 (Clutter, hallway)</p>
+                    </a-card>
+                    <a-row :gutter="[16, 16]">
+                        <a-col :span="12">
+                            <a-card :bordered="false" class="dashboard-card">
+                                <template #title>
+                                    <div class="card-title">
+                                        <BarChartOutlined />
+                                        <span>Stability - Straight Walking</span>
+                                    </div>
+                                </template>
+                                <graph1 />
+                            </a-card>
+                        </a-col>
+                        <a-col :span="12">
+                            <a-card :bordered="false" class="dashboard-card">
+                                <template #title>
+                                    <div class="card-title">
+                                        <LineChartOutlined />
+                                        <span>Stability - Uneven Ground</span>
+                                    </div>
+                                </template>
+                                <graph2 />
+                            </a-card>
+                        </a-col>
+                        <a-col :span="12">
+                            <a-card :bordered="false" class="dashboard-card"></a-card>
+                        </a-col>
+                        <a-col :span="12">
+                            <a-card :bordered="false" class="dashboard-card"></a-card>
+                        </a-col>
+                    </a-row>
+                </template>
             </a-layout-content>
         </a-layout>
     </a-layout>
+
+    <a-modal v-model:open="showLogoutModal" title="Confirm Logout" @ok="confirmLogout" @cancel="() => showLogoutModal.value = false">
+        <p>Are you sure you want to log out?</p>
+    </a-modal>
 </template>
 
 <style scoped>
@@ -146,5 +230,55 @@ const selectedKeys = ref(['1']);
 
 :deep(.ant-menu-item-selected) {
   background-color: #b3b3b3;
+}
+
+.profile-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-card::after {
+  content: '';
+  position: absolute;
+  bottom: 16px; /* 调整距离底部的距离 */
+  right: 16px; /* 调整距离右侧的距离 */
+  width: 40px; /* 图标宽度 */
+  height: 40px; /* 图标高度 */
+  background-size: contain; /* 确保图标按比例缩放 */
+  background-repeat: no-repeat;
+  opacity: 0.5; /* 设置图标透明度 */
+  pointer-events: none; /* 确保图标不会影响交互 */
+}
+
+.profile-card.full-name::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.role::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.age-group::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.location::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.tech-proficiency::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.pref-communication::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.info-sources::after {
+  background-image: url('@/assets/full_name.svg');
+}
+
+.profile-card.tools-used::after {
+  background-image: url('@/assets/full_name.svg');
 }
 </style>
