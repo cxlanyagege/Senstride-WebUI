@@ -17,8 +17,8 @@
 
             </form>
             <div style="display:flex;flex-direction: column; margin-top:1rem;">
-                <a class="back" href="/">< Back to homepage</a>
-                <a class="back" href="/login">< Remembered my password! Resume to Login</a>
+              <router-link class="back" to="/">< Back to homepage</router-link>
+              <router-link class="back" to="/login">< Remembered my password! Resume to Login</router-link>
             </div>
         </div>
     </div>

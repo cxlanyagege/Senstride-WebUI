@@ -54,7 +54,7 @@
             <button type="submit" class="btn-primary">Log in</button>
 
             <div class="links">
-                <a href="/forgotpw">Forgot my password</a>
+              <router-link to="/forgotpw">Forgot my password</router-link>
             </div>
 
             <p class="bottom-text" style="margin-top:5%; color: #adadad;">
@@ -267,6 +267,7 @@ input[type="text"] {
     height: 50%;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     padding: 4%;
+    min-height:450px;
   }
 
   form{
@@ -285,6 +286,7 @@ input[type="text"] {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     padding: 4%;
     min-width: 300px;
+    min-height:450px;
   }
   
   form{
