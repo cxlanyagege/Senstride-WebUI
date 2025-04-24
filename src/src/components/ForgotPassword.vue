@@ -125,6 +125,7 @@ input[type="email"] {
     height: 40%;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     padding: 4%;
+    min-height:350px;
   }
 
   form{
@@ -149,6 +150,7 @@ input[type="email"] {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     padding: 4%;
     min-width: 300px;
+    min-height:350px;
   }
   
   form{
