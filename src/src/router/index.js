@@ -11,6 +11,8 @@ const routes = [
     { path: '/forgotpw', component: ForgotPassword},
     { path: '/test', component: PatientTest },
     { path: '/patient', component: Dashboard },
+    { path: '/',name: 'UserRoleSelect', component: UserRoleSelect},
+    { path: '/userregister/:role?', name: 'UserRegister', component: UserRegister, props: true},
 ]
 
 const router = createRouter({
