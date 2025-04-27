@@ -306,7 +306,7 @@
       </div>
       <p class="back-link">
         Already have an account?
-        <router-link to="/">Back to Role Selection</router-link>
+        <router-link to="/userroleselect">Back to Role Selection</router-link>
       </p>
     </div>
   </div>
@@ -314,9 +314,11 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute} from 'vue-router';
 import backgroundImage from '@/assets/background.jpg';
+import { useRouter } from 'vue-router';
 
+const router = useRouter();
 const route = useRoute();
 const role = ref(route.params.role || '');
 
@@ -410,25 +412,8 @@ const register = () => {
            role.value === 'clinician' ? `Clinic: ${clinicName.value}, Certificate: ${clinicCertificate.value}` :
            `Facility: ${facilityName.value}, Manager: ${accountManager.value}, Contact: ${contact.value}, Address: ${address.value}, Certificate: ${facilityCertificate.value}`));
 
-    // Reset Form
-    name.value = '';
-    gender.value = '';
-    email.value = '';
-    mobile.value = '';
-    password.value = '';
-    confirmPassword.value = '';
-    dateOfBirth.value = '';
-    height.value = '';
-    weight.value = '';
-    referredBy.value = '';
-    clinicName.value = '';
-    clinicCertificate.value = '';
-    facilityName.value = '';
-    accountManager.value = '';
-    contact.value = '';
-    address.value = '';
-    facilityCertificate.value = '';
-    // TODO: Implement actual registration logic (e.g., API call)
+    // Navigate to the log in page after registeration is completed
+    router.push('/login');
   } else {
     alert('Please fill in all required fields.');
   }
