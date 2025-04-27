@@ -233,7 +233,7 @@ footer{
             <a class="text-decoration-none fs-5 fw-bold text-black" href="/">Senstride</a>
             <div style="padding-right:1rem;">
                 <button type="button" class="btn btn-light" style="margin-right:1rem">
-                    <a class="nav-link text-black" href="/">Sign Up</a>
+                    <router-link class="nav-link text-black" to="/userroleselect">Sign Up</router-link>
                 </button>
                 <button type="button" class="btn btn-dark">
                     <router-link class="nav-link text-white" to="/login">Log In</router-link>
