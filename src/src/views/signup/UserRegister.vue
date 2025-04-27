@@ -306,7 +306,7 @@
       </div>
       <p class="back-link">
         Already have an account?
-        <router-link to="/userroleselect">Back to Role Selection</router-link>
+        <router-link to="/login">Back to Log In Page</router-link>
       </p>
     </div>
   </div>
