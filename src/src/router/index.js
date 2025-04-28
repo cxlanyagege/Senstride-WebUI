@@ -1,10 +1,10 @@
-import Landing from '@/components/Landing.vue'
-import Login from '@/components/LogIn.vue'
-import ForgotPassword from '@/components/ForgotPassword.vue'
+import Landing from '@/views/landing/Landing.vue';
+import Login from '@/views/login/LogIn.vue';
+import ForgotPassword from '@/views/login/ForgotPassword.vue';
 import Dashboard from '@/views/patient/dashboard.vue'
 import UserRoleSelect from '@/views/signup/UserRoleSelect.vue';
 import UserRegister from '@/views/signup/UserRegister.vue';
-import { createWebHashHistory, createRouter } from 'vue-router'
+import { createWebHashHistory, createRouter } from 'vue-router';
 
 const routes = [
     { path: '/', component: Landing },
