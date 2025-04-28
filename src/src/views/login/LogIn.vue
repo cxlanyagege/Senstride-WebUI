@@ -58,10 +58,12 @@
             </div>
 
             <p class="bottom-text" style="margin-top:5%; color: #adadad;">
-                Don't have an account? <a href="#">Register now</a>
+                Don't have an account? <router-link to="/userroleselect">Register now</router-link>
             </p>
             </form>
-            <a class="back" href="/">< Back to homepage</a>
+            <div class="back">
+              <router-link to="/" style="color:grey">< Back to homepage</router-link>
+            </div>
         </div>
     </div>
 
