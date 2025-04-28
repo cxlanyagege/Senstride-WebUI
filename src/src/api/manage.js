@@ -1,7 +1,38 @@
 import axios from "axios";
+import { mockRegister, mockLogin } from './mockBackend'; 
 
 // 后端访问的基础地址
 axios.defaults.baseURL = "http://127.0.0.1:5000";
+
+// Add a request interceptor to include the JWT token in the headers
+axios.interceptors.request.use(
+    (config) => {
+        // Retrieve the token from localStorage
+        const token = localStorage.getItem('token');
+        if (token) {
+            // Attach the token to the Authorization header if it exists
+            config.headers['Authorization'] = `Bearer ${token}`;
+        }
+        return config;
+    },
+    (error) => {
+        return Promise.reject(error);
+    }
+);
+
+// You can also handle the token expiration globally, for example:
+axios.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        if (error.response && error.response.status === 401) {
+            // Handle token expiration (e.g., redirect to login page)
+            localStorage.removeItem('token'); // Clear the expired token
+            window.location.href = '/login';  // Redirect to login page
+        }
+        return Promise.reject(error);
+    }
+);
+
 
 export const getAction = (url, params) => {
     return axios({
@@ -12,12 +43,26 @@ export const getAction = (url, params) => {
 }
 
 export const postAction = (url, data) => {
-    return axios({
-        url: url,
-        method: 'post',
-        data
-    })
+    if (url === "/register") {
+        return mockRegister(data);
+    } else if (url === "/login") {
+        return mockLogin(data);
+    } else {
+        return axios({
+            url: url,
+            method: 'post',
+            data
+        });
+    }
 }
+
+// export const postAction = (url, data) => {
+//     return axios({
+//         url: url,
+//         method: 'post',
+//         data
+//     })
+// }
 
 export const putAction = (url, data) => {
     return axios({
