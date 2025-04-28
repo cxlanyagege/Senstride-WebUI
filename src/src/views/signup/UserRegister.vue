@@ -314,9 +314,10 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useRoute} from 'vue-router';
+import { useRoute } from 'vue-router';
 import backgroundImage from '@/assets/background.jpg';
 import { useRouter } from 'vue-router';
+import { postAction } from '@/api/manage.js';
 
 const router = useRouter();
 const route = useRoute();
@@ -353,7 +354,7 @@ const contact = ref('');
 const address = ref('');
 const facilityCertificate = ref('');
 
-const register = () => {
+const register = async () => {
   // Validate Password Match
   if (password.value !== confirmPassword.value) {
     alert('Passwords do not match');
@@ -405,15 +406,33 @@ const register = () => {
       });
     }
 
-    // Simulate Registration (Replace with actual API call)
-    alert(`Registering as ${role.value} with email: ${email.value}\n` +
-          `Gender: ${gender.value}\n` +
-          (role.value === 'user' ? `DOB: ${dateOfBirth.value}, Height: ${height.value}, Weight: ${weight.value}, Referred By: ${referredBy.value || 'N/A'}` :
-           role.value === 'clinician' ? `Clinic: ${clinicName.value}, Certificate: ${clinicCertificate.value}` :
-           `Facility: ${facilityName.value}, Manager: ${accountManager.value}, Contact: ${contact.value}, Address: ${address.value}, Certificate: ${facilityCertificate.value}`));
+try {
+      // Send registration data to backend API
+      const response = await postAction('/register', registrationData);
+      
+      if (response.data.token) {
+        // Save the JWT token to localStorage
+        localStorage.setItem('user-token', response.data.token);
 
-    // Navigate to the log in page after registeration is completed
-    router.push('/login');
+        // Save user info for testing login
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        users.push({ email: registrationData.email, password: registrationData.password });
+        localStorage.setItem('users', JSON.stringify(users));
+        
+        // Optionally, navigate to the login or dashboard page after successful registration
+        router.push('/login');
+        
+        // Optionally, display success message
+        alert('Registration successful! Please log in.');
+
+      } else {
+        alert('Registration failed: No token returned.');
+      }
+    } catch (error) {
+      // Handle registration errors (e.g., duplicate email)
+      console.error(error);
+      alert('Registration failed. Please try again.');
+    }
   } else {
     alert('Please fill in all required fields.');
   }
