@@ -25,6 +25,46 @@ The Redback team consists of the following members:
 └── README.md
 ```
 
+## Setup
+
+[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+
+## Build & Run
+
+To set up and run the project locally, follow these steps:
+
+0. **Go to source directory**
+
+   ```sh
+   cd src/
+   ```
+
+1. **Install Dependencies**
+
+   ```sh
+   npm install
+   ```
+
+2. **Start the Development Server**
+
+   ```sh
+   npm run dev
+   ```
+
+3. **Build for Production**
+
+   ```sh
+   npm run build
+   ```
+
+4. **Preview the Production Build**
+
+   ```sh
+   npm run preview
+   ```
+
+For more details, refer to the [Vite Configuration Reference](https://vite.dev/config/).
+
 ## Documentation
 
 - [**Changelog**](./CHANGELOG.md): View the project's update history.

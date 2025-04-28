@@ -8,9 +8,9 @@
         <div class="login-card">
             <h2>Log in</h2>
 
-            <form>
+            <form @submit.prevent="handleLogin">
             <div class="form-group">
-                <input type="email" placeholder="Account Numebr/Email Address" required>
+              <input type="email" v-model="email" placeholder="Account Number/Email Address" required>
             </div>
 
             <div class="form-group password-group" style="position: relative;">
@@ -58,7 +58,7 @@
             </div>
 
             <p class="bottom-text" style="margin-top:5%; color: #adadad;">
-                Don't have an account? <router-link to="/userroleselect">Register now</router-link>
+              Don't have an account? <a class="back" href="/userroleselect">< Go to Register</a>
             </p>
             </form>
             <div class="back">
@@ -73,13 +73,15 @@
 <script scoped>
 import eyeOpen from '@/components/icons/visible.png'
 import eyeClosed from '@/components/icons/eye.png'
+import { postAction } from '@/api/manage.js'
 
 export default {
     name: 'Login',
     data() {
     return {
       showPassword: false,
-      password: null
+      password: null,
+      email: null
     };
   },
   computed: {
@@ -88,11 +90,28 @@ export default {
     }
   },
   methods: {
-    toggleShow() {
+    toggleShowPassword() {
       this.showPassword = !this.showPassword;
-    }
-  }    
+    },
 
+    async handleLogin() {
+      try {
+        const response = await postAction('/login', {
+          email: this.email,
+          password: this.password,
+        });
+
+        // Store the JWT token in localStorage (or sessionStorage)
+        localStorage.setItem('token', response.data.token);
+
+        // Redirect to a protected page or dashboard after successful login
+        this.$router.push('/patient');
+      } catch (error) {
+        console.error('Login failed:', error);
+        alert('Invalid credentials!');
+      }
+    },
+  },
 }
 
 </script>
