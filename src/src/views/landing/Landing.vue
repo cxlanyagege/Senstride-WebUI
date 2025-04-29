@@ -247,7 +247,7 @@ footer{
         <div class="hero-overlay">
             <h1 class="hero-title">Take control on your life</h1>
             <p class="hero-subtitle">A compelling subtitle</p>
-            <button class="hero-button">Join Us</button>
+            <button class="btn btn-dark"><router-link class="nav-link text-white" to="/userroleselect">Join Us</router-link></button>
         </div>
     </div>
 
