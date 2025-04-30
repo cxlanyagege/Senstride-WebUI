@@ -6,6 +6,10 @@
 - **Repository Hosting**: GitHub
 - **Branching Model**: Git Flow
 
+## GitHub Actions
+
+- **(Deprecated, use GitHub Copilot instead) Automated Code Review**: Automatically run code reviews on PRs using [GPT4o](https://canvas.lms.unimelb.edu.au/courses/210341/external_tools/701) to ensure code quality and adherence to guidelines.
+
 ## Branching Strategy
 
 - **Main Branch (`main`)**: Always contains latest ready-to-use code. Only merge tested and reviewed code here.
@@ -65,12 +69,14 @@
 
 ## Code Review Guidelines
 
-- All PRs must be reviewed by at least one team member.
+- Use GitHub Copilot for all PRs code reviews.
+- All GitHub Copilot reviews should be examined by at least one team member.
 - Reviewers should:
+  - Respond to Copilot's comments and suggestions promptly.
   - Check for code quality and adherence to guidelines.
   - Ensure the changes are well-tested and do not break existing functionality.
   - Provide constructive feedback.
-- [Automated Code Review (GPT4o)](https://canvas.lms.unimelb.edu.au/courses/210341/external_tools/701)
+- For more detailed checklist, refer to [Wiki: Code Review](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/wiki/Code-Review)
 
 ## Testing
 
