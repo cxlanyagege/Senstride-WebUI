@@ -32,7 +32,7 @@
 - Prototype [#19](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/19) [#37](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/37)
 - Sprint 2 Planning [#28](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/28)
 
-## Sprint 5 - May 2, 2025
+## Sprint 2 - May 2, 2025
 
 ### Code
 
