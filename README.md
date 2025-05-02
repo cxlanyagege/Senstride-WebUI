@@ -16,9 +16,9 @@ The Redback team consists of the following members:
 
 ```plaintext
 ├── docs/                             # Documentations
-|   ├── Prototype_validation          # Link to video + note for prototype validation sessions
+|   ├── Demo_video                    # Link to video + note for prototype validation sessions
+│   ├── Export_wiki/                  # Exported Wiki
 │   ├── img/                          # Images
-│   ├── pdf/                          # Exported Wiki
 |   ├── workflow-guideline.md         # Workflow Guideline (Version Control Plan)
 ├── src/                              # Source code
 ├── CHANGELOG.md                      # Updates tracker
