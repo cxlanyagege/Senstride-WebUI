@@ -27,7 +27,8 @@ The Redback team consists of the following members:
 
 ## Setup
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+1. [VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+2. [Node.js](https://nodejs.org/en/download/) (LTS version recommended).
 
 ## Build & Run
 
@@ -79,3 +80,9 @@ For team communication and collaboration, please use the following resources:
 - [**Slack**](https://app.slack.com/client/T08GZN88TU3): Primary platform for team discussions.
 - [**Zoom**](https://lms.unimelb.edu.au/learning-technologies/zoom): For virtual meetings and video conferencing.
 - [**Book a Room on Campus**](https://unimelb.emscloudservice.com/web/Default.aspx): Reserve a room for in-person meetings.
+
+## References
+
+- [**Node.js**](https://nodejs.org/en/)
+- [**Vue 3**](https://vuejs.org/)
+- [**Ant Design**](https://ant.design/)
