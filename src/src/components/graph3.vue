@@ -67,7 +67,7 @@ const chartOptions = {
     x: {
       title: {
         display: true,
-        text: 'Wet Environemnt →',
+        text: 'Wet Environment →',
         font: {
           weight: 'bold'
         }

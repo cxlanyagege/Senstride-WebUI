@@ -10,7 +10,7 @@
             <p>Forgot your password? That's totally fine! Just enter the email address that's linked to your account, we will send you a link to reset your password.</p>
             <form>
             <div class="form-group">
-                <input type="email" placeholder="Account Numebr/Email Address" required>
+                <input type="email" placeholder="Account Number/Email Address" required>
             </div>
 
             <button type="submit" class="btn-primary">Reset Password</button>
