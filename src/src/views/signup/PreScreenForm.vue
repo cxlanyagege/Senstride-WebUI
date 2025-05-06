@@ -1,13 +1,42 @@
 <style scoped>
+.btn-check + .btn {
+  border: 3px solid rgb(93, 89, 128) !important;
+  background-color: white;
+  color: black;
+}
+
 .btn-check:checked + .btn {
-  border-width: 3px !important;
+  border: 2px solid rgb(93, 89, 128) !important; 
+  background-color: rgb(93, 89, 128) !important;
+  color: white !important;
+}
+
+.btn-primary{
+  background: linear-gradient(90deg, #FF0080, #7928CA) !important;
+  border: none;
+
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  opacity: 0.4;
+  z-index: 0;
 }
 
 
 </style>
 
 <template>
-  <div class="container d-flex justify-content-center align-items-center min-vh-100 bg-light">
+  <div class="container d-flex justify-content-center align-items-center min-vh-100 position-relative">
+    <div class="overlay" :style="{ backgroundImage: `url(${backgroundImage})` }"></div>
     <div class="card p-4 shadow" style="max-width: 700px; width: 100%;">
       <h4 class="text-center mb-4">Fall Risk Assessment</h4>
 
@@ -28,7 +57,7 @@
           >
             <input
               type="radio"
-              class="btn-check formbtn"
+              class="btn-check"
               :id="`q${qIndex}o${oIndex}`"
               :name="`question${qIndex}`"
               :value="option.score"
@@ -49,16 +78,18 @@
       </div>
 
       <div class="text-end mt-3">
-        <button class="btn btn-primary" @click="submit">Submit</button>
+        <button class="btn btn-primary" @click="submit">Next</button>
       </div>
     </div>
   </div>
 </template>
 <script scoped>
+import backgroundImage from '@/assets/background.jpg';
 export default {
     name: 'PreScreenForm',
     data() {
     return {
+      backgroundImage: backgroundImage,
       questions: [
         {
           text: "Have you fallen in the past 12 months?",
@@ -87,17 +118,17 @@ export default {
         {
           text: "Are you always caution and aware of the dangers around you?",
           options: [
-            { label: "Good awareness", score: 0 },
-            { label: "To cautious", score: 1 },
+            { label: "Too caution", score: 1 },
+            { label: "Normal", score: 0 },
             { label: "Risky", score: 2 },
           ],
         },
         {
           text: "Do you feel unsteady when standing/walking?",
           options: [
-            { label: "Steadyt", score: 0 },
-            { label: "Minimal unsteadiness", score: 1 },
-            { label: "Severe unsteadiness", score: 2 },
+            { label: "No", score: 0 },
+            { label: "Minimal", score: 1 },
+            { label: "Severe", score: 2 },
           ],
         },
 
@@ -114,7 +145,7 @@ export default {
     },
     submit() {
       const total = this.responses.reduce((sum, score) => sum + Number(score || 0), 0);
-      alert(`Total Risk Score: ${total}`);
+      //alert(`Total Risk Score: ${total}`);
     },
   },
 };
