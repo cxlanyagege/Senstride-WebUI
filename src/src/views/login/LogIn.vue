@@ -1,8 +1,6 @@
 <template>
-    <div style="height:6vh;background-color: white;padding-top: 0.5rem;padding-left: 1rem;">
-        <div class="d-flex justify-content-between align-items-centre">
-            <a class="text-decoration-none fs-5 fw-bold text-black" href="/">Senstride</a>
-        </div>
+    <div>
+      <Banner />
     </div>
     <div class="login-container">
         <div class="login-card">
@@ -74,9 +72,13 @@
 import eyeOpen from '@/components/icons/visible.png'
 import eyeClosed from '@/components/icons/eye.png'
 import { postAction } from '@/api/manage.js'
+import Banner from "@/components/Banner.vue"
 
 export default {
     name: 'Login',
+    components: {
+      Banner,
+    },
     data() {
     return {
       showPassword: false,
