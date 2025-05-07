@@ -215,10 +215,10 @@
 }
 .news-btn {
     color: white;
-    background-color: rgb(93, 89, 128);
+    background-color: #2d6596;
 }
 .news-btn:hover {
-    background-color: rgb(135, 131, 179);
+    background-color: #042f56;
     color: #fff;
 }
 

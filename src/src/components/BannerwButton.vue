@@ -5,6 +5,14 @@
     padding-top: 5vh;
     z-index: 10;
 }
+
+.btn-dark{
+  background-color: #042f56 !important;
+}
+
+.btn-light{
+  background-color: #e4f0f8 !important;
+}
 </style>
 <template>
     <header class="header p-3 position-fixed start-0 top-0 end-0 fixed-top bg-white" style="height: 8vh;">
