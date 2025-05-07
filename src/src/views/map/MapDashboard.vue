@@ -3,6 +3,10 @@
 <template>
 
     <div>
+        <Banner />
+    </div>
+
+    <div>
         <Map />
     </div>
 
@@ -12,11 +16,13 @@
 <script scoped>
 
     import Map from "@/components/Map.vue"
+    import Banner from "@/components/Banner.vue"
 
     export default{
         name: "MapDashboard",
         components: {
             Map,
+            Banner,
         },
     }
 

@@ -1,44 +1,48 @@
-<style>
-
-</style>
+<!-- Map.vue -->
 <template>
-    <div class="d-flex justify-content-center align-items-center" style="height: 100vh">
-    <canvas ref="canvas" width="500" height="700" style="border: 2px solid #ccc;">
-
-    </canvas>
-    </div>
-
+  <LMap
+    :zoom="0"
+    :center="[400, 300]"
+    :crs="crs"
+    :min-zoom="-4"
+    :max-zoom="4"
+    style="height: 100vh; width: 100%;"
+  >
+    <l-image-overlay
+      :url="mapImage"
+      :bounds="imageBounds"
+    />
+    <l-circle-marker
+      v-for="(event, i) in events"
+      :key="i"
+      :lat-lng="[event.y, event.x]"
+      :radius="10"
+      :color="event.type === 'miss' ? 'red' : 'orange'"
+      :fill-opacity="0.5"
+    />
+  </LMap>
 </template>
-<script scoped>
 
-import events from '@/data/events.json';
+<script>
+import { LMap, LImageOverlay, LCircleMarker } from "@vue-leaflet/vue-leaflet";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import events from "@/data/events.json";
+import mapImage from "@/assets/mapdemp.png"; // Import the image
 
 export default {
-
-  name: 'Map',
-  mounted() {
-    this.drawEvents();
+  components: {
+    LMap,
+    LImageOverlay,
+    LCircleMarker,
   },
-  methods: {
-    drawEvents() {
-      const canvas = this.$refs.canvas;
-      const ctx = canvas.getContext('2d');
-
-      events.forEach(event => {
-        const { x, y, type } = event;
-        let color = 'rgba(255, 0, 0, 0.5)'; // default red for "miss"
-
-        if (type === 'near miss') {
-          color = 'rgba(255, 165, 0, 0.5)'; // orange
-        }
-
-        ctx.beginPath();
-        ctx.arc(x, canvas.height - y, 20, 0, Math.PI * 2); // flip Y axis
-        ctx.fillStyle = color;
-        ctx.fill();
-      });
-    }
-  }
+  data() {
+    return {
+      events,
+      mapImage, // Use the imported image
+      imageBounds: [[0, 0], [600, 800]], // Adjust to match image dimensions
+      crs: L.CRS.Simple, // Pixel-based coordinates
+    };
+  },
 };
-
 </script>
