@@ -2,19 +2,27 @@
 .btn-check + .btn {
   border: 3px solid rgb(93, 89, 128) !important;
   background-color: white;
-  color: black;
 }
 
 .btn-check:checked + .btn {
   border: 2px solid rgb(93, 89, 128) !important; 
   background-color: rgb(93, 89, 128) !important;
-  color: white !important;
+}
+
+.circle:hover{
+  border: 3px solid rgb(93, 89, 128) !important;
+  background-color: rgb(135, 133, 160);
+  
 }
 
 .btn-primary{
-  background: linear-gradient(90deg, #FF0080, #7928CA) !important;
+  background: rgb(93, 89, 128) !important;
   border: none;
 
+}
+
+.btn-primary:hover{
+  background-color: rgb(69, 66, 98) !important;
 }
 
 .overlay {
@@ -37,8 +45,8 @@
 <template>
   <div class="container d-flex justify-content-center align-items-center min-vh-100 position-relative">
     <div class="overlay" :style="{ backgroundImage: `url(${backgroundImage})` }"></div>
-    <div class="card p-4 shadow" style="max-width: 700px; width: 100%;">
-      <h4 class="text-center mb-4">Fall Risk Assessment</h4>
+    <div class="card p-4 shadow" style="max-width: 700px; width: 100%; margin: 2rem 0px">
+      <h4 class="text-center mb-4" style="margin-top: 1rem;">Fall Risk Assessment</h4>
 
       <div
         v-for="(question, qIndex) in questions"
@@ -65,7 +73,7 @@
               autocomplete="off"
             />
             <label
-              class="btn rounded-circle d-flex align-items-center justify-content-center"
+              class="btn rounded-circle d-flex align-items-center justify-content-center circle"
               :for="`q${qIndex}o${oIndex}`"
               :class="getCircleClass(qIndex, option.score)"
               style="width: 40px; height: 40px;"
@@ -85,56 +93,13 @@
 </template>
 <script scoped>
 import backgroundImage from '@/assets/background.jpg';
+import questions from '@/data/formquestions.json';
 export default {
     name: 'PreScreenForm',
     data() {
     return {
       backgroundImage: backgroundImage,
-      questions: [
-        {
-          text: "Have you fallen in the past 12 months?",
-          options: [
-            { label: "No fall", score: 0 },
-            { label: "1 fall", score: 1 },
-            { label: "2+ falls", score: 5 },
-          ],
-        },
-        {
-          text: "Do you experience congnitive difficulties? (e.g. forgets limitations, poor judgement)",
-          options: [
-            { label: "No issue", score: 0 },
-            { label: "Sometimes", score: 1 },
-            { label: "Frequently", score: 2 },
-          ],
-        },
-        {
-          text: "Do you experience continence problems?",
-          options: [
-            { label: "None", score: 0 },
-            { label: "Occasional", score: 1 },
-            { label: "Frequent", score: 2 },
-          ],
-        },
-        {
-          text: "Are you always caution and aware of the dangers around you?",
-          options: [
-            { label: "Too caution", score: 1 },
-            { label: "Normal", score: 0 },
-            { label: "Risky", score: 2 },
-          ],
-        },
-        {
-          text: "Do you feel unsteady when standing/walking?",
-          options: [
-            { label: "No", score: 0 },
-            { label: "Minimal", score: 1 },
-            { label: "Severe", score: 2 },
-          ],
-        },
-
-        
-        
-      ],
+      questions,
       responses: [],
     };
   },
