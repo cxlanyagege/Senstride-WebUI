@@ -15,6 +15,9 @@
 
     export default{
         name: "MapDashboard",
+        components: {
+            Map,
+        },
     }
 
 </script>

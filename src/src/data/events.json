@@ -1,0 +1,5 @@
+[
+    { "type": "near miss", "x": 100, "y": 150 },
+    { "type": "miss", "x": 300, "y": 250 },
+    { "type": "near miss", "x": 500, "y": 100 }
+]
