@@ -29,7 +29,7 @@
 
     }
     
-    .intro-rigth{
+    .intro-right{
         margin-top: 3rem;
     }
 

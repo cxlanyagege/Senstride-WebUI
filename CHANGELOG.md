@@ -31,3 +31,26 @@
 - Group contract [#27](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/26)
 - Prototype [#19](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/19) [#37](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/37)
 - Sprint 2 Planning [#28](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/28)
+
+## Sprint 2 - May 2, 2025
+
+### Code
+
+- Landing page [#42](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/issues/42)
+- Login page [#67](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=107436094&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C67) [#68](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=107436158&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C68)
+- Sign up page [#66](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=107435995&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C66) [#69](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=107436227&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C69)
+- Patient dashboard (with stability charts) [#52](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=106844915&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C52) [#53](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=106844964&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C53)
+- User profile [#54](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=106844979&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C54)
+- Adaptable across devices [#58](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=106852883&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C58)
+- Merge all [#59](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=106853064&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C59)
+
+### Documentation
+- 2nd industry meeting notes [#24](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=103857697&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C24)
+- 3nd industry meeting notes [#88](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108724570&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C88)
+- 5nd mentor meeting notes [#44](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=106287434&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C44)
+- 6nd mentor meeting notes [#87](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108724180&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C87)
+- 4nd group meeting notes [#89](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108724891&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C89)
+- 5nd group meeting notes [#90](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108724981&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C90)
+- 6nd group meeting notes [#91](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108725076&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C91)
+- Sprint 3 planning [#92](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108727788&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C92)
+- Demo video [#93](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108801593&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C93)
