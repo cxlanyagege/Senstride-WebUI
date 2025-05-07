@@ -6,6 +6,7 @@ import UserRoleSelect from '@/views/signup/UserRoleSelect.vue';
 import UserRegister from '@/views/signup/UserRegister.vue';
 import PreScreenForm from '@/views/signup/PreScreenForm.vue';
 import { createWebHashHistory, createRouter } from 'vue-router';
+import MapDashboard from '@/views/map/MapDashboard.vue';
 
 const routes = [
     { path: '/', component: Landing },
@@ -13,6 +14,7 @@ const routes = [
     { path: '/forgotpw', component: ForgotPassword},
     { path: '/patient', component: Dashboard },
     { path: '/prescreenform',  component: PreScreenForm},
+    { path: '/mapdashboard', component: MapDashboard},
     { path: '/userroleselect', name: 'UserRoleSelect', component: UserRoleSelect},
     { path: '/userregister/:role?', name: 'UserRegister', component: UserRegister, props: true},
 ]
