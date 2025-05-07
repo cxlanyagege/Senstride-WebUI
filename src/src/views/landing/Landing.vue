@@ -228,19 +228,9 @@ footer{
 
 </style>
 <template>
-    <header class="header p-3 position-fixed start-0 top-0 end-0 fixed-top bg-white" style="height: 8vh;">
-        <div class="d-flex justify-content-between align-items-centre">
-            <a class="text-decoration-none fs-5 fw-bold text-black" href="/">Senstride</a>
-            <div style="padding-right:1rem;">
-                <button type="button" class="btn btn-light" style="margin-right:1rem">
-                    <router-link class="nav-link text-black" to="/userroleselect">Sign Up</router-link>
-                </button>
-                <button type="button" class="btn btn-dark">
-                    <router-link class="nav-link text-white" to="/login">Log In</router-link>
-                </button>
-            </div>
-        </div>
-    </header>
+    
+    <BannerwButton />
+
 
     <div class="hero-section">
         <img class="hero-image" alt="hero image" src="https://plus.unsplash.com/premium_photo-1661573482597-9e5de5964c6d?q=80&w=2342&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
@@ -477,8 +467,13 @@ footer{
 
 </template>
 <script scoped>
+import BannerwButton from '@/components/BannerwButton.vue';
+
 export default {
     name: 'Landing',
+    components: {
+        BannerwButton,
+    },
     data() {
         return {
             youtubeUrl:"https://www.youtube.com/embed/ptfWZs7ZdXE?si=5_69Fjvd0nmtYPx2"
