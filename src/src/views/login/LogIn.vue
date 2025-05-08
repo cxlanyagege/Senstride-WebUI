@@ -226,7 +226,7 @@ input[type="text"] {
 }
 
 .links a:hover{
-  color:rgb(135, 131, 179);
+  color:#042f56;
 }
 
 .divider {
@@ -278,7 +278,7 @@ input[type="text"] {
 }
 
 .bottom-text a:hover{
-  color:rgb(135, 131, 179);
+  color:#042f56;
 }
 
 @media(max-width: 800px){
