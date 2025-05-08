@@ -83,20 +83,20 @@ onBeforeUnmount(() => {
                     <div class="username">user haha</div>
                 </div>
             </div>
-            <a-menu v-model:selectedKeys="selectedKeys" theme="light" mode="inline">
-                <a-menu-item key="1">
+            <a-menu v-model:selectedKeys="selectedKeys" theme="light" mode="inline" class="custom-menu">
+                <a-menu-item key="1" class="custom-menu-item">
                     <HomeOutlined />
                     <span>Main</span>
                 </a-menu-item>
-                <a-menu-item key="2">
+                <a-menu-item key="2" class="custom-menu-item">
                     <WarningOutlined />
                     <span>Incidents</span>
                 </a-menu-item>
-                <a-menu-item key="3" @click="showProfile">
+                <a-menu-item key="3" @click="showProfile" class="custom-menu-item">
                     <UserOutlined />
                     <span>Profile</span>
                 </a-menu-item>
-                <a-menu-item key="4" @click="handleLogoutTab">
+                <a-menu-item key="4" @click="handleLogoutTab" class="custom-menu-item">
                     <LogoutOutlined />
                     <span>Log Out</span>
                 </a-menu-item>
@@ -167,11 +167,20 @@ onBeforeUnmount(() => {
   background-color: #2d6596;
 }
 
+:deep(.custom-menu .ant-menu-item:hover) {
+  background-color: #e4f0f8 !important; /* Light blue hover color */
+  color: #042f56;
+}
+
 :deep(.ant-menu-item-selected) {
-  background-color: #042f56;
+  background-color: #2d6596;
   color: #e4f0f8;
 }
 
+:deep(.custom-menu .ant-menu-item-selected:hover) {
+  background-color: #042f56  !important; /* Keep the selected color when hovering on already selected item */
+  color: #e4f0f8 !important;
+}
 
 .hamburger-menu {
     display: none;

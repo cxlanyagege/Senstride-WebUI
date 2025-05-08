@@ -1,7 +1,7 @@
 <template>
-    <a-layout>
+    <a-layout style="background-color: #e4f0f8;">
         <!-- Header -->
-        <a-layout-header style="background: #f0f2f5; padding: 12px;">
+        <a-layout-header style="background: #e4f0f8; padding: 12px;">
             <div class="logo-title">
                 <h2>Mobility Risk Summary</h2>
             </div>
@@ -182,7 +182,7 @@ onMounted(() => {
 }
 
 .score {
-    font-size: 24px;
+    font-size: 28px;
     font-weight: 600;
 }
 
@@ -225,6 +225,7 @@ onMounted(() => {
 }
 
 .card-title {
+    font-size: 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;

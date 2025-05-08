@@ -1,5 +1,5 @@
 <template>
-    <div class="incidents-tab">
+    <div class="incidents-tab" style="background-color: #e4f0f8;">
         <h2 class="incidents-title">Incidents</h2>
         
         <!-- New incident banner -->
@@ -15,7 +15,6 @@
             <template #message>
                 <div class="alert-content">
                     <span>New incident detected: {{ newIncident.type }} - {{ newIncident.location }}</span>
-                    <a-button type="link" @click="scrollToNewIncident">View Incident</a-button>
                 </div>
             </template>
         </a-alert>
@@ -91,16 +90,20 @@ const columns = [
 // Add the new incident at the top of the list
 const data = ref([
     newIncident,
-    { id: 1, type: 'Near Miss', location: 'Wet Floor', date: '2025-04-28', time: '09:45 AM' },
-    { id: 2, type: 'Near Miss', location: 'Staircase', date: '2025-04-22', time: '03:17 PM' },
-    { id: 3, type: 'Fall', location: 'Uneven Ground', date: '2025-04-15', time: '07:32 AM' },
-    { id: 4, type: 'Near Miss', location: 'Straight Path', date: '2025-04-08', time: '11:05 AM' },
-    { id: 5, type: 'Near Miss', location: 'Wet Floor', date: '2025-03-27', time: '02:38 PM' },
-    { id: 6, type: 'Near Miss', location: 'Staircase', date: '2025-03-19', time: '08:22 AM' },
-    { id: 7, type: 'Fall', location: 'Uneven Ground', date: '2025-03-05', time: '06:51 PM' },
-    { id: 8, type: 'Near Miss', location: 'Wet Floor', date: '2025-02-18', time: '04:30 PM' },
-    { id: 9, type: 'Near Miss', location: 'Straight Path', date: '2025-02-07', time: '10:47 AM' },
-    { id: 10, type: 'Fall', location: 'Staircase', date: '2025-01-23', time: '05:12 PM' },
+    { id: 1, type: 'Near Miss', location: 'Staircase', date: '2025-05-02', time: '14:22 PM' },
+    { id: 2, type: 'Fall', location: 'Wet Floor', date: '2025-04-28', time: '09:45 AM' },
+    { id: 3, type: 'Near Miss', location: 'Wet Floor', date: '2025-04-22', time: '03:17 PM' },
+    { id: 4, type: 'Fall', location: 'Uneven Ground', date: '2025-04-15', time: '07:32 AM' },
+    { id: 5, type: 'Near Miss', location: 'Straight Path', date: '2025-04-08', time: '11:05 AM' },
+    { id: 6, type: 'Near Miss', location: 'Wet Floor', date: '2025-03-27', time: '02:38 PM' },
+    { id: 7, type: 'Near Miss', location: 'Staircase', date: '2025-03-19', time: '08:22 AM' },
+    { id: 8, type: 'Fall', location: 'Uneven Ground', date: '2025-03-05', time: '06:51 PM' },
+    { id: 9, type: 'Near Miss', location: 'Wet Floor', date: '2025-02-18', time: '04:30 PM' },
+    { id: 10, type: 'Near Miss', location: 'Straight Path', date: '2025-02-07', time: '10:47 AM' },
+    { id: 11, type: 'Fall', location: 'Staircase', date: '2025-01-23', time: '05:12 PM' },
+    { id: 12, type: 'Near Miss', location: 'Wet Floor', date: '2025-01-15', time: '09:20 AM' },
+    { id: 13, type: 'Near Miss', location: 'Straight Path', date: '2025-02-25', time: '12:45 PM' },
+    { id: 14, type: 'Fall', location: 'Staircase', date: '2025-03-12', time: '16:30 PM' }
 ]);
 
 // Determine row class based on whether this is the new incident and if highlighting is active
@@ -125,18 +128,6 @@ function handleAlertClose() {
     // localStorage.removeItem('newIncidentInfo');
 }
 
-// Scroll to the new incident and flash it
-function scrollToNewIncident() {
-    // Find the new incident row using DOM
-    const newRow = document.querySelector('.new-incident-row');
-    if (newRow) {
-        newRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        
-        // Add flash animation
-        newRow.classList.add('flash-animation');
-    }
-}
-
 // Highlight the new incident automatically after the component mounts
 onMounted(() => {
     nextTick(() => {
@@ -157,9 +148,8 @@ onMounted(() => {
 
 .incidents-title {
     margin-bottom: 24px;
-    font-size: 24px;
     font-weight: 600;
-    color: #042f56;
+    color: #042f56  ;
 }
 
 .new-incident-alert {
@@ -185,8 +175,8 @@ onMounted(() => {
 }
 
 :deep(.ant-table-thead > tr > th) {
-    background-color: #f0f8ff;
-    color: #042f56;
+    background-color: #2d6596 ;
+    color: #e4f0f8;
     font-weight: 700;
     font-size: 16px;
     padding: 16px 12px;
