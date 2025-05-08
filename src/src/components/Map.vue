@@ -5,17 +5,8 @@ html, body, #app {
   margin: 0;
 }
 
-.lmap-container {
-  height: 100vh;
-  width: 100vw;
-}
-
-.map-container {
-  position: relative;
-}
-
 .box {
-  position: fixed;
+  position: absolute;
   top: 10px;
   right: 10px;
   z-index: 1000; /* Ensures it stays on top of other elements */
@@ -60,7 +51,7 @@ html, body, #app {
     :crs="crs"
     :min-zoom="-1"
     :max-zoom="4"
-    style="height: 95vh; width: 100%;"
+    style="height: 70vh; width: 100%;"
   >
   <l-image-overlay
     v-if="currentFloor === 'ground'"
