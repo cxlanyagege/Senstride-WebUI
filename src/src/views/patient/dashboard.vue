@@ -8,7 +8,8 @@ import {
     LineChartOutlined,
     PieChartOutlined, 
     AreaChartOutlined,
-    WarningOutlined
+    WarningOutlined,
+    CheckOutlined
 } from '@ant-design/icons-vue';
 import graph1 from '@/components/graph1.vue';
 import graph2 from '@/components/graph2.vue';
@@ -20,7 +21,11 @@ const selectedKeys = ref(['1']);
 const showLogoutModal = ref(false);
 const router = useRouter();
 const userProfile = ref(null);
+const editableProfile = ref({});
+const isEditing = ref(false);
 const isCollapsed = ref(false); // Sidebar collapsed state
+const showCheckmark = ref(false); // 控制显示勾头的状态
+const isButtonFading = ref(false); // 控制按钮淡入淡出效果
 
 function showProfile() {
     selectedKeys.value = ['6'];
@@ -59,6 +64,31 @@ onMounted(() => {
 onBeforeUnmount(() => {
     window.removeEventListener('resize', handleResize);
 });
+
+function toggleEdit() {
+    if (isEditing.value) {
+        // 保存逻辑
+        Object.assign(userProfile.value, editableProfile.value);
+        
+        // 先切换到显示勾头状态，再退出编辑模式
+        showCheckmark.value = true;
+        // 立即退出编辑模式
+        isEditing.value = false;
+        
+        // 3秒后恢复为Edit按钮
+        setTimeout(() => {
+            isButtonFading.value = true;
+            
+            setTimeout(() => {
+                showCheckmark.value = false;
+                isButtonFading.value = false;
+            }, 300); // 淡出后切换
+        }, 3000); // 显示勾头3秒
+    } else {
+        editableProfile.value = { ...userProfile.value };
+        isEditing.value = true;
+    }
+}
 
 const graphs = [
     {
@@ -142,54 +172,56 @@ const graphs = [
             </a-layout-header>
             <a-layout-content style="margin: 24px 16px 0">
                 <template v-if="selectedKeys[0] === '6'">
-                    <h1 style="margin-bottom: 24px; font-size: 28px">Profile</h1>
+                    <div style="display: flex; justify-content: space-between; align-items: center; position: relative; overflow: hidden;">
+                        <h1 style="margin-bottom: 24px; font-size: 28px">Profile</h1>
+                        <a-button 
+                            :class="['edit-button', 
+                                    isEditing && !showCheckmark ? 'primary' : '', 
+                                    showCheckmark ? 'checkmark' : '',
+                                    isButtonFading ? 'fading' : '']" 
+                            @click="toggleEdit">
+                            <template v-if="showCheckmark">
+                                <div class="success-circle">
+                                    <check-outlined />
+                                </div>
+                            </template>
+                            <template v-else>
+                                {{ isEditing ? 'Done' : 'Edit' }}
+                            </template>
+                        </a-button>
+                    </div>
                     <a-row gutter="16">
                         <a-col :span="8">
                             <a-card :bordered="false" class="profile-card full-name" style="margin-bottom: 24px;">
-                                <h3>Full Name</h3>
-                                <p>{{ userProfile.fullName }}</p>
-                            </a-card>
-                        </a-col>
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card role" style="margin-bottom: 24px;">
-                                <h3>Role/Occupation</h3>
-                                <p>{{ userProfile.role }}</p>
+                                <h3>Name</h3>
+                                <template v-if="isEditing">
+                                    <a-input v-model="editableProfile.fullName" placeholder="Enter full name" />
+                                </template>
+                                <template v-else>
+                                    <p>{{ userProfile.fullName }}</p>
+                                </template>
                             </a-card>
                         </a-col>
                         <a-col :span="8">
                             <a-card :bordered="false" class="profile-card age-group" style="margin-bottom: 24px;">
-                                <h3>Age Group</h3>
-                                <p>{{ userProfile.ageGroup }}</p>
+                                <h3>Age</h3>
+                                <template v-if="isEditing">
+                                    <a-input v-model="editableProfile.ageGroup" placeholder="Enter age group" />
+                                </template>
+                                <template v-else>
+                                    <p>{{ userProfile.ageGroup }}</p>
+                                </template>
                             </a-card>
                         </a-col>
                         <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card location" style="margin-bottom: 24px;">
-                                <h3>Location</h3>
-                                <p>{{ userProfile.location }}</p>
-                            </a-card>
-                        </a-col>
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card tech-proficiency" style="margin-bottom: 24px;">
-                                <h3>Tech Proficiency</h3>
-                                <p>{{ userProfile.techProficiency }}</p>
-                            </a-card>
-                        </a-col>
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card pref-communication" style="margin-bottom: 24px;">                                
-                                <h3>Preferred Communication Channels</h3>
-                                <p>{{ userProfile.preferredCommunication }}</p>
-                            </a-card>
-                        </a-col>
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card info-sources" style="margin-bottom: 24px;">                                
-                                <h3>Information Sources</h3>
-                                <p>{{ userProfile.informationSources }}</p>
-                            </a-card>
-                        </a-col>
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card tools-used" style="margin-bottom: 24px;">                                
-                                <h3>Common Tools & Technologies Used</h3>
-                                <p>{{ userProfile.toolsUsed }}</p>
+                            <a-card :bordered="false" class="profile-card email" style="margin-bottom: 24px;">
+                                <h3>Email</h3>
+                                <template v-if="isEditing">
+                                    <a-input v-model="editableProfile.email" placeholder="Enter email" />
+                                </template>
+                                <template v-else>
+                                    <p>{{ userProfile.email }}</p>
+                                </template>
                             </a-card>
                         </a-col>
                     </a-row>
@@ -304,36 +336,72 @@ const graphs = [
   background-image: url('@/assets/full_name.svg');
 }
 
-.profile-card.role::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
 .profile-card.age-group::after {
   background-image: url('@/assets/full_name.svg');
 }
 
-.profile-card.location::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.tech-proficiency::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.pref-communication::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.info-sources::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.tools-used::after {
+.profile-card.email::after {
   background-image: url('@/assets/full_name.svg');
 }
 
 .hamburger-menu {
     display: none;
+}
+
+.edit-button {
+  border: 1px solid #1890ff; /* 蓝色边框 */
+  color: #1890ff; /* 蓝色文字 */
+  background-color: white; /* 白底 */
+  transition: all 0.3s; /* 添加过渡效果 */
+  opacity: 1;
+}
+
+.edit-button:hover {
+  background-color: #1890ff; /* 鼠标悬停时蓝底 */
+  color: white; /* 鼠标悬停时白字 */
+}
+
+.edit-button.primary {
+  border: none; /* 移除边框 */
+  background-color: #1890ff; /* 蓝底 */
+  color: white; /* 白色文字 */
+}
+
+.edit-button.checkmark {
+  border: none; /* 移除边框 */
+  background-color: transparent; /* 透明背景 */
+  box-shadow: none; /* 移除阴影 */
+  padding: 0; /* 减少内边距 */
+  margin: 0; /* 重置外边距 */
+  min-width: auto; /* 允许按钮宽度适应内容 */
+  height: auto; /* 允许按钮高度适应内容 */
+  top: 0; /* 顶部对齐 */
+  z-index: 10; /* 确保在其他元素之上 */
+  overflow: visible; /* 确保内容不会被裁剪 */
+}
+
+.edit-button.checkmark:hover {
+  background-color: transparent; /* 悬停时保持透明背景 */
+  color: inherit; /* 保持原有颜色 */
+}
+
+.edit-button.fading {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.success-circle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px; /* 进一步减小尺寸 */
+  height: 24px; /* 进一步减小尺寸 */
+  border-radius: 50%;
+  background-color: #52c41a;
+  color: white;
+  box-shadow: 0 2px 8px rgba(82, 196, 26, 0.5); /* 添加阴影效果 */
+  transform: scale(1);
+  transition: transform 0.2s ease; /* 添加轻微的动画效果 */
 }
 
 @media (max-width: 768px) {
