@@ -46,18 +46,6 @@
             </div>
         </a-layout-content>
 
-        <a-card :bordered="false" style="margin-bottom: 24px;">
-            <template #title>
-                <div class="card-title">
-                    <warning-outlined />
-                    <span>Warnings</span>
-                </div>
-            </template>
-            <p>Item in walkway: (photo/image)</p>
-            <p>Stability on uneven ground deteriorating: 10</p>
-            <p>Near miss: 7:21 AM, 22/3/2025 (Wet floor, bathroom)</p>
-            <p>Near miss: 8:27 PM, 1/4/2025 (Clutter, hallway)</p>
-        </a-card>
         <a-row :gutter="[16, 16]">
             <a-col :span="24" :md="12" v-for="(graph, index) in graphs" :key="index">
                 <a-card :bordered="false" class="dashboard-card">
@@ -76,8 +64,9 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
-import { ArrowUpOutlined } from '@ant-design/icons-vue';
+import { ref, defineEmits, onMounted, h } from 'vue';
+import { notification } from 'ant-design-vue';
+import { ArrowUpOutlined, WarningOutlined } from '@ant-design/icons-vue';
 import graph1 from '@/components/graph1.vue';
 import graph2 from '@/components/graph2.vue';
 import graph3 from '@/components/graph3.vue';
@@ -98,6 +87,46 @@ const graphs = [
     { title: 'Stability - Wet Environment', icon: 'LineChartOutlined', component: graph3 },
     { title: 'Stability - Stair Climbing', icon: 'LineChartOutlined', component: graph4 },
 ];
+
+// Define the emits explicitly
+const emit = defineEmits(['switchToIncidents']);
+
+// Function to show notification
+function showIncidentNotification() {
+    console.log('Showing notification...');
+    notification.open({
+        message: 'New Incident Alert',
+        description: 'A new incident has been reported. Click here to view details.',
+        onClick: () => {
+            console.log('Notification clicked, emitting switchToIncidents event');
+            // Emit an event to switch to the "Incidents" tab
+            emit('switchToIncidents');
+        },
+        placement: 'topRight', // Position the notification at the top-right
+        duration: 0, // Keep notification until manually closed
+        icon: () => h(WarningOutlined, { style: 'color: #f5222d' }),
+        btn: () => h('a-button', {
+            type: 'primary',
+            size: 'small',
+            onClick: (e) => {
+                e.stopPropagation();
+                console.log('View button clicked, emitting switchToIncidents event');
+                emit('switchToIncidents');
+                notification.close('incidentNotification');
+            }
+        }, 'View Details'),
+        key: 'incidentNotification' // Add a key for reference
+    });
+}
+
+// Show notification when component is mounted
+onMounted(() => {
+    
+    // Then try the incident notification after a delay
+    setTimeout(() => {
+        showIncidentNotification();
+    }, 2000);
+});
 </script>
 
 <style scoped>

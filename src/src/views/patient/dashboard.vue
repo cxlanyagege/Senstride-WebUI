@@ -42,17 +42,18 @@ function confirmLogout() {
 
 // Get user profile data
 onMounted(async () => {
-  userProfile.value = await getUserProfile();
+    userProfile.value = await getUserProfile();
 });
-
-// Function to handle accessibility button click
-function toggleAccessibility() {
-    console.log('Accessibility button clicked');
-}
 
 // Function to handle window resize event
 function handleResize() {
     isCollapsed.value = window.innerWidth <= 768;
+}
+
+// Function to handle tab switching from MainTab component
+function handleSwitchToIncidents() {
+    console.log('Switching to Incidents tab from Dashboard component');
+    selectedKeys.value = ['2'];
 }
 
 onMounted(() => {
@@ -87,7 +88,7 @@ onBeforeUnmount(() => {
                     <HomeOutlined />
                     <span>Main</span>
                 </a-menu-item>
-                <a-menu-item key="2" @click="selectedKeys.value = ['2']">
+                <a-menu-item key="2">
                     <WarningOutlined />
                     <span>Incidents</span>
                 </a-menu-item>
@@ -106,7 +107,8 @@ onBeforeUnmount(() => {
         <a-layout>
             <a-layout-content style="margin: 24px 16px 0">
                 <template v-if="selectedKeys[0] === '1'">
-                    <MainTab />
+                    <!-- Added the event listener to handle switchToIncidents events -->
+                    <MainTab @switchToIncidents="handleSwitchToIncidents" />
                 </template>
                 <template v-else-if="selectedKeys[0] === '2'">
                     <IncidentsTab />

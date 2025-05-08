@@ -48,9 +48,16 @@ const columns = [
 ];
 
 const data = ref([
-    { id: 1, type: 'Fall', location: 'Staircase', date: '2025-05-01', time: '08:23 AM' },
-    { id: 2, type: 'Near Miss', location: 'Wet Floor', date: '2025-05-03', time: '10:45 AM' },
-    { id: 3, type: 'Fall', location: 'Uneven Ground', date: '2025-05-05', time: '03:17 PM' },
+    { id: 1, type: 'Near Miss', location: 'Wet Floor', date: '2025-04-28', time: '09:45 AM' },
+    { id: 2, type: 'Near Miss', location: 'Staircase', date: '2025-04-22', time: '03:17 PM' },
+    { id: 3, type: 'Fall', location: 'Uneven Ground', date: '2025-04-15', time: '07:32 AM' },
+    { id: 4, type: 'Near Miss', location: 'Straight Path', date: '2025-04-08', time: '11:05 AM' },
+    { id: 5, type: 'Near Miss', location: 'Wet Floor', date: '2025-03-27', time: '02:38 PM' },
+    { id: 6, type: 'Near Miss', location: 'Staircase', date: '2025-03-19', time: '08:22 AM' },
+    { id: 7, type: 'Fall', location: 'Uneven Ground', date: '2025-03-05', time: '06:51 PM' },
+    { id: 8, type: 'Near Miss', location: 'Wet Floor', date: '2025-02-18', time: '04:30 PM' },
+    { id: 9, type: 'Near Miss', location: 'Straight Path', date: '2025-02-07', time: '10:47 AM' },
+    { id: 10, type: 'Fall', location: 'Staircase', date: '2025-01-23', time: '05:12 PM' },
 ]);
 </script>
 
