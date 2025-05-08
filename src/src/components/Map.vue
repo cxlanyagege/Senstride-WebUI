@@ -51,7 +51,7 @@ html, body, #app {
     :crs="crs"
     :min-zoom="-1"
     :max-zoom="4"
-    style="height: 70vh; width: 100%;"
+    style="height: 85vh; width: 100%;"
   >
   <l-image-overlay
     v-if="currentFloor === 'ground'"
