@@ -13,6 +13,8 @@ import {
 } from '@ant-design/icons-vue';
 import MainTab from './tabs/MainTab.vue';
 import ProfileTab from './tabs/ProfileTab.vue';
+import IncidentsTab from './tabs/IncidentsTab.vue';
+
 import graph1 from '@/components/graph1.vue';
 import graph2 from '@/components/graph2.vue';
 import graph3 from '@/components/graph3.vue';
@@ -26,7 +28,7 @@ const userProfile = ref(null);
 const isCollapsed = ref(false); // Sidebar collapsed state
 
 function showProfile() {
-    selectedKeys.value = ['6'];
+    selectedKeys.value = ['3'];
 }
 
 function handleLogoutTab() {
@@ -85,27 +87,15 @@ onBeforeUnmount(() => {
                     <HomeOutlined />
                     <span>Main</span>
                 </a-menu-item>
-                <a-menu-item key="2">
-                    <BarChartOutlined />
-                    <span>Chart 1</span>
+                <a-menu-item key="2" @click="selectedKeys.value = ['2']">
+                    <WarningOutlined />
+                    <span>Incidents</span>
                 </a-menu-item>
-                <a-menu-item key="3">
-                    <LineChartOutlined />
-                    <span>Chart 2</span>
-                </a-menu-item>
-                <a-menu-item key="4">
-                    <PieChartOutlined />
-                    <span>Chart 3</span>
-                </a-menu-item>
-                <a-menu-item key="5">
-                    <AreaChartOutlined />
-                    <span>Chart 4</span>
-                </a-menu-item>
-                <a-menu-item key="6" @click="showProfile">
+                <a-menu-item key="3" @click="showProfile">
                     <UserOutlined />
                     <span>Profile</span>
                 </a-menu-item>
-                <a-menu-item key="7" @click="handleLogoutTab">
+                <a-menu-item key="4" @click="handleLogoutTab">
                     <LogoutOutlined />
                     <span>Log Out</span>
                 </a-menu-item>
@@ -114,25 +104,17 @@ onBeforeUnmount(() => {
 
         <!-- Main Content -->
         <a-layout>
-            <a-layout-header style="background: #fff; padding: 0;">
-                <a-button 
-                    type="text" 
-                    icon="menu" 
-                    class="hamburger-menu" 
-                    @click="isCollapsed = !isCollapsed" 
-                    style="margin-left: 16px; display: none;"
-                />
-            </a-layout-header>
-            <a-layout>
-                <a-layout-content style="margin: 24px 16px 0">
-                    <template v-if="selectedKeys[0] === '1'">
-                        <MainTab />
-                    </template>
-                    <template v-else-if="selectedKeys[0] === '6'">
-                        <ProfileTab />
-                    </template>
-                </a-layout-content>
-            </a-layout>
+            <a-layout-content style="margin: 24px 16px 0">
+                <template v-if="selectedKeys[0] === '1'">
+                    <MainTab />
+                </template>
+                <template v-else-if="selectedKeys[0] === '2'">
+                    <IncidentsTab />
+                </template>
+                <template v-else-if="selectedKeys[0] === '3'">
+                    <ProfileTab />
+                </template>
+            </a-layout-content>
         </a-layout>
     </a-layout>
 
@@ -188,55 +170,6 @@ onBeforeUnmount(() => {
   color: #e4f0f8;
 }
 
-.profile-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.profile-card::after {
-  content: '';
-  position: absolute;
-  bottom: 16px; /* 调整距离底部的距离 */
-  right: 16px; /* 调整距离右侧的距离 */
-  width: 40px; /* 图标宽度 */
-  height: 40px; /* 图标高度 */
-  background-size: contain; /* 确保图标按比例缩放 */
-  background-repeat: no-repeat;
-  opacity: 0.5; /* 设置图标透明度 */
-  pointer-events: none; /* 确保图标不会影响交互 */
-}
-
-.profile-card.full-name::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.role::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.age-group::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.location::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.tech-proficiency::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.pref-communication::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.info-sources::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.tools-used::after {
-  background-image: url('@/assets/full_name.svg');
-}
 
 .hamburger-menu {
     display: none;

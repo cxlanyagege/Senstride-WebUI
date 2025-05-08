@@ -1,43 +1,205 @@
 <template>
-    <h1 style="margin-bottom: 24px; font-size: 28px">Risk Score: 1-100</h1>
-    <a-card :bordered="false" style="margin-bottom: 24px;">
-        <template #title>
-            <div class="card-title">
-                <warning-outlined />
-                <span>Warnings</span>
+    <a-layout>
+        <!-- Header -->
+        <a-layout-header style="background: #f0f2f5; padding: 12px;">
+            <div class="logo-title">
+                <h2>Mobility Risk Summary</h2>
             </div>
-        </template>
-        <p>Item in walkway: (photo/image)</p>
-        <p>Stability on uneven ground deteriorating: 10</p>
-        <p>Near miss: 7:21 AM, 22/3/2025 (Wet floor, bathroom)</p>
-        <p>Near miss: 8:27 PM, 1/4/2025 (Clutter, hallway)</p>
-    </a-card>
-    <a-row :gutter="[16, 16]">
-        <a-col :span="24" :md="12" v-for="(graph, index) in graphs" :key="index">
-            <a-card :bordered="false" class="dashboard-card">
-                <template #title>
-                    <div class="card-title">
-                        <component :is="graph.icon" />
-                        <span>{{ graph.title }}</span>
+        </a-layout-header>
+
+        <!-- Main Content -->
+        <a-layout-content class="main-content">
+            <div class="container">
+                <!-- Summary Card -->
+                <a-card class="summary-card">
+                    <div class="summary-content">
+                        <div class="risk-info-container">
+                            <div class="risk-label">Risk Score:</div>
+                            <div class="risk-level-container">
+                                <span class="risk-level">Medium</span>
+                                <div class="risk-score">
+                                    <span class="score">68</span>
+                                    <span class="trend positive">
+                                        <ArrowUpOutlined style="font-size: 30px;" />
+                                        <span>+5 from last month</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                </template>
-                <component :is="graph.component" />
-            </a-card>
-        </a-col>
-    </a-row>
+                </a-card>
+
+                <!-- Incidents Over Time -->
+                <a-card class="content-card">
+                    <template #title>
+                        <div class="card-title" @click="toggleSection('incidents')">
+                            <span>Incidents Over Time</span>
+                            <a-icon :type="expandedSection === 'incidents' ? 'up' : 'down'" />
+                        </div>
+                    </template>
+
+                    <div v-if="expandedSection === 'incidents'" class="chart-container">
+                        <incidents />
+                    </div>
+                </a-card>
+
+            </div>
+        </a-layout-content>
+
+        <a-card :bordered="false" style="margin-bottom: 24px;">
+            <template #title>
+                <div class="card-title">
+                    <warning-outlined />
+                    <span>Warnings</span>
+                </div>
+            </template>
+            <p>Item in walkway: (photo/image)</p>
+            <p>Stability on uneven ground deteriorating: 10</p>
+            <p>Near miss: 7:21 AM, 22/3/2025 (Wet floor, bathroom)</p>
+            <p>Near miss: 8:27 PM, 1/4/2025 (Clutter, hallway)</p>
+        </a-card>
+        <a-row :gutter="[16, 16]">
+            <a-col :span="24" :md="12" v-for="(graph, index) in graphs" :key="index">
+                <a-card :bordered="false" class="dashboard-card">
+                    <template #title>
+                        <div class="card-title">
+                            <component :is="graph.icon" />
+                            <span>{{ graph.title }}</span>
+                        </div>
+                    </template>
+                    <component :is="graph.component" />
+                </a-card>
+            </a-col>
+        </a-row>
+    </a-layout>
+
 </template>
 
 <script setup>
 import { ref } from 'vue';
+import { ArrowUpOutlined } from '@ant-design/icons-vue';
 import graph1 from '@/components/graph1.vue';
 import graph2 from '@/components/graph2.vue';
 import graph3 from '@/components/graph3.vue';
 import graph4 from '@/components/graph4.vue';
+import incidents from '@/components/ChartTotalEvents.vue';
+
+// Define the expandedSection variable
+const expandedSection = ref(null);
+
+// Define the toggleSection method
+const toggleSection = (section) => {
+    expandedSection.value = expandedSection.value === section ? null : section;
+};
 
 const graphs = [
-    { title: 'Stability - Straight Walking', icon: 'BarChartOutlined', component: graph1 },
+    { title: 'Stability - Straight Walking', icon: 'LineChartOutlined', component: graph1 },
     { title: 'Stability - Uneven Ground', icon: 'LineChartOutlined', component: graph2 },
     { title: 'Stability - Wet Environment', icon: 'LineChartOutlined', component: graph3 },
     { title: 'Stability - Stair Climbing', icon: 'LineChartOutlined', component: graph4 },
 ];
 </script>
+
+<style scoped>
+.dashboard-container {
+    min-height: 100vh;
+    background-color: #f0f2f5;
+}
+
+.header {
+    background-color: #fff;
+    padding: 0 24px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    height: 64px;
+    line-height: 64px;
+}
+
+.logo-title h2 {
+    color: #042f56;
+}
+
+.container {
+    margin-top: 12px;
+}
+
+.summary-content {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.risk-info-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.risk-label {
+    font-size: 18px;
+    font-weight: 600;
+    margin-right: 12px;
+}
+
+.risk-level-container {
+    display: flex;
+    align-items: center;
+}
+
+.risk-score {
+    display: flex;
+    align-items: baseline;
+    margin-top: 8px;
+    margin-left: 30px;
+}
+
+.score {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.trend {
+    display: flex;
+    align-items: baseline;
+    font-size: 20px;
+    margin-left: 8px;
+}
+
+.trend.positive {
+    color: #f5222d;
+}
+
+.trend.negative {
+    color: #52c41a;
+}
+
+.risk-level {
+    font-size: 30px;
+    font-weight: 600;
+    color: rgba(253, 169, 0, 0.948);
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.content-card {
+    margin-top: 12px;
+    margin-bottom: 24px;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    gap: 8px;
+}
+</style>
