@@ -1,6 +1,10 @@
 <!-- SimpleInstabilityEventsChart.vue -->
 <template>
     <div class="chart-card">
+        <div class="result">
+            <p class="desc">The most unstable environment is:</p>
+            <p class="most">{{ mostUnstableEnvironment }}</p>
+        </div>
         <div id="incidents-chart" ref="chartEl" class="chart-container"></div>
     </div>
 </template>
@@ -10,9 +14,26 @@ import { ref, onMounted } from 'vue';
 import * as echarts from 'echarts';
 
 const chartEl = ref(null);
+const mostUnstableEnvironment = ref('');
 
 onMounted(() => {
     const myChart = echarts.init(chartEl.value);
+
+    const environments = ['Straight Walking', 'Uneven Ground', 'Wet Environment', 'Stair Climbing'];
+    const fallsData = [1, 2, 2, 3];
+    const nearMissesData = [2, 4, 6, 7];
+
+    // Calculate total events for each environment
+    const totalEvents = environments.map((env, index) => ({
+        environment: env,
+        total: fallsData[index] + nearMissesData[index]
+    }));
+
+    // Find the environment with the highest total events
+    const mostUnstable = totalEvents.reduce((max, current) => 
+        current.total > max.total ? current : max, totalEvents[0]
+    );
+    mostUnstableEnvironment.value = mostUnstable.environment;
 
     const option = {
         title: {
@@ -64,7 +85,7 @@ onMounted(() => {
             {
                 name: 'Falls',
                 type: 'bar',
-                data: [1, 2, 2, 3],
+                data: fallsData,
                 itemStyle: {
                     color: '#ff5252',
                     borderRadius: [4, 4, 0, 0]
@@ -73,7 +94,7 @@ onMounted(() => {
             {
                 name: 'Near Misses',
                 type: 'bar',
-                data: [2, 4, 6, 7],
+                data: nearMissesData,
                 itemStyle: {
                     color: '#ffa726',
                     borderRadius: [4, 4, 0, 0]
@@ -110,5 +131,23 @@ onMounted(() => {
 .chart-container {
     height: 350px;
     width: 100%;
+    margin-top: 8px;
+}
+
+.result {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.desc {
+    font-size: 20px;
+    margin-right: 8px;
+}
+
+.most {
+    font-size: 25px;
+    font-weight: 500;
+    color: #2d6596;
 }
 </style>
