@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount, computed } from 'vue';
+import { ref, onMounted, onBeforeUnmount, computed, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { 
     UserOutlined, 
@@ -14,6 +14,8 @@ import {
     CalendarOutlined,
     MailOutlined
 } from '@ant-design/icons-vue';
+import { DatePicker } from 'ant-design-vue';
+import dayjs from 'dayjs';
 import graph1 from '@/components/graph1.vue';
 import graph2 from '@/components/graph2.vue';
 import graph3 from '@/components/graph3.vue';
@@ -25,6 +27,7 @@ const showLogoutModal = ref(false);
 const router = useRouter();
 const userProfile = ref(null);
 const editableProfile = ref({});
+const birthdayDate = ref(null); // 日期选择器使用的日期对象
 const isEditing = ref(false);
 const isCollapsed = ref(false); // Sidebar collapsed state
 const showCheckmark = ref(false); // 控制显示勾头的状态
@@ -105,7 +108,12 @@ onBeforeUnmount(() => {
 });
 
 function toggleEdit() {
-    if (isEditing.value) {
+    if (isEditing.value) {        // 从日期选择器获取日期并格式化为YYYY-MM-DD字符串
+        if (birthdayDate.value) {
+            // 使用dayjs格式化日期为YYYY-MM-DD格式
+            editableProfile.value.birthday = birthdayDate.value.format('YYYY-MM-DD');
+        }
+        
         // 保存逻辑 - 使用更新后的API
         const currentEmail = userProfile.value.email;
         updateUserProfile(currentEmail, editableProfile.value)
@@ -138,6 +146,18 @@ function toggleEdit() {
             birthday: userProfile.value?.birthday || '',
             email: userProfile.value?.email || ''
         };
+          // 将生日字符串转换为日期对象供日期选择器使用
+        if (userProfile.value?.birthday) {
+            try {
+                birthdayDate.value = dayjs(userProfile.value.birthday);
+            } catch (error) {
+                console.error('日期转换失败', error);
+                birthdayDate.value = dayjs(); // 如果转换失败，使用当前日期
+            }
+        } else {
+            birthdayDate.value = dayjs(); // 如果没有生日数据，使用当前日期
+        }
+        
         isEditing.value = true;
     }
 }
@@ -257,9 +277,14 @@ const graphs = [
                             </a-card>
                         </a-col>                        <a-col :span="8">                            <a-card :bordered="false" class="profile-card age-group" style="margin-bottom: 24px;">
                                 <div class="card-icon"><CalendarOutlined /></div>
-                                <h3>Birthday</h3>
-                                <template v-if="isEditing">
-                                    <a-input v-model:value="editableProfile.birthday" placeholder="Enter birthday (YYYY-MM-DD)" />
+                                <h3>Birthday</h3>                                <template v-if="isEditing">
+                                    <DatePicker 
+                                        v-model:value="birthdayDate" 
+                                        style="width: calc(100% - 50px); margin-right: 50px;"
+                                        format="YYYY-MM-DD"
+                                        placeholder="Select birthday" 
+                                        :allow-clear="false"
+                                    />
                                 </template>
                                 <template v-else>
                                     <p>{{ formattedBirthday }}</p>
@@ -447,7 +472,8 @@ const graphs = [
 
 .profile-card h3,
 .profile-card p,
-.profile-card .ant-input {
+.profile-card .ant-input,
+.profile-card .ant-picker {
   width: calc(100% - 50px); /* 为图标预留空间 */
   margin-right: 50px; /* 确保文本内容与图标不重叠 */
 }
@@ -510,6 +536,39 @@ const graphs = [
   box-shadow: 0 2px 8px rgba(82, 196, 26, 0.5); /* 添加阴影效果 */
   transform: scale(1);
   transition: transform 0.2s ease; /* 添加轻微的动画效果 */
+}
+
+/* 确保日期选择器的容器也有正确的宽度 */
+.profile-card .ant-picker,
+.profile-card :deep(.ant-picker) {
+  width: calc(100% - 50px) !important; /* 使用!important确保不被覆盖 */
+  margin-right: 50px !important;
+  box-sizing: border-box;
+}
+
+/* 日期选择器的自定义样式 */
+:deep(.ant-picker) {
+  border-radius: 4px;
+  border: 1px solid #d9d9d9;
+}
+
+:deep(.ant-picker:hover) {
+  border-color: #40a9ff;
+}
+
+:deep(.ant-picker-focused) {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+/* 确保日期选择器下拉面板在最上层显示 */
+:deep(.ant-picker-dropdown) {
+  z-index: 1100;
+}
+
+/* 确保图标与日期选择器之间的间距一致 */
+.profile-card.age-group .card-icon {
+  z-index: 1;
 }
 
 @media (max-width: 768px) {

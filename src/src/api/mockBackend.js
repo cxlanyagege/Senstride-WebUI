@@ -26,12 +26,11 @@ export function mockRegister(data) {
     }
     mockUsers.push({ email, password });
     localStorage.setItem('mock-users', JSON.stringify(mockUsers));
-    
-    // 创建新用户的个人资料
+      // 创建新用户的个人资料
     if (!mockUserProfiles[email]) {
         mockUserProfiles[email] = {
-            fullName: data.fullName || "New User",
-            birthday: data.birthday || "1960-01-01",
+            fullName: data.fullName || data.name || email.split('@')[0] || "New User",
+            birthday: data.birthday || data.dateOfBirth || "1960-01-01",
             email: email
         };
         localStorage.setItem('mock-user-profiles', JSON.stringify(mockUserProfiles));
