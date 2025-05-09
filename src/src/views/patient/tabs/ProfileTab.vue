@@ -55,6 +55,7 @@
 <script setup>
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { getUserProfile } from '@/api/mockUser';
 
 const router = useRouter();
 const userProfile = ref({
@@ -67,6 +68,7 @@ const userProfile = ref({
     informationSources: 'Online',
     toolsUsed: 'Laptop, Smartphone',
 });
+
 
 const profileFields = [
     { label: 'Full Name', value: userProfile.value.fullName },

@@ -15,16 +15,13 @@ import MainTab from './tabs/MainTab.vue';
 import ProfileTab from './tabs/ProfileTab.vue';
 import IncidentsTab from './tabs/IncidentsTab.vue';
 
-import graph1 from '@/components/graph1.vue';
-import graph2 from '@/components/graph2.vue';
-import graph3 from '@/components/graph3.vue';
-import graph4 from '@/components/graph4.vue';
 import { getUserProfile } from '@/api/mockUser';
 
 const selectedKeys = ref(['1']);
 const showLogoutModal = ref(false);
 const router = useRouter();
 const userProfile = ref(null);
+const userFullname = { label: 'Full Name', value: userProfile.value.fullName },
 const isCollapsed = ref(false); // Sidebar collapsed state
 
 function showProfile() {
