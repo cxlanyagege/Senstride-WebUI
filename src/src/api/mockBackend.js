@@ -1,9 +1,22 @@
 const mockUsers = JSON.parse(localStorage.getItem('mock-users')) || [];
 
+// 用户详细资料
+const mockUserProfiles = JSON.parse(localStorage.getItem('mock-user-profiles')) || {
+    'isabella@gmail.com': {
+        fullName: "Isabella",
+        birthday: "1965-05-15",
+        email: "isabella@gmail.com",
+    }
+};
+
+// 初始化存储用户详细资料
+if (!localStorage.getItem('mock-user-profiles')) {
+    localStorage.setItem('mock-user-profiles', JSON.stringify(mockUserProfiles));
+}
+
 export function mockRegister(data) {
     const { email, password } = data;
-    const existingUser = mockUsers.find(user => user.email === email);
-    if (existingUser) {
+    const existingUser = mockUsers.find(user => user.email === email);    if (existingUser) {
         return Promise.reject({
             response: {
                 status: 400,
@@ -13,6 +26,17 @@ export function mockRegister(data) {
     }
     mockUsers.push({ email, password });
     localStorage.setItem('mock-users', JSON.stringify(mockUsers));
+    
+    // 创建新用户的个人资料
+    if (!mockUserProfiles[email]) {
+        mockUserProfiles[email] = {
+            fullName: data.fullName || "New User",
+            birthday: data.birthday || "1960-01-01",
+            email: email
+        };
+        localStorage.setItem('mock-user-profiles', JSON.stringify(mockUserProfiles));
+    }
+    
     return Promise.resolve({
         data: {
             message: "Registration successful",
@@ -36,7 +60,49 @@ export function mockLogin(data) {
             response: {
                 status: 401,
                 data: { message: "Invalid credentials" }
-            }
-        });
+            }        });
     }
+}
+
+// 获取用户个人资料
+export function mockGetUserProfile(email = 'isabella@gmail.com') {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            const profiles = JSON.parse(localStorage.getItem('mock-user-profiles')) || mockUserProfiles;
+            const userProfile = profiles[email];
+            
+            if (userProfile) {
+                resolve(userProfile);
+            } else {
+                reject({
+                    response: {
+                        status: 404,
+                        data: { message: "User profile not found" }
+                    }
+                });
+            }
+        }, 300); // 添加300ms延迟模拟网络请求
+    });
+}
+
+// 更新用户个人资料
+export function mockUpdateUserProfile(email, profileData) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            const profiles = JSON.parse(localStorage.getItem('mock-user-profiles')) || mockUserProfiles;
+            
+            if (profiles[email]) {
+                profiles[email] = { ...profiles[email], ...profileData };
+                localStorage.setItem('mock-user-profiles', JSON.stringify(profiles));
+                resolve(profiles[email]);
+            } else {
+                reject({
+                    response: {
+                        status: 404,
+                        data: { message: "User profile not found" }
+                    }
+                });
+            }
+        }, 300);
+    });
 }
