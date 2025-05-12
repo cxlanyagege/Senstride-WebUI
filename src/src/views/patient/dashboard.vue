@@ -6,7 +6,8 @@ import {
     HomeOutlined,
     WarningOutlined,
     LogoutOutlined,
-    MenuOutlined
+    MenuOutlined,
+    QuestionCircleOutlined
 } from '@ant-design/icons-vue';
 import MainTab from './tabs/MainTab.vue';
 import ProfileTab from './tabs/ProfileTab.vue';
@@ -105,7 +106,7 @@ onBeforeUnmount(() => {
                 v-if="sidebarVisible"
                 width="220" 
                 theme="light"
-                class="sidebar">
+                class="sidebar">            
             <div class="logo-container">
                 <div class="avatar-container">                    
                     <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }" icon="user">
@@ -127,11 +128,19 @@ onBeforeUnmount(() => {
                     <UserOutlined />
                     <span>Profile</span>
                 </a-menu-item>
-                <a-menu-item key="4" @click="handleLogoutTab" class="custom-menu-item">
-                    <LogoutOutlined />
-                    <span>Log Out</span>
-                </a-menu-item>
             </a-menu>
+            
+            <!-- Bottom buttons -->
+            <div class="sidebar-bottom">
+                <div class="bottom-buttons">
+                    <a-button type="text" class="bottom-btn accessibility-btn">
+                        <QuestionCircleOutlined />
+                    </a-button>
+                    <a-button type="text" class="bottom-btn logout-btn" @click="handleLogoutTab">
+                        <LogoutOutlined />
+                    </a-button>
+                </div>
+            </div>
         </a-layout-sider>
         </transition>
 
@@ -290,5 +299,56 @@ onBeforeUnmount(() => {
     left: 0;
     top: 0;
     z-index: 999;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Extended sidebar */
+.custom-menu {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* Bottom sidebar buttons */
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 16px;
+    border-top: 1px solid #f0f0f0;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #fff;
+}
+
+.bottom-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.bottom-btn {
+    font-size: 18px;
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bottom-btn:hover {
+    background-color: #e4f0f8;
+    color: #042f56;
+}
+
+.accessibility-btn {
+    color: #2d6596;
+}
+
+.logout-btn {
+    color: #ff4d4f;
 }
 </style>
