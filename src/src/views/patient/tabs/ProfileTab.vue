@@ -1,5 +1,4 @@
-<template>
-    <div v-if="isLoaded">
+<template>    <div v-if="isLoaded">
         <div style="display: flex; justify-content: space-between; align-items: center; position: relative; overflow: hidden;">
             <h1 style="margin-bottom: 24px; font-size: 28px">Profile</h1>
             <a-button 
@@ -15,11 +14,9 @@
                 </template>
                 <template v-else>
                     {{ isEditing ? 'Done' : 'Edit' }}
-                </template>
-            </a-button>
-        </div>                    
-        <a-row gutter="16">
-        <a-col :span="8">                            
+                </template></a-button>
+        </div>                      <a-row :gutter="{ xs: 8, sm: 16, md: 24, lg: 32 }">
+        <a-col :xs="24" :sm="24" :md="8" :lg="8" :xl="8">     
             <a-card :bordered="false" class="profile-card full-name" style="margin-bottom: 24px;">
                 <div class="card-icon">
                     <IdcardOutlined />
@@ -33,7 +30,7 @@
                 </template>
             </a-card>
         </a-col>                        
-        <a-col :span="8">                            
+        <a-col :xs="24" :sm="24" :md="8" :lg="8" :xl="8">                            
             <a-card :bordered="false" class="profile-card age-group" style="margin-bottom: 24px;">
                 <div class="card-icon">
                     <CalendarOutlined />
@@ -53,7 +50,7 @@
                 </template>
             </a-card>
         </a-col>
-        <a-col :span="8">                            
+        <a-col :xs="24" :sm="24" :md="8" :lg="8" :xl="8">                            
             <a-card :bordered="false" class="profile-card email" style="margin-bottom: 24px;">
                 <div class="card-icon">
                     <MailOutlined />
@@ -65,13 +62,12 @@
                 <template v-else>
                     <p>{{ userProfile.email }}</p>
                 </template>
-            </a-card>
-        </a-col>        <a-col :span="24">                            
+            </a-card>        </a-col>        <a-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24">
             <a-card :bordered="false" class="profile-card risk-assessment" style="margin-bottom: 24px;">
                 <div class="card-icon">
                     <AlertOutlined />
                 </div>                
-                <h3>Risks Form</h3>                <div class="questions-list">
+                <h3>Risks Form</h3><div class="questions-list">
                     <div 
                         v-for="(question, qIndex) in questionList" 
                         :key="qIndex" 
@@ -234,6 +230,35 @@ function toggleEdit() {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
+/* 移动端样式优化 */
+@media (max-width: 768px) {
+  .profile-card {
+    margin-bottom: 16px !important;
+  }
+  
+  .profile-card h3 {
+    margin-bottom: 12px;
+  }
+  
+  .card-icon {
+    font-size: 24px !important;
+    right: 16px !important;
+  }
+  
+  .profile-card.risk-assessment .card-icon {
+    top: 24px;
+  }
+  
+  .questions-list {
+    max-height: 250px;
+  }
+  
+  .question-list-item {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+  }
+}
+
 .profile-card.full-name {
   background-color: rgba(24, 144, 255, 0.1);
   border-left: 3px solid rgba(24, 144, 255, 0.7);
@@ -268,6 +293,7 @@ function toggleEdit() {
   background-color: rgba(245, 34, 45, 0.1);
   border-left: 3px solid rgba(245, 34, 45, 0.7);
   padding-bottom: 5px; /* 增加底部padding，确保动画不溢出 */
+  overflow: hidden; /* 确保内容不溢出 */
 }
 
 .profile-card.risk-assessment:hover {
