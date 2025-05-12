@@ -12,7 +12,11 @@ const routes = [
     { path: '/', component: Landing },
     { path: '/login', component: Login },
     { path: '/forgotpw', component: ForgotPassword},
-    { path: '/patient', component: Dashboard },
+    { 
+        path: '/patient', 
+        component: Dashboard,
+        meta: { requiresAuth: true } // Need authentication
+    },
     { path: '/prescreenform',  component: PreScreenForm},
     { path: '/mapdashboard', component: MapDashboard},
     { path: '/userroleselect', name: 'UserRoleSelect', component: UserRoleSelect},
@@ -23,5 +27,32 @@ const router = createRouter({
     history: createWebHashHistory(),
     routes,
 })
+
+// Global navigation guard
+// This guard checks if the user is authenticated before accessing certain routes
+// and redirects to the login page if not.
+// It also saves the original route to redirect back after successful login.
+// This is useful for protecting routes that require authentication.
+router.beforeEach((to, from, next) => {
+    // Check if the route requires authentication
+    if (to.matched.some(record => record.meta.requiresAuth)) {
+        // Check if the user is logged in
+        const isLoggedIn = localStorage.getItem('token') !== null;
+        
+        if (!isLoggedIn) {
+            // If no, redirect to login page
+            next({
+                path: '/login',
+                // Save the original route to redirect back after login
+                query: { redirect: to.fullPath }
+            });
+        } else {
+            next();
+        }
+    } else {
+        // No authentication required, proceed to the route
+        next();
+    }
+});
 
 export default router

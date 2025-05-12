@@ -95,7 +95,8 @@ export default {
   methods: {
     toggleShowPassword() {
       this.showPassword = !this.showPassword;
-    },    async handleLogin() {
+    },    
+    async handleLogin() {
       try {
         // 使用mockBackend中的login函数
         const response = await login({
@@ -108,8 +109,11 @@ export default {
         // 保存当前用户的email，用于获取个人资料
         localStorage.setItem('currentUserEmail', this.email);
 
-        // Redirect to a protected page or dashboard after successful login
-        this.$router.push('/patient');
+        // Get previous route query
+        const redirectPath = this.$route.query.redirect || '/patient';
+        
+        // Redirect
+        this.$router.push(redirectPath);
       } catch (error) {
         console.error('Login failed:', error);
         alert('Invalid credentials!');
