@@ -4,6 +4,7 @@ import ForgotPassword from '@/views/login/ForgotPassword.vue';
 import Dashboard from '@/views/patient/dashboard.vue'
 import UserRoleSelect from '@/views/signup/UserRoleSelect.vue';
 import UserRegister from '@/views/signup/UserRegister.vue';
+import UserRegisterLegacy from '@/views/signup/UserRegisterLegacy.vue';
 import PreScreenForm from '@/views/signup/PreScreenForm.vue';
 import { createWebHistory, createRouter } from 'vue-router';
 import MapDashboard from '@/views/map/MapDashboard.vue';
@@ -22,6 +23,7 @@ const routes = [
     { path: '/mapdashboard', component: MapDashboard},
     { path: '/userroleselect', name: 'UserRoleSelect', component: UserRoleSelect},
     { path: '/userregister/:role?', name: 'UserRegister', component: UserRegister, props: true},
+    { path: '/userregister-legacy/:role?', name: 'UserRegisterLegacy', component: UserRegisterLegacy, props: true},
     { path: '/auth/callback', name: 'OAuthCallback', component: OAuthCallBack}
 ]
 

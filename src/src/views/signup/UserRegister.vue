@@ -5,6 +5,9 @@
       <img src="@/assets/google_icon.png" alt="Google Icon" class="google-icon" />
       Sign up with Google
     </button>
+    <div class="legacy-link">
+      <router-link :to="{name: 'UserRegisterLegacy', params: {role}}">Use legacy sign up</router-link>
+    </div>
   </div>
 </template>
 
@@ -70,5 +73,22 @@ h1 {
   width: 20px;
   height: 20px;
   margin-right: 0.5rem;
+}
+
+.legacy-link {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.legacy-link a {
+  color: white;
+  text-decoration: underline;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.legacy-link a:hover {
+  opacity: 1;
 }
 </style>
