@@ -16,7 +16,7 @@ import { getUserProfile } from '@/api/mockUser';
 const selectedKeys = ref(['1']);
 const showLogoutModal = ref(false);
 const router = useRouter();
-const userProfile = ref(null);
+const username = ref('Loading...');
 const isCollapsed = ref(false); // Sidebar collapsed state
 
 function showProfile() {
@@ -29,16 +29,19 @@ function handleLogoutTab() {
 
 function confirmLogout() {
     showLogoutModal.value = false;
-    // 清除localStorage中的用户相关信息
-    localStorage.removeItem('token');
-    localStorage.removeItem('currentUserEmail');
     router.push('/'); // Redirect to the login or home page
 }
 
-// Get user profile data
-onMounted(async () => {
-    userProfile.value = await getUserProfile();
-});
+const fetchUsername = async () => {
+  try {
+    const currentEmail = localStorage.getItem('currentUserEmail');
+    const profile = await getUserProfile(currentEmail);
+    username.value = profile.fullName || 'Guest User'; // Fallback to 'Guest User' if fullName is not available
+  } catch (error) {
+    console.error('Get username failed', error);
+    username.value = 'Guest User';
+  }
+};
 
 // Function to handle window resize event
 function handleResize() {
@@ -52,8 +55,9 @@ function handleSwitchToIncidents() {
 }
 
 onMounted(() => {
-    handleResize();
-    window.addEventListener('resize', handleResize);
+  fetchUsername();
+  handleResize();
+  window.addEventListener('resize', handleResize);
 });
 
 onBeforeUnmount(() => {

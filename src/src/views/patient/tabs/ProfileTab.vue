@@ -1,23 +1,24 @@
 <template>
-    <div style="display: flex; justify-content: space-between; align-items: center; position: relative; overflow: hidden;">
-        <h1 style="margin-bottom: 24px; font-size: 28px">Profile</h1>
-        <a-button 
-            :class="['edit-button', 
-                    isEditing && !showCheckmark ? 'primary' : '', 
-                    showCheckmark ? 'checkmark' : '',
-                    isButtonFading ? 'fading' : '']" 
-            @click="toggleEdit">
-            <template v-if="showCheckmark">
-                <div class="success-circle">
-                    <check-outlined />
-                </div>
-            </template>
-            <template v-else>
-                {{ isEditing ? 'Done' : 'Edit' }}
-            </template>
-        </a-button>
-    </div>                    
-    <a-row gutter="16">
+    <div v-if="isLoaded">
+        <div style="display: flex; justify-content: space-between; align-items: center; position: relative; overflow: hidden;">
+            <h1 style="margin-bottom: 24px; font-size: 28px">Profile</h1>
+            <a-button 
+                :class="['edit-button', 
+                        isEditing && !showCheckmark ? 'primary' : '', 
+                        showCheckmark ? 'checkmark' : '',
+                        isButtonFading ? 'fading' : '']" 
+                @click="toggleEdit">
+                <template v-if="showCheckmark">
+                    <div class="success-circle">
+                        <check-outlined />
+                    </div>
+                </template>
+                <template v-else>
+                    {{ isEditing ? 'Done' : 'Edit' }}
+                </template>
+            </a-button>
+        </div>                    
+        <a-row gutter="16">
         <a-col :span="8">                            
             <a-card :bordered="false" class="profile-card full-name" style="margin-bottom: 24px;">
                 <div class="card-icon">
@@ -67,78 +68,64 @@
             </a-card>
         </a-col>
     </a-row>
+    </div>
+    <div v-else class="loading-container">
+        <a-spin size="large" tip="Loading..." />
+    </div>
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue';
-import { useRouter } from 'vue-router';
+import { ref, computed } from 'vue';
 import { 
     CheckOutlined,
     IdcardOutlined,
     CalendarOutlined,
     MailOutlined
 } from '@ant-design/icons-vue';
-import { DatePicker } from 'ant-design-vue';
+import { DatePicker, Spin } from 'ant-design-vue';
 import dayjs from 'dayjs';
 import { getUserProfile, updateUserProfile } from '@/api/mockUser';
 
-const router = useRouter();
-const userProfile = ref({
-    fullName: 'John Doe',
-    role: 'Engineer',
-    ageGroup: '30-40',
-    location: 'New York',
-    techProficiency: 'High',
-    preferredCommunication: 'Email',
-    informationSources: 'Online',
-    toolsUsed: 'Laptop, Smartphone',
-});
+const userProfile = ref(null); // User profile data
+const isLoaded = ref(false); // Data loading state
+const editableProfile = ref({}); // Editable profile data
+const birthdayDate = ref(null); // DatePicker value
+const isEditing = ref(false); // Edit mode state
+const showCheckmark = ref(false); // Checkmark visibility state
+const isButtonFading = ref(false); // Button fading state
 
-const editableProfile = ref({});
-const birthdayDate = ref(null); // 日期选择器使用的日期对象
-const isEditing = ref(false);
-const showCheckmark = ref(false); // 控制显示勾头的状态
-const isButtonFading = ref(false); // 控制按钮淡入淡出效果
-
-// 获取用户名显示
-const username = computed(() => {
-  return userProfile.value ? userProfile.value.fullName : 'user';
-});
-
-// 获取用户个人资料的函数，增加错误处理
+// Retrieve user profile data
 const fetchUserProfile = async () => {
   try {
-    // 从localStorage获取当前登录用户的email
     const currentEmail = localStorage.getItem('currentUserEmail');
     userProfile.value = await getUserProfile(currentEmail);
+    isLoaded.value = true;
   } catch (error) {
-    console.error('获取用户资料失败', error);
-    // 可以添加默认用户资料作为备选
+    console.error('Get user profile failed', error);
     userProfile.value = {
       fullName: "Guest User",
       birthday: "1960-01-01",
       email: "guest@example.com"
     };
+    isLoaded.value = true;
   }
 };
 
-// Get user profile data
-onMounted(() => {
-  fetchUserProfile();
-});
+// Fetch user profile data on component mount
+fetchUserProfile();
 
-// 格式化生日日期
+// Format birthday for display
 const formattedBirthday = computed(() => {
   if (!userProfile.value || !userProfile.value.birthday) return '';
   
   try {
-    // 将日期格式从YYYY-MM-DD转换为更友好的格式（例如：May 15, 1965）
+    // Use toLocaleDateString for better formatting
     const options = { year: 'numeric', month: 'long', day: 'numeric' };
     const date = new Date(userProfile.value.birthday);
     return date.toLocaleDateString('en-US', options);
   } catch (error) {
-    console.error('格式化日期失败', error);
-    return userProfile.value.birthday; // 返回原始日期字符串
+    console.error('Formatting date failed', error);
+    return userProfile.value.birthday; // Return original string if formatting fails
   }
 });
 
@@ -192,11 +179,9 @@ function toggleEdit() {
         } else {
             birthdayDate.value = dayjs(); // 如果没有生日数据，使用当前日期
         }
-        
         isEditing.value = true;
     }
 }
-
 </script>
 
 <style scoped>
@@ -208,9 +193,8 @@ function toggleEdit() {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* 添加淡淡的背景色 */
 .profile-card.full-name {
-  background-color: rgba(24, 144, 255, 0.1); /* 淡蓝色背景 */
+  background-color: rgba(24, 144, 255, 0.1);
   border-left: 3px solid rgba(24, 144, 255, 0.7);
 }
 
@@ -220,7 +204,7 @@ function toggleEdit() {
 }
 
 .profile-card.age-group {
-  background-color: rgba(82, 196, 26, 0.1); /* 淡绿色背景 - 生日信息 */
+  background-color: rgba(82, 196, 26, 0.1);
   border-left: 3px solid rgba(82, 196, 26, 0.7);
 }
 
@@ -230,7 +214,7 @@ function toggleEdit() {
 }
 
 .profile-card.email {
-  background-color: rgba(250, 173, 20, 0.1); /* 淡黄色背景 */
+  background-color: rgba(250, 173, 20, 0.1);
   border-left: 3px solid rgba(250, 173, 20, 0.7);
 }
 
@@ -249,79 +233,77 @@ function toggleEdit() {
   font-size: 16px;
 }
 
-/* 删除旧的afterd伪元素CSS，因为现在使用card-icon组件 */
-
 .card-icon {
   position: absolute;
   top: 50%;
-  right: 24px; /* 增加了距离右侧的距离 */
-  font-size: 32px; /* 增加图标大小从24px到32px */
-  opacity: 0.5; /* 略微增加不透明度，使图标更明显 */
+  right: 24px;
+  font-size: 32px;
+  opacity: 0.5;
   transform: translateY(-50%);
-  transition: all 0.3s ease; /* 修改为all，使所有属性变化都有过渡效果 */
+  transition: all 0.3s ease;
   color: inherit;
 }
 
 .profile-card.full-name .card-icon {
-  color: rgba(24, 144, 255, 0.8); /* 淡蓝色图标 */
+  color: rgba(24, 144, 255, 0.8);
 }
 
 .profile-card.age-group .card-icon {
-  color: rgba(82, 196, 26, 0.8); /* 淡绿色图标 */
+  color: rgba(82, 196, 26, 0.8);
 }
 
 .profile-card.email .card-icon {
-  color: rgba(250, 173, 20, 0.8); /* 淡黄色图标 */
+  color: rgba(250, 173, 20, 0.8);
 }
 
 .profile-card:hover .card-icon {
-  opacity: 0.8; /* 悬停时增加图标的不透明度 */
-  transform: translateY(-50%) scale(1.1); /* 悬停时图标略微放大 */
+  opacity: 0.8;
+  transform: translateY(-50%) scale(1.1);
 }
 
 .profile-card h3,
 .profile-card p,
 .profile-card .ant-input,
 .profile-card .ant-picker {
-  width: calc(100% - 50px); /* 为图标预留空间 */
-  margin-right: 50px; /* 确保文本内容与图标不重叠 */
+  width: calc(100% - 50px);
+  margin-right: 50px;
 }
 
 .edit-button {
-  border: 1px solid #1890ff; /* 蓝色边框 */
-  color: #1890ff; /* 蓝色文字 */
-  background-color: white; /* 白底 */
-  transition: all 0.3s; /* 添加过渡效果 */
+  border: 1px solid #1890ff;
+  color: #1890ff;
+  background-color: white;
+  transition: all 0.3s;
   opacity: 1;
 }
 
 .edit-button:hover {
-  background-color: #1890ff; /* 鼠标悬停时蓝底 */
-  color: white; /* 鼠标悬停时白字 */
+  background-color: #1890ff;
+  color: white;
 }
 
 .edit-button.primary {
-  border: none; /* 移除边框 */
-  background-color: #1890ff; /* 蓝底 */
-  color: white; /* 白色文字 */
+  border: none;
+  background-color: #1890ff;
+  color: white;
 }
 
 .edit-button.checkmark {
-  border: none; /* 移除边框 */
-  background-color: transparent; /* 透明背景 */
-  box-shadow: none; /* 移除阴影 */
-  padding: 0; /* 减少内边距 */
-  margin: 0; /* 重置外边距 */
-  min-width: auto; /* 允许按钮宽度适应内容 */
-  height: auto; /* 允许按钮高度适应内容 */
-  top: 0; /* 顶部对齐 */
-  z-index: 10; /* 确保在其他元素之上 */
-  overflow: visible; /* 确保内容不会被裁剪 */
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  min-width: auto;
+  height: auto;
+  top: 0;
+  z-index: 10;
+  overflow: visible;
 }
 
 .edit-button.checkmark:hover {
-  background-color: transparent; /* 悬停时保持透明背景 */
-  color: inherit; /* 保持原有颜色 */
+  background-color: transparent;
+  color: inherit;
 }
 
 .edit-button.fading {
@@ -333,25 +315,23 @@ function toggleEdit() {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 24px; /* 进一步减小尺寸 */
-  height: 24px; /* 进一步减小尺寸 */
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background-color: #52c41a;
   color: white;
-  box-shadow: 0 2px 8px rgba(82, 196, 26, 0.5); /* 添加阴影效果 */
+  box-shadow: 0 2px 8px rgba(82, 196, 26, 0.5);
   transform: scale(1);
-  transition: transform 0.2s ease; /* 添加轻微的动画效果 */
+  transition: transform 0.2s ease;
 }
 
-/* 确保日期选择器的容器也有正确的宽度 */
 .profile-card .ant-picker,
 .profile-card :deep(.ant-picker) {
-  width: calc(100% - 50px) !important; /* 使用!important确保不被覆盖 */
+  width: calc(100% - 50px) !important;
   margin-right: 50px !important;
   box-sizing: border-box;
 }
 
-/* 日期选择器的自定义样式 */
 :deep(.ant-picker) {
   border-radius: 4px;
   border: 1px solid #d9d9d9;
@@ -366,13 +346,19 @@ function toggleEdit() {
   box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
 }
 
-/* 确保日期选择器下拉面板在最上层显示 */
 :deep(.ant-picker-dropdown) {
   z-index: 1100;
 }
 
-/* 确保图标与日期选择器之间的间距一致 */
 .profile-card.age-group .card-icon {
   z-index: 1;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+  width: 100%;
 }
 </style>
