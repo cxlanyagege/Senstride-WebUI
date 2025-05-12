@@ -21,7 +21,6 @@ const selectedKeys = ref(['1']);
 const showLogoutModal = ref(false);
 const router = useRouter();
 const userProfile = ref(null);
-const userFullname = { label: 'Full Name', value: userProfile.value.fullName },
 const isCollapsed = ref(false); // Sidebar collapsed state
 
 function showProfile() {
