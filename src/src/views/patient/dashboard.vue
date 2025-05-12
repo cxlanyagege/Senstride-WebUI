@@ -15,12 +15,16 @@ import graph2 from '@/components/graph2.vue';
 import graph3 from '@/components/graph3.vue';
 import graph4 from '@/components/graph4.vue';
 import { getUserProfile } from '@/api/mockUser';
+import { getIncidentMedia } from '@/api/mockIncidentMedia';
 
 const selectedKeys = ref(['1']);
 const showLogoutModal = ref(false);
 const router = useRouter();
 const userProfile = ref(null);
-const isCollapsed = ref(false); // Sidebar collapsed state
+const isCollapsed = ref(false);
+const mediaItems = ref([]);
+const loadingMedia = ref(false);
+const mediaError = ref(null);
 
 function showProfile() {
     selectedKeys.value = ['6'];
@@ -35,53 +39,53 @@ function confirmLogout() {
     router.push('/');
 }
 
-// Get user profile data
-onMounted(async () => {
-  userProfile.value = await getUserProfile();
-});
-
-// Function to handle accessibility button click
 function toggleAccessibility() {
     console.log('Accessibility button clicked');
     // TODO
 }
 
-// Function to handle window resize event
 function handleResize() {
     isCollapsed.value = window.innerWidth <= 768;
 }
 
-onMounted(() => {
-    handleResize();
-    window.addEventListener('resize', handleResize);
+async function fetchIncidentMedia() {
+  loadingMedia.value = true;
+  mediaError.value = null;
+  try {
+    const incidents = await getIncidentMedia();
+    mediaItems.value = incidents
+      .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+      .slice(0, 5)
+      .map(item => ({ ...item, expanded: false }));
+  } catch (error) {
+    console.error('Failed to fetch incident media:', error);
+    mediaError.value = 'Failed to load incident media';
+  } finally {
+    loadingMedia.value = false;
+  }
+}
+
+function toggleMedia(index) {
+  mediaItems.value[index].expanded = !mediaItems.value[index].expanded;
+}
+
+const graphs = [
+    { title: 'Stability - Straight Walking', icon: BarChartOutlined, component: graph1 },
+    { title: 'Stability - Uneven Ground', icon: LineChartOutlined, component: graph2 },
+    { title: 'Stability - Wet Environment', icon: LineChartOutlined, component: graph3 },
+    { title: 'Stability - Stair Climbing', icon: LineChartOutlined, component: graph4 },
+];
+
+onMounted(async () => {
+  userProfile.value = await getUserProfile();
+  await fetchIncidentMedia();
+  handleResize();
+  window.addEventListener('resize', handleResize);
 });
 
 onBeforeUnmount(() => {
-    window.removeEventListener('resize', handleResize);
+  window.removeEventListener('resize', handleResize);
 });
-
-const graphs = [
-    {
-        title: 'Stability - Straight Walking',
-        icon: 'BarChartOutlined',
-        component: graph1,
-    },
-    {
-        title: 'Stability - Uneven Ground',
-        icon: 'LineChartOutlined',
-        component: graph2,
-    },
-    {
-        title: 'Stability - Wet Environment',
-        icon: 'LineChartOutlined',
-        component: graph3,
-    },
-    {
-        title: 'Stability - Stair Climbing',
-        icon: 'LineChartOutlined',
-        component: graph4,
-    },
-];
 </script>
 
 <template>
@@ -142,62 +146,125 @@ const graphs = [
             </a-layout-header>
             <a-layout-content style="margin: 24px 16px 0">
                 <template v-if="selectedKeys[0] === '6'">
+                    <!-- Profile Section -->
                     <h1 style="margin-bottom: 24px; font-size: 28px">Profile</h1>
                     <a-row gutter="16">
                         <a-col :span="8">
                             <a-card :bordered="false" class="profile-card full-name" style="margin-bottom: 24px;">
                                 <h3>Full Name</h3>
-                                <p>{{ userProfile.fullName }}</p>
+                                <p>{{ userProfile?.fullName || 'N/A' }}</p>
                             </a-card>
                         </a-col>
                         <a-col :span="8">
                             <a-card :bordered="false" class="profile-card role" style="margin-bottom: 24px;">
                                 <h3>Role/Occupation</h3>
-                                <p>{{ userProfile.role }}</p>
+                                <p>{{ userProfile?.role || 'N/A' }}</p>
                             </a-card>
                         </a-col>
                         <a-col :span="8">
                             <a-card :bordered="false" class="profile-card age-group" style="margin-bottom: 24px;">
                                 <h3>Age Group</h3>
-                                <p>{{ userProfile.ageGroup }}</p>
+                                <p>{{ userProfile?.ageGroup || 'N/A' }}</p>
                             </a-card>
                         </a-col>
                         <a-col :span="8">
                             <a-card :bordered="false" class="profile-card location" style="margin-bottom: 24px;">
                                 <h3>Location</h3>
-                                <p>{{ userProfile.location }}</p>
+                                <p>{{ userProfile?.location || 'N/A' }}</p>
                             </a-card>
                         </a-col>
                         <a-col :span="8">
                             <a-card :bordered="false" class="profile-card tech-proficiency" style="margin-bottom: 24px;">
                                 <h3>Tech Proficiency</h3>
-                                <p>{{ userProfile.techProficiency }}</p>
+                                <p>{{ userProfile?.techProficiency || 'N/A' }}</p>
                             </a-card>
                         </a-col>
                         <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card pref-communication" style="margin-bottom: 24px;">                                
+                            <a-card :bordered="false" class="profile-card pref-communication" style="margin-bottom: 24px;">
                                 <h3>Preferred Communication Channels</h3>
-                                <p>{{ userProfile.preferredCommunication }}</p>
+                                <p>{{ userProfile?.preferredCommunication || 'N/A' }}</p>
                             </a-card>
                         </a-col>
                         <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card info-sources" style="margin-bottom: 24px;">                                
+                            <a-card :bordered="false" class="profile-card info-sources" style="margin-bottom: 24px;">
                                 <h3>Information Sources</h3>
-                                <p>{{ userProfile.informationSources }}</p>
+                                <p>{{ userProfile?.informationSources || 'N/A' }}</p>
                             </a-card>
                         </a-col>
                         <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card tools-used" style="margin-bottom: 24px;">                                
+                            <a-card :bordered="false" class="profile-card tools-used" style="margin-bottom: 24px;">
                                 <h3>Common Tools & Technologies Used</h3>
-                                <p>{{ userProfile.toolsUsed }}</p>
+                                <p>{{ userProfile?.toolsUsed || 'N/A' }}</p>
                             </a-card>
                         </a-col>
                     </a-row>
                     <a-button type="primary" style="position: fixed; bottom: 16px; right: 16px;" @click="handleLogout">Log out</a-button>
                 </template>
                 <template v-else>
+                    <!-- Main Dashboard -->
                     <h1 style="margin-bottom: 24px; font-size: 28px">Risk Score: 1-100</h1>
 
+                    <!-- Incident Media Section -->
+                    <h2 style="margin: 32px 0 16px;">Incident Media (Near Miss / Falls)</h2>
+                    <div class="incident-media-container">
+                        <a-alert
+                            v-if="mediaError"
+                            :message="mediaError"
+                            type="error"
+                            show-icon
+                            style="margin-bottom: 16px;"
+                        />
+                        <a-list
+                            bordered
+                            :data-source="mediaItems"
+                            item-layout="vertical"
+                            :loading="loadingMedia"
+                        >
+                            <template #renderItem="{ item, index }">
+                                <a-list-item>
+                                    <a-list-item-meta>
+                                        <template #title>
+                                            <a @click="toggleMedia(index)" style="cursor: pointer;">
+                                                {{ item.title }}
+                                            </a>
+                                        </template>
+                                        <template #description>
+                                            {{ item.timestamp }}
+                                        </template>
+                                    </a-list-item-meta>
+                                    <img
+                                        v-if="!item.expanded && item.type === 'image'"
+                                        :src="item.url"
+                                        :alt="'Thumbnail of ' + item.title"
+                                        style="width: 100px; height: auto; border-radius: 4px; margin-top: 8px;"
+                                    />
+                                    <video
+                                        v-if="!item.expanded && item.type === 'video'"
+                                        :src="item.url"
+                                        muted
+                                        style="width: 100px; height: auto; border-radius: 4px; margin-top: 8px;"
+                                    />
+                                    <div v-if="item.expanded" style="margin-top: 12px;">
+                                        <img
+                                            v-if="item.type === 'image'"
+                                            :src="item.url"
+                                            :alt="item.title"
+                                            style="max-width: 100%; height: auto; border-radius: 8px;"
+                                        />
+                                        <video
+                                            v-else-if="item.type === 'video'"
+                                            :src="item.url"
+                                            controls
+                                            aria-label="Incident video"
+                                            style="width: 100%; border-radius: 8px;"
+                                        />
+                                    </div>
+                                </a-list-item>
+                            </template>
+                        </a-list>
+                    </div>
+
+                    <!-- Warnings Card -->
                     <a-card :bordered="false" style="margin-bottom: 24px;">
                         <template #title>
                             <div class="card-title">
@@ -210,6 +277,8 @@ const graphs = [
                         <p>Near miss: 7:21 AM, 22/3/2025 (Wet floor, bathroom)</p>
                         <p>Near miss: 8:27 PM, 1/4/2025 (Clutter, hallway)</p>
                     </a-card>
+
+                    <!-- Graphs -->
                     <a-row :gutter="[16, 16]">
                         <a-col :span="24" :md="12" v-for="(graph, index) in graphs" :key="index">
                             <a-card :bordered="false" class="dashboard-card">
@@ -278,6 +347,13 @@ const graphs = [
   background-color: #e6e6e6;
 }
 
+.incident-media-container {
+  max-height: 400px;
+  overflow-y: auto;
+  margin-bottom: 24px;
+  padding-right: 8px;
+}
+
 :deep(.ant-menu-item-selected) {
   background-color: #b3b3b3;
 }
@@ -290,55 +366,34 @@ const graphs = [
 .profile-card::after {
   content: '';
   position: absolute;
-  bottom: 16px; /* 调整距离底部的距离 */
-  right: 16px; /* 调整距离右侧的距离 */
-  width: 40px; /* 图标宽度 */
-  height: 40px; /* 图标高度 */
-  background-size: contain; /* 确保图标按比例缩放 */
+  bottom: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  background-size: contain;
   background-repeat: no-repeat;
-  opacity: 0.5; /* 设置图标透明度 */
-  pointer-events: none; /* 确保图标不会影响交互 */
+  opacity: 0.5;
+  pointer-events: none;
 }
 
-.profile-card.full-name::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.role::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.age-group::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.location::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.tech-proficiency::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.pref-communication::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.info-sources::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
+.profile-card.full-name::after,
+.profile-card.role::after,
+.profile-card.age-group::after,
+.profile-card.location::after,
+.profile-card.tech-proficiency::after,
+.profile-card.pref-communication::after,
+.profile-card.info-sources::after,
 .profile-card.tools-used::after {
   background-image: url('@/assets/full_name.svg');
 }
 
 .hamburger-menu {
-    display: none;
+  display: none;
 }
 
 @media (max-width: 768px) {
-    .hamburger-menu {
-        display: inline-block;
-    }
+  .hamburger-menu {
+    display: inline-block;
+  }
 }
 </style>
