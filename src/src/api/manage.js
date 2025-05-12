@@ -44,7 +44,13 @@ export const getAction = (url, params) => {
 
 export const postAction = (url, data) => {
     if (url === "/register") {
-        return mockRegister(data);
+        // 确保将name和dateOfBirth字段作为fullName和birthday传递给mockRegister
+        const registrationData = {
+            ...data,
+            fullName: data.name,
+            birthday: data.dateOfBirth
+        };
+        return mockRegister(registrationData);
     } else if (url === "/login") {
         return mockLogin(data);
     } else {

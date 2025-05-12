@@ -2,12 +2,8 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import { useRouter } from 'vue-router';
 import { 
-    UserOutlined, 
-    HomeOutlined, 
-    BarChartOutlined,
-    LineChartOutlined,
-    PieChartOutlined, 
-    AreaChartOutlined,
+    UserOutlined,
+    HomeOutlined,
     WarningOutlined,
     LogoutOutlined
 } from '@ant-design/icons-vue';
@@ -33,6 +29,9 @@ function handleLogoutTab() {
 
 function confirmLogout() {
     showLogoutModal.value = false;
+    // 清除localStorage中的用户相关信息
+    localStorage.removeItem('token');
+    localStorage.removeItem('currentUserEmail');
     router.push('/'); // Redirect to the login or home page
 }
 
@@ -72,11 +71,11 @@ onBeforeUnmount(() => {
             width="220" 
             theme="light">
             <div class="logo-container">
-                <div class="avatar-container">
+                <div class="avatar-container">                    
                     <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }" icon="user">
                         <template #icon><UserOutlined /></template>
                     </a-avatar>
-                    <div class="username">user haha</div>
+                    <div class="username">{{ username }}</div>
                 </div>
             </div>
             <a-menu v-model:selectedKeys="selectedKeys" theme="light" mode="inline" class="custom-menu">
