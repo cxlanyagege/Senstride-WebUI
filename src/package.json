@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@ant-design/icons": "^5.6.1",
     "@vue-leaflet/vue-leaflet": "^0.10.1",
     "ant-design-vue": "4.2.6",
     "axios": "^1.9.0",
