@@ -47,7 +47,9 @@ function handleLogoutTab() {
 
 function confirmLogout() {
     showLogoutModal.value = false;
-    router.push('/'); // Redirect to the login or home page
+    // Clear the login token
+    localStorage.removeItem('token');
+    router.push('/'); // Redirect to landing page
 }
 
 const fetchUsername = async () => {
