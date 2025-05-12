@@ -5,7 +5,8 @@ import {
     UserOutlined,
     HomeOutlined,
     WarningOutlined,
-    LogoutOutlined
+    LogoutOutlined,
+    MenuOutlined
 } from '@ant-design/icons-vue';
 import MainTab from './tabs/MainTab.vue';
 import ProfileTab from './tabs/ProfileTab.vue';
@@ -17,7 +18,8 @@ const selectedKeys = ref(['1']);
 const showLogoutModal = ref(false);
 const router = useRouter();
 const username = ref('Loading...');
-const isCollapsed = ref(false); // Sidebar collapsed state
+const sidebarVisible = ref(true);
+const isMobile = ref(false);
 
 function showProfile() {
     selectedKeys.value = ['3'];
@@ -45,7 +47,18 @@ const fetchUsername = async () => {
 
 // Function to handle window resize event
 function handleResize() {
-    isCollapsed.value = window.innerWidth <= 768;
+    if(window.innerWidth <= 768) {
+        sidebarVisible.value = false;
+        isMobile.value = true;
+    } else {
+        sidebarVisible.value = true;
+        isMobile.value = false;
+    }
+}
+
+// Function to toggle sidebar visibility
+function toggleSidebar() {
+    sidebarVisible.value = !sidebarVisible.value;
 }
 
 // Function to handle tab switching from MainTab component
@@ -67,13 +80,24 @@ onBeforeUnmount(() => {
 
 <template>
     <a-layout style="min-height: 100vh">
+        <div class="hamburger-menu" @click="toggleSidebar">
+            <a-button type="primary" shape="circle" size="large">
+                <template #icon><MenuOutlined /></template>
+            </a-button>
+        </div>
+        
+        <!-- Overlay for mobile view -->
+        <transition name="fade">
+            <div v-if="sidebarVisible && isMobile" class="sidebar-overlay" @click="sidebarVisible = false"></div>
+        </transition>
+          
         <!-- Sidebar -->
-        <a-layout-sider 
-            :collapsed="isCollapsed" 
-            collapsible 
-            @collapse="isCollapsed = !isCollapsed" 
-            width="220" 
-            theme="light">
+        <transition name="slide">
+            <a-layout-sider 
+                v-if="sidebarVisible"
+                width="220" 
+                theme="light"
+                class="sidebar">
             <div class="logo-container">
                 <div class="avatar-container">                    
                     <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }" icon="user">
@@ -101,6 +125,7 @@ onBeforeUnmount(() => {
                 </a-menu-item>
             </a-menu>
         </a-layout-sider>
+        </transition>
 
         <!-- Main Content -->
         <a-layout>
@@ -183,11 +208,58 @@ onBeforeUnmount(() => {
 
 .hamburger-menu {
     display: none;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 998;
 }
 
 @media (max-width: 768px) {
     .hamburger-menu {
         display: inline-block;
     }
+    
+    /* When sidebar is visible on mobile, make it fixed */
+    .sidebar {
+        position: fixed !important;
+        height: 100vh;
+        z-index: 999;
+        left: 0;
+        top: 0;
+        box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+    }
+}
+
+/* Fade in/out animation for overlay */
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+    opacity: 0;
+}
+
+/* Slide in/out animation for sidebar */
+.slide-enter-active,
+.slide-leave-active {
+    transition: transform 0.3s ease;
+}
+
+.slide-enter-from,
+.slide-leave-to {
+    transform: translateX(-100%);
 }
 </style>
