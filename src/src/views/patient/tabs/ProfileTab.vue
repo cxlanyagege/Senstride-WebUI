@@ -71,9 +71,13 @@
                 <div class="card-icon">
                     <AlertOutlined />
                 </div>                
-                <h3>Risks Form</h3>
-                <div class="questions-list">
-                    <div v-for="(question, qIndex) in questionList" :key="qIndex" class="question-list-item">
+                <h3>Risks Form</h3>                <div class="questions-list">
+                    <div 
+                        v-for="(question, qIndex) in questionList" 
+                        :key="qIndex" 
+                        class="question-list-item"
+                        :style="{ animationDelay: `${qIndex * 0.1}s` }"
+                    >
                         <div class="question-number">{{ qIndex + 1 }}.</div>
                         <div class="question-text">{{ question.text }}</div>
                     </div>
@@ -113,8 +117,14 @@ const questionList = ref([]); // 问题列表
 
 // 初始化滚动问题
 const initScrollingQuestions = () => {
-  // 直接使用问题数据
-  questionList.value = [...riskQuestions.value];
+  // 清空列表
+  questionList.value = [];
+  
+  // 使用setTimeout创建微小延迟以触发动画重置
+  setTimeout(() => {
+    // 重新填充问题列表
+    questionList.value = [...riskQuestions.value];
+  }, 50);
 };
 
 // Retrieve user profile data
@@ -139,7 +149,10 @@ fetchUserProfile();
 
 // 初始化滚动问题
 onMounted(() => {
-  initScrollingQuestions();
+  // 添加一个短暂延迟以确保DOM渲染完成后再显示动画
+  setTimeout(() => {
+    initScrollingQuestions();
+  }, 100);
 });
 
 // Format birthday for display
@@ -254,6 +267,7 @@ function toggleEdit() {
 .profile-card.risk-assessment {
   background-color: rgba(245, 34, 45, 0.1);
   border-left: 3px solid rgba(245, 34, 45, 0.7);
+  padding-bottom: 5px; /* 增加底部padding，确保动画不溢出 */
 }
 
 .profile-card.risk-assessment:hover {
@@ -409,9 +423,18 @@ function toggleEdit() {
 .questions-list {
   width: 100%;
   max-height: 300px;
-  overflow-y: auto;
+  overflow-y: scroll;
   overflow-x: hidden;
   padding: 5px 0;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+/* 隐藏滚动条但保留滚动功能 */
+.questions-list::-webkit-scrollbar {
+  width: 0px;
+  background: transparent; /* Chrome/Safari/Webkit */
+  display: none;
 }
 
 .question-list-item {
@@ -422,6 +445,22 @@ function toggleEdit() {
   border-radius: 8px;
   transition: all 0.3s ease;
   overflow: hidden;
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .question-list-item:hover {
