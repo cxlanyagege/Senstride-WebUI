@@ -67,6 +67,19 @@
                 </template>
             </a-card>
         </a-col>
+        <a-col :span="24">                            
+            <a-card :bordered="false" class="profile-card risk-assessment" style="margin-bottom: 24px;">
+                <div class="card-icon">
+                    <AlertOutlined />
+                </div>                <h3>Risks Form</h3>                <div class="questions-container">
+                    <div class="scrolling-questions">
+                        <div v-for="(question, qIndex) in questionList" :key="qIndex" class="scroll-question-item">
+                            {{ question.text }}
+                        </div>
+                    </div>
+                </div>
+            </a-card>
+        </a-col>
     </a-row>
     </div>
     <div v-else class="loading-container">
@@ -75,16 +88,18 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { 
     CheckOutlined,
     IdcardOutlined,
     CalendarOutlined,
-    MailOutlined
+    MailOutlined,
+    AlertOutlined
 } from '@ant-design/icons-vue';
-import { DatePicker, Spin } from 'ant-design-vue';
+import { DatePicker } from 'ant-design-vue';
 import dayjs from 'dayjs';
 import { getUserProfile, updateUserProfile } from '@/api/mockUser';
+import riskQuestionsData from '@/data/formquestions.json';
 
 const userProfile = ref(null); // User profile data
 const isLoaded = ref(false); // Data loading state
@@ -93,6 +108,14 @@ const birthdayDate = ref(null); // DatePicker value
 const isEditing = ref(false); // Edit mode state
 const showCheckmark = ref(false); // Checkmark visibility state
 const isButtonFading = ref(false); // Button fading state
+const riskQuestions = ref(riskQuestionsData); // 风险评估问题数据
+const questionList = ref([]); // 问题列表
+
+// 初始化滚动问题
+const initScrollingQuestions = () => {
+  // 直接使用问题数据
+  questionList.value = [...riskQuestions.value];
+};
 
 // Retrieve user profile data
 const fetchUserProfile = async () => {
@@ -113,6 +136,11 @@ const fetchUserProfile = async () => {
 
 // Fetch user profile data on component mount
 fetchUserProfile();
+
+// 初始化滚动问题
+onMounted(() => {
+  initScrollingQuestions();
+});
 
 // Format birthday for display
 const formattedBirthday = computed(() => {
@@ -223,6 +251,16 @@ function toggleEdit() {
   box-shadow: 0 4px 12px rgba(250, 173, 20, 0.2);
 }
 
+.profile-card.risk-assessment {
+  background-color: rgba(245, 34, 45, 0.1);
+  border-left: 3px solid rgba(245, 34, 45, 0.7);
+}
+
+.profile-card.risk-assessment:hover {
+  background-color: rgba(245, 34, 45, 0.15);
+  box-shadow: 0 4px 12px rgba(245, 34, 45, 0.2);
+}
+
 .profile-card h3 {
   color: #333;
   margin-bottom: 16px;
@@ -254,6 +292,11 @@ function toggleEdit() {
 
 .profile-card.email .card-icon {
   color: rgba(250, 173, 20, 0.8);
+}
+
+.profile-card.risk-assessment .card-icon {
+  color: rgba(245, 34, 45, 0.8);
+  top: 32px;
 }
 
 .profile-card:hover .card-icon {
@@ -360,5 +403,45 @@ function toggleEdit() {
   align-items: center;
   height: 300px;
   width: 100%;
+}
+
+/* 风险评估滚动问题样式 */
+.questions-container {
+  position: relative;
+  width: 100%;
+  height: 60px;
+  overflow: hidden;
+  background-color: rgba(245, 34, 45, 0.05);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.scrolling-questions {
+  display: flex;
+  position: absolute;
+  white-space: nowrap;
+  animation: scroll-questions 30s linear infinite;
+  height: 100%;
+  align-items: center;
+}
+
+.scroll-question-item {
+  display: inline-block;
+  margin-right: 60px;
+  font-weight: 500;
+  color: rgba(245, 34, 45, 0.9);
+  padding: 5px 10px;
+  background-color: rgba(245, 34, 45, 0.08);
+  border-radius: 10px;
+}
+
+@keyframes scroll-questions {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 </style>
