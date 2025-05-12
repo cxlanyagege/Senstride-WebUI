@@ -2,7 +2,9 @@
   <div class="role-select-container">
     <div class="overlay" :style="{ backgroundImage: `url(${backgroundImage})` }"></div>
     <div class="content-wrapper">
+      <!-- SenStride Icon -->
       <h1>Please Select Your Role</h1>
+      <img :src="senstrideLogo" alt="SenStride Logo" class="senstride-logo-fixed" />
       <p class="subtitle">Select your role first to start the registration process</p>
       <div class="role-options">
         <div
@@ -69,6 +71,7 @@ import backgroundImage from '@/assets/background.jpg';
 import userAvatar from '@/assets/user_avatar.png';
 import clinicianAvatar from '@/assets/clinician_avatar.png';
 import adminAvatar from '@/assets/admin_avatar.png';
+import senstrideLogo from '@/assets/senstride Icon.svg';
 
 export default {
   name: 'UserRoleSelect',
@@ -79,6 +82,7 @@ export default {
       userAvatar,
       clinicianAvatar,
       adminAvatar,
+      senstrideLogo,
     };
   },
   methods: {
@@ -98,6 +102,16 @@ export default {
 </script>
 
 <style scoped>
+.senstride-logo-fixed {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  z-index: 9999;
+}
+
 .role-select-container {
   position: fixed;
   top: 0;
@@ -153,7 +167,7 @@ h1 {
   font-size: 3.5rem;
   font-weight: 700;
   font-family: 'Open Sans', sans-serif;
-  background: linear-gradient(90deg, #FF0080, #7928CA);
+  background: linear-gradient(90deg, #1E3A8A,rgb(94, 135, 200));
   -webkit-background-clip: text;
   color: transparent;
   margin-bottom: 0.2rem;
@@ -184,11 +198,11 @@ h1 {
 .role-card:hover {
   transform: translateY(-0.5rem);
   box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1);
-  border-color: #FF0080;
+  border-color: #4a90e2;
 }
 
 .role-card.selected {
-  border-color: #FF0080;
+  border-color: #4a90e2;
   background: #f5faff;
   box-shadow: 0 0 1rem rgba(74, 144, 226, 0.3);
 }
@@ -211,7 +225,7 @@ h1 {
   font-family: 'Open Sans', sans-serif;
   font-size: 1.5rem;
   font-weight: bold; /* Bold the label */
-  background: linear-gradient(90deg, #FF0080, #7928CA);
+  background: linear-gradient(90deg, #1E3A8A,rgb(94, 135, 200));
   -webkit-background-clip: text;
   color: transparent;
   cursor: pointer;
@@ -233,7 +247,7 @@ h1 {
   border-radius: 0.5rem;
   cursor: pointer;
   transition: transform 0.2s;
-  background: linear-gradient(90deg, #FF0080, #7928CA);
+  background: linear-gradient(90deg, #1E3A8A,rgb(94, 135, 200));
   color: white;
 }
 
