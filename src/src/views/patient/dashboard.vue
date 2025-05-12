@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref, onMounted, onBeforeUnmount, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { 
     UserOutlined,
@@ -20,6 +20,14 @@ const router = useRouter();
 const username = ref('Loading...');
 const sidebarVisible = ref(true);
 const isMobile = ref(false);
+
+// Handle sidebar margin based on platform
+const mainContentStyle = computed(() => {
+  if (!sidebarVisible.value || isMobile.value) {
+    return { marginLeft: '0' };
+  }
+  return { marginLeft: '220px' };
+});
 
 function showProfile() {
     selectedKeys.value = ['3'];
@@ -128,7 +136,7 @@ onBeforeUnmount(() => {
         </transition>
 
         <!-- Main Content -->
-        <a-layout>
+        <a-layout class="main-content-wrapper" :style="mainContentStyle">
             <a-layout-content style="margin: 24px 16px 0">
                 <template v-if="selectedKeys[0] === '1'">
                     <!-- Added the event listener to handle switchToIncidents events -->
@@ -225,9 +233,20 @@ onBeforeUnmount(() => {
     z-index: 998;
 }
 
+/* Main content wrapper */
+.main-content-wrapper {
+    margin-left: 220px;
+    transition: margin-left 0.3s ease;
+}
+
 @media (max-width: 768px) {
     .hamburger-menu {
         display: inline-block;
+    }
+    
+    /* No need applying margin when sidebar is hidden */
+    .main-content-wrapper {
+        margin-left: 0;
     }
     
     /* When sidebar is visible on mobile, make it fixed */
@@ -261,5 +280,15 @@ onBeforeUnmount(() => {
 .slide-enter-from,
 .slide-leave-to {
     transform: translateX(-100%);
+}
+
+/* Sidebar fixed style */
+.sidebar {
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    left: 0;
+    top: 0;
+    z-index: 999;
 }
 </style>
