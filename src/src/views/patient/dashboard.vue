@@ -63,7 +63,6 @@ const fetchUsername = async () => {
   }
 };
 
-// Function to handle window resize event
 function handleResize() {
     if(window.innerWidth <= 768) {
         sidebarVisible.value = false;
@@ -92,7 +91,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
-    window.removeEventListener('resize', handleResize);
+  window.removeEventListener('resize', handleResize);
 });
 </script>
 
