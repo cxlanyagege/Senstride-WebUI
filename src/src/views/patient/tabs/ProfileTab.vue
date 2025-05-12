@@ -66,16 +66,16 @@
                     <p>{{ userProfile.email }}</p>
                 </template>
             </a-card>
-        </a-col>
-        <a-col :span="24">                            
+        </a-col>        <a-col :span="24">                            
             <a-card :bordered="false" class="profile-card risk-assessment" style="margin-bottom: 24px;">
                 <div class="card-icon">
                     <AlertOutlined />
-                </div>                <h3>Risks Form</h3>                <div class="questions-container">
-                    <div class="scrolling-questions">
-                        <div v-for="(question, qIndex) in questionList" :key="qIndex" class="scroll-question-item">
-                            {{ question.text }}
-                        </div>
+                </div>                
+                <h3>Risks Form</h3>
+                <div class="questions-list">
+                    <div v-for="(question, qIndex) in questionList" :key="qIndex" class="question-list-item">
+                        <div class="question-number">{{ qIndex + 1 }}.</div>
+                        <div class="question-text">{{ question.text }}</div>
                     </div>
                 </div>
             </a-card>
@@ -405,43 +405,41 @@ function toggleEdit() {
   width: 100%;
 }
 
-/* 风险评估滚动问题样式 */
-.questions-container {
-  position: relative;
+/* 问题列表样式 */
+.questions-list {
   width: 100%;
-  height: 60px;
-  overflow: hidden;
-  background-color: rgba(245, 34, 45, 0.05);
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 5px 0;
 }
 
-.scrolling-questions {
+.question-list-item {
   display: flex;
-  position: absolute;
-  white-space: nowrap;
-  animation: scroll-questions 30s linear infinite;
-  height: 100%;
-  align-items: center;
-}
-
-.scroll-question-item {
-  display: inline-block;
-  margin-right: 60px;
-  font-weight: 500;
-  color: rgba(245, 34, 45, 0.9);
-  padding: 5px 10px;
+  padding: 10px 15px;
+  margin-bottom: 8px;
   background-color: rgba(245, 34, 45, 0.08);
-  border-radius: 10px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  overflow: hidden;
 }
 
-@keyframes scroll-questions {
-  0% {
-    transform: translateX(100%);
-  }
-  100% {
-    transform: translateX(-100%);
-  }
+.question-list-item:hover {
+  background-color: rgba(245, 34, 45, 0.12);
+  transform: translateX(5px);
+}
+
+.question-number {
+  font-weight: bold;
+  color: rgba(245, 34, 45, 0.9);
+  margin-right: 10px;
+  min-width: 25px;
+}
+
+.question-text {
+  color: rgba(245, 34, 45, 0.9);
+  font-weight: 500;
+  flex: 1;
+  word-break: break-word;
 }
 </style>
