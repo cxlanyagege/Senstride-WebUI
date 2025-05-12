@@ -8,12 +8,13 @@ import {
     LineChartOutlined,
     PieChartOutlined, 
     AreaChartOutlined,
-    WarningOutlined
+    WarningOutlined,
+    LogoutOutlined
 } from '@ant-design/icons-vue';
-import graph1 from '@/components/graph1.vue';
-import graph2 from '@/components/graph2.vue';
-import graph3 from '@/components/graph3.vue';
-import graph4 from '@/components/graph4.vue';
+import MainTab from './tabs/MainTab.vue';
+import ProfileTab from './tabs/ProfileTab.vue';
+import IncidentsTab from './tabs/IncidentsTab.vue';
+
 import { getUserProfile } from '@/api/mockUser';
 
 const selectedKeys = ref(['1']);
@@ -23,32 +24,32 @@ const userProfile = ref(null);
 const isCollapsed = ref(false); // Sidebar collapsed state
 
 function showProfile() {
-    selectedKeys.value = ['6'];
+    selectedKeys.value = ['3'];
 }
 
-function handleLogout() {
-    showLogoutModal.value = true;
+function handleLogoutTab() {
+    showLogoutModal.value = true; // Show the confirmation modal
 }
 
 function confirmLogout() {
     showLogoutModal.value = false;
-    router.push('/');
+    router.push('/'); // Redirect to the login or home page
 }
 
 // Get user profile data
 onMounted(async () => {
-  userProfile.value = await getUserProfile();
+    userProfile.value = await getUserProfile();
 });
-
-// Function to handle accessibility button click
-function toggleAccessibility() {
-    console.log('Accessibility button clicked');
-    // TODO
-}
 
 // Function to handle window resize event
 function handleResize() {
     isCollapsed.value = window.innerWidth <= 768;
+}
+
+// Function to handle tab switching from MainTab component
+function handleSwitchToIncidents() {
+    console.log('Switching to Incidents tab from Dashboard component');
+    selectedKeys.value = ['2'];
 }
 
 onMounted(() => {
@@ -59,29 +60,6 @@ onMounted(() => {
 onBeforeUnmount(() => {
     window.removeEventListener('resize', handleResize);
 });
-
-const graphs = [
-    {
-        title: 'Stability - Straight Walking',
-        icon: 'BarChartOutlined',
-        component: graph1,
-    },
-    {
-        title: 'Stability - Uneven Ground',
-        icon: 'LineChartOutlined',
-        component: graph2,
-    },
-    {
-        title: 'Stability - Wet Environment',
-        icon: 'LineChartOutlined',
-        component: graph3,
-    },
-    {
-        title: 'Stability - Stair Climbing',
-        icon: 'LineChartOutlined',
-        component: graph4,
-    },
-];
 </script>
 
 <template>
@@ -101,142 +79,49 @@ const graphs = [
                     <div class="username">user haha</div>
                 </div>
             </div>
-            <a-menu v-model:selectedKeys="selectedKeys" theme="light" mode="inline">
-                <a-menu-item key="1">
+            <a-menu v-model:selectedKeys="selectedKeys" theme="light" mode="inline" class="custom-menu">
+                <a-menu-item key="1" class="custom-menu-item">
                     <HomeOutlined />
                     <span>Main</span>
                 </a-menu-item>
-                <a-menu-item key="2">
-                    <BarChartOutlined />
-                    <span>Chart 1</span>
+                <a-menu-item key="2" class="custom-menu-item">
+                    <WarningOutlined />
+                    <span>Incidents</span>
                 </a-menu-item>
-                <a-menu-item key="3">
-                    <LineChartOutlined />
-                    <span>Chart 2</span>
-                </a-menu-item>
-                <a-menu-item key="4">
-                    <PieChartOutlined />
-                    <span>Chart 3</span>
-                </a-menu-item>
-                <a-menu-item key="5">
-                    <AreaChartOutlined />
-                    <span>Chart 4</span>
-                </a-menu-item>
-                <a-menu-item key="6" @click="showProfile">
+                <a-menu-item key="3" @click="showProfile" class="custom-menu-item">
                     <UserOutlined />
                     <span>Profile</span>
+                </a-menu-item>
+                <a-menu-item key="4" @click="handleLogoutTab" class="custom-menu-item">
+                    <LogoutOutlined />
+                    <span>Log Out</span>
                 </a-menu-item>
             </a-menu>
         </a-layout-sider>
 
         <!-- Main Content -->
         <a-layout>
-            <a-layout-header style="background: #fff; padding: 0;">
-                <a-button 
-                    type="text" 
-                    icon="menu" 
-                    class="hamburger-menu" 
-                    @click="isCollapsed = !isCollapsed" 
-                    style="margin-left: 16px; display: none;"
-                />
-            </a-layout-header>
             <a-layout-content style="margin: 24px 16px 0">
-                <template v-if="selectedKeys[0] === '6'">
-                    <h1 style="margin-bottom: 24px; font-size: 28px">Profile</h1>
-                    <a-row gutter="16">
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card full-name" style="margin-bottom: 24px;">
-                                <h3>Full Name</h3>
-                                <p>{{ userProfile.fullName }}</p>
-                            </a-card>
-                        </a-col>
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card role" style="margin-bottom: 24px;">
-                                <h3>Role/Occupation</h3>
-                                <p>{{ userProfile.role }}</p>
-                            </a-card>
-                        </a-col>
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card age-group" style="margin-bottom: 24px;">
-                                <h3>Age Group</h3>
-                                <p>{{ userProfile.ageGroup }}</p>
-                            </a-card>
-                        </a-col>
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card location" style="margin-bottom: 24px;">
-                                <h3>Location</h3>
-                                <p>{{ userProfile.location }}</p>
-                            </a-card>
-                        </a-col>
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card tech-proficiency" style="margin-bottom: 24px;">
-                                <h3>Tech Proficiency</h3>
-                                <p>{{ userProfile.techProficiency }}</p>
-                            </a-card>
-                        </a-col>
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card pref-communication" style="margin-bottom: 24px;">                                
-                                <h3>Preferred Communication Channels</h3>
-                                <p>{{ userProfile.preferredCommunication }}</p>
-                            </a-card>
-                        </a-col>
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card info-sources" style="margin-bottom: 24px;">                                
-                                <h3>Information Sources</h3>
-                                <p>{{ userProfile.informationSources }}</p>
-                            </a-card>
-                        </a-col>
-                        <a-col :span="8">
-                            <a-card :bordered="false" class="profile-card tools-used" style="margin-bottom: 24px;">                                
-                                <h3>Common Tools & Technologies Used</h3>
-                                <p>{{ userProfile.toolsUsed }}</p>
-                            </a-card>
-                        </a-col>
-                    </a-row>
-                    <a-button type="primary" style="position: fixed; bottom: 16px; right: 16px;" @click="handleLogout">Log out</a-button>
+                <template v-if="selectedKeys[0] === '1'">
+                    <!-- Added the event listener to handle switchToIncidents events -->
+                    <MainTab @switchToIncidents="handleSwitchToIncidents" />
                 </template>
-                <template v-else>
-                    <h1 style="margin-bottom: 24px; font-size: 28px">Risk Score: 1-100</h1>
-
-                    <a-card :bordered="false" style="margin-bottom: 24px;">
-                        <template #title>
-                            <div class="card-title">
-                                <warning-outlined />
-                                <span>Warnings</span>
-                            </div>
-                        </template>
-                        <p>Item in walkway: (photo/image)</p>
-                        <p>Stability on uneven ground deteriorating: 10</p>
-                        <p>Near miss: 7:21 AM, 22/3/2025 (Wet floor, bathroom)</p>
-                        <p>Near miss: 8:27 PM, 1/4/2025 (Clutter, hallway)</p>
-                    </a-card>
-                    <a-row :gutter="[16, 16]">
-                        <a-col :span="24" :md="12" v-for="(graph, index) in graphs" :key="index">
-                            <a-card :bordered="false" class="dashboard-card">
-                                <template #title>
-                                    <div class="card-title">
-                                        <component :is="graph.icon" />
-                                        <span>{{ graph.title }}</span>
-                                    </div>
-                                </template>
-                                <component :is="graph.component" />
-                            </a-card>
-                        </a-col>
-                    </a-row>
+                <template v-else-if="selectedKeys[0] === '2'">
+                    <IncidentsTab />
+                </template>
+                <template v-else-if="selectedKeys[0] === '3'">
+                    <ProfileTab />
                 </template>
             </a-layout-content>
         </a-layout>
     </a-layout>
 
-    <a-button 
-        type="primary" 
-        shape="circle" 
-        style="position: fixed; bottom: 80px; right: 16px; z-index: 1000;" 
-        @click="toggleAccessibility">
-        ♿
-    </a-button>
-
-    <a-modal v-model:open="showLogoutModal" title="Confirm Logout" @ok="confirmLogout" @cancel="() => showLogoutModal.value = false">
+    <!-- Logout Confirmation Modal -->
+    <a-modal 
+        v-model:open="showLogoutModal" 
+        title="Confirm Logout" 
+        @ok="confirmLogout" 
+        @cancel="() => showLogoutModal.value = false">
         <p>Are you sure you want to log out?</p>
     </a-modal>
 </template>
@@ -275,61 +160,22 @@ const graphs = [
 
 .dashboard-card {
   height: 350px;
-  background-color: #e6e6e6;
+  background-color: #2d6596;
+}
+
+:deep(.custom-menu .ant-menu-item:hover) {
+  background-color: #e4f0f8 !important; /* Light blue hover color */
+  color: #042f56;
 }
 
 :deep(.ant-menu-item-selected) {
-  background-color: #b3b3b3;
+  background-color: #2d6596;
+  color: #e4f0f8;
 }
 
-.profile-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.profile-card::after {
-  content: '';
-  position: absolute;
-  bottom: 16px; /* 调整距离底部的距离 */
-  right: 16px; /* 调整距离右侧的距离 */
-  width: 40px; /* 图标宽度 */
-  height: 40px; /* 图标高度 */
-  background-size: contain; /* 确保图标按比例缩放 */
-  background-repeat: no-repeat;
-  opacity: 0.5; /* 设置图标透明度 */
-  pointer-events: none; /* 确保图标不会影响交互 */
-}
-
-.profile-card.full-name::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.role::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.age-group::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.location::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.tech-proficiency::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.pref-communication::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.info-sources::after {
-  background-image: url('@/assets/full_name.svg');
-}
-
-.profile-card.tools-used::after {
-  background-image: url('@/assets/full_name.svg');
+:deep(.custom-menu .ant-menu-item-selected:hover) {
+  background-color: #042f56  !important; /* Keep the selected color when hovering on already selected item */
+  color: #e4f0f8 !important;
 }
 
 .hamburger-menu {
