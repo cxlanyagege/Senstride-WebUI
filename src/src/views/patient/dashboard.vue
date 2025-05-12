@@ -34,6 +34,13 @@ function showProfile() {
     selectedKeys.value = ['3'];
 }
 
+// Handle avatar container style
+const avatarContainerStyle = computed(() => {
+    return {
+        cursor: 'pointer'
+    };
+});
+
 function handleLogoutTab() {
     showLogoutModal.value = true; // Show the confirmation modal
 }
@@ -108,8 +115,8 @@ onBeforeUnmount(() => {
                 theme="light"
                 class="sidebar">            
             <div class="logo-container">
-                <div class="avatar-container">                    
-                    <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }" icon="user">
+                <div class="avatar-container" @click="showProfile" :style="avatarContainerStyle">                    
+                    <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }">
                         <template #icon><UserOutlined /></template>
                     </a-avatar>
                     <div class="username">{{ username }}</div>
@@ -123,10 +130,6 @@ onBeforeUnmount(() => {
                 <a-menu-item key="2" class="custom-menu-item">
                     <WarningOutlined />
                     <span>Incidents</span>
-                </a-menu-item>
-                <a-menu-item key="3" @click="showProfile" class="custom-menu-item">
-                    <UserOutlined />
-                    <span>Profile</span>
                 </a-menu-item>
             </a-menu>
             
@@ -185,6 +188,12 @@ onBeforeUnmount(() => {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.avatar-container:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
 }
 
 .username {
