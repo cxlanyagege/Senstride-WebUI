@@ -72,6 +72,7 @@
 import eyeOpen from '@/components/icons/visible.png'
 import eyeClosed from '@/components/icons/eye.png'
 import { postAction } from '@/api/manage.js'
+import { login } from '@/api/api.js'
 import Banner from "@/components/Banner.vue"
 
 export default {
@@ -94,20 +95,25 @@ export default {
   methods: {
     toggleShowPassword() {
       this.showPassword = !this.showPassword;
-    },
-
+    },    
     async handleLogin() {
       try {
-        const response = await postAction('/login', {
+        // 使用mockBackend中的login函数
+        const response = await login({
           email: this.email,
           password: this.password,
         });
 
         // Store the JWT token in localStorage (or sessionStorage)
         localStorage.setItem('token', response.data.token);
+        // 保存当前用户的email，用于获取个人资料
+        localStorage.setItem('currentUserEmail', this.email);
 
-        // Redirect to a protected page or dashboard after successful login
-        this.$router.push('/patient');
+        // Get previous route query
+        const redirectPath = this.$route.query.redirect || '/patient';
+        
+        // Redirect
+        this.$router.push(redirectPath);
       } catch (error) {
         console.error('Login failed:', error);
         alert('Invalid credentials!');
@@ -226,7 +232,7 @@ input[type="text"] {
 }
 
 .links a:hover{
-  color:rgb(135, 131, 179);
+  color:#042f56;
 }
 
 .divider {
@@ -278,7 +284,7 @@ input[type="text"] {
 }
 
 .bottom-text a:hover{
-  color:rgb(135, 131, 179);
+  color:#042f56;
 }
 
 @media(max-width: 800px){

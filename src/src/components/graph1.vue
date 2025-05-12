@@ -1,15 +1,24 @@
 <script setup>
-import { Line } from 'vue-chartjs';
+import { ref, computed, watch } from 'vue';
+import { Line, Bar } from 'vue-chartjs';
 import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
   PointElement,
   LineElement,
+  BarElement,
   Title,
   Tooltip,
-  Legend
+  Legend,
+  Filler
 } from 'chart.js';
+import { 
+  BarChartOutlined,
+  ArrowUpOutlined,
+  ArrowDownOutlined,
+  MinusOutlined
+} from '@ant-design/icons-vue';
 
 // Register Chart.js components
 ChartJS.register(
@@ -17,36 +26,157 @@ ChartJS.register(
   LinearScale,
   PointElement,
   LineElement,
+  BarElement,
   Title,
   Tooltip,
-  Legend
+  Legend,
+  Filler
 );
 
-// Chart data for straight walking, API data come in later
-const straightWalkingData = {
-  labels: ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'],
-  datasets: [
-    {
-      label: 'Current',
-      backgroundColor: 'rgba(0, 0, 0, 0.1)',
-      borderColor: '#000',
-      data: [70, 65, 80, 72, 75],
-      tension: 0.4
-    },
-    {
-      label: 'Previous',
-      backgroundColor: 'rgba(76, 175, 80, 0.1)',
-      borderColor: '#4caf50',
-      data: [60, 50, 65, 60, 62],
-      tension: 0.4
-    }
-  ]
+// Modal visibility control
+const showDetailModal = ref(false);
+const filterOptions = ['Time of Day', 'Day', 'Week', 'Month'];
+const selectedFilter = ref('Time of Day');
+
+const timeOfDayData = [null, 70, 72, 80, 75, 60]; // nulls for gaps
+
+const date = 'Thu, May 8, 2025';
+
+// Sample data for each view
+const dataByFilter = {
+  'Time of Day': {
+    labels: ['12AM', '4AM', '8AM', '12PM', '4PM', '8PM', '12AM'],
+    datasets: [
+      {
+        label: 'Stability',
+        backgroundColor: 'rgba(0, 0, 0, 0.05)',
+        borderColor: '#000',
+        data: timeOfDayData,
+        pointBackgroundColor: timeOfDayData.map((v, i) => v === null ? 'transparent' : getStabilityColor(getStabilityLevel(v))),
+        pointBorderColor: timeOfDayData.map((v, i) => v === null ? 'transparent' : getStabilityColor(getStabilityLevel(v))),
+        pointRadius: 5,
+        pointHoverRadius: 6,
+        tension: 0.4,
+        fill: false,
+        segment: {
+          borderWidth: 3
+        }
+      }
+    ]
+  },
+  'Day': {
+    labels: ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'],
+    datasets: [
+      {
+        label: 'Current',
+        backgroundColor: 'rgba(0, 0, 0, 0.1)',
+        borderColor: '#000',
+        data: [70, 65, 80, 72, 75],
+        tension: 0.4
+      },
+      {
+        label: 'Previous',
+        backgroundColor: 'rgba(76, 175, 80, 0.1)',
+        borderColor: '#4caf50',
+        data: [60, 50, 65, 60, 62],
+        tension: 0.4
+      }
+    ]
+  },
+  'Week': {
+    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+    datasets: [
+      {
+        label: 'Current',
+        backgroundColor: 'rgba(0, 0, 0, 0.1)',
+        borderColor: '#000',
+        data: [72, 74, 70, 75],
+        tension: 0.4
+      },
+      {
+        label: 'Previous',
+        backgroundColor: 'rgba(76, 175, 80, 0.1)',
+        borderColor: '#4caf50',
+        data: [68, 70, 69, 71],
+        tension: 0.4
+      }
+    ]
+  },
+  'Month': {
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+    datasets: [
+      {
+        label: 'Current',
+        backgroundColor: 'rgba(0, 0, 0, 0.1)',
+        borderColor: '#000',
+        data: [70, 72, 74, 73, 75, 76],
+        tension: 0.4
+      },
+      {
+        label: 'Previous',
+        backgroundColor: 'rgba(76, 175, 80, 0.1)',
+        borderColor: '#4caf50',
+        data: [68, 69, 70, 71, 72, 73],
+        tension: 0.4
+      }
+    ]
+  }
 };
 
-// Chart options
-const chartOptions = {
+// default is always showing the time of day latest value on the modal card
+const trendData = dataByFilter['Time of Day'].datasets[0].data;
+const currentValue = ref(trendData[trendData.length - 1]);
+
+const chartTypeByFilter = {
+  'Time of Day': 'line',
+  'Day': 'line',
+  'Week': 'line',
+  'Month': 'line',
+};
+
+const chartData = computed(() => dataByFilter[selectedFilter.value]);
+const chartType = computed(() => chartTypeByFilter[selectedFilter.value]);
+
+// Chart options for the small indicator in the card
+const miniChartOptions = {
   responsive: true,
   maintainAspectRatio: false,
+  plugins: {
+    legend: {
+      display: false,
+    },
+    tooltip: {
+      enabled: false,
+    }
+  },
+  scales: {
+    y: {
+      display: false,
+    },
+    x: {
+      display: false,
+    }
+  },
+  elements: {
+    point: {
+      radius: 0,
+    },
+    line: {
+      borderWidth: 1,
+    }
+  }
+};
+
+// Chart options for the detailed modal view
+const detailedChartOptions = computed(() => ({
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: {
+      display: true,
+      position: 'top',
+    }
+  },
   scales: {
     y: {
       title: {
@@ -60,25 +190,387 @@ const chartOptions = {
     x: {
       title: {
         display: true,
-        text: 'Straight walking →',
+        text: selectedFilter.value === 'Time of Day' ? 'Time of Day →' : selectedFilter.value + ' →',
         font: {
           weight: 'bold'
         }
       }
     }
   }
+}));
+
+const dataRange = computed(() => {
+  const dataset = dataByFilter[selectedFilter.value].datasets[0].data.filter(val => val !== null);
+  const min = Math.min(...dataset);
+  const max = Math.max(...dataset);
+  return `${min} - ${max}`;
+});
+
+function getStabilityColor(stability) {
+  if (stability === 'high') return '#222';
+  if (stability === 'medium') return '#1976d2';
+  if (stability === 'risky') return '#d32f2f';
+  return '#222';
+};
+
+// Calculate risk status
+function getStabilityLevel(stability) {
+  // const lastValue = trendData[trendData.length - 1];
+
+  if (stability <= 35) return 'risky';
+  if (stability <= 60) return 'medium';
+  return 'high';
+};
+
+// Function to open the detailed modal
+const openDetailView = () => {
+  selectedFilter.value = 'Time of Day';
+  showDetailModal.value = true;
+};
+
+// Calculate trend indicator
+const getTrendIndicator = () => {
+  const lastValue = trendData[trendData.length - 1];
+  const previousValue = trendData[trendData.length - 2];
+  
+  if (lastValue > previousValue) return 'up';
+  if (lastValue < previousValue) return 'down';
+  return 'stable';
 };
 </script>
 
 <template>
-    <div class="chart-container">
-        <Line :data="straightWalkingData" :options="chartOptions" />
-    </div>
+  <div>
+    <!-- Summary Card View -->
+    <a-card 
+      class="mobility-card" 
+      :bordered="false"
+      bodyStyle="padding: 16px; display: flex; flex-direction: column; height: 100%"
+      @click="openDetailView"
+    >
+      <!-- Card Header -->
+      <div class="card-header">
+        <div class="card-icon">
+          <bar-chart-outlined class="card-icon-svg" />
+        </div>
+        <div class="card-title">Straight Walking</div>
+        <div class="card-time">9:16 PM</div>
+      </div>
+      <!-- Card Content -->
+      <div class="card-content">
+        <div class="card-value-container">
+          <div class="card-value">{{ currentValue }}<span class="card-unit"></span></div>
+          <div class="trend-indicator" :class="getTrendIndicator()">
+            <arrow-up-outlined v-if="getTrendIndicator() === 'up'" />
+            <arrow-down-outlined v-else-if="getTrendIndicator() === 'down'" />
+            <minus-outlined v-else />
+          </div>
+          <div v-if="getStabilityLevel(currentValue) === 'risky'" class="risky-stability-badge"> High Risk of Falling </div>
+          <div v-else-if="getStabilityLevel(currentValue) === 'medium'" class="medium-stability-badge"> Good Stability </div>
+          <div v-else class="risky-stability-badge"> No Risk of falling at all! </div>
+        </div>
+        <div class="mini-chart">
+          <Line :data="dataByFilter['Time of Day']" :options="miniChartOptions" />
+        </div>
+      </div>
+    </a-card>
+
+    <!-- Detailed Modal View -->
+    <a-modal
+      v-model:visible="showDetailModal"
+      title="Stability - Straight Walking"
+      :footer="null"
+      width="800px"
+      :bodyStyle="{ padding: '24px 32px' }"
+    >
+      <div style="width: 100%; max-width: 700px; margin-bottom: 16px;">
+        <a-row align="middle" :gutter="[32,16]">
+          <a-col>
+            <a-typography-title :level="5"> Latest: 8:00 PM</a-typography-title>
+            <a-typography-title 
+              class="current-value" 
+              :style="{ color: getStabilityColor(getStabilityLevel(currentValue)) }">
+              {{ currentValue }}
+            </a-typography-title>
+          </a-col>
+          <a-col>
+            <div class="trend-analysis">
+              <a-typography-text strong class="trend-text">
+                {{ getTrendIndicator() === 'up' ? 'Improving' : getTrendIndicator() === 'down' ? 'Declining' : 'Stable' }}
+              </a-typography-text>
+              <a-typography-text type="secondary" class="trend-text">
+                Stability score
+                {{ currentValue - trendData[trendData.length - 2].toFixed(1) }}%
+                from previous measurement
+              </a-typography-text>
+              <a-typography-text v-if="getStabilityLevel(currentValue) === 'risky'" type="danger" strong>
+                Below recommended threshold
+              </a-typography-text>
+              <a-typography-text v-else-if="getStabilityLevel(currentValue) === 'medium'" :style="{color: '#1976d2'}" strong>
+                Stability is ok
+              </a-typography-text>
+              <a-typography-text v-else :style="{color: '#222'}" strong>
+                Keep up with the status!
+              </a-typography-text>
+            </div>
+          </a-col>
+          <a-col class="right-aligned-column">
+            <a-typography-text :level="5" class="trend-text"> RANGE </a-typography-text>
+            <a-typography-title :level="3" class="trend-text"> {{ dataRange }} </a-typography-title>
+            <a-typography-text :level="5" class="trend-text"> {{ date }} </a-typography-text>
+          </a-col>
+        </a-row>
+      </div>
+      
+      <!-- Filter Control in Modal -->
+      <a-segmented
+        :options="filterOptions"
+        v-model:value="selectedFilter"
+        block
+        style="margin-bottom: 16px; width: 100%; max-width: 700px;"
+      />
+
+      <!-- Chart Details -->
+      <div class="detailed-chart">
+        <component :is="chartType === 'bar' ? Bar : Line" :data="chartData" :options="detailedChartOptions" />
+      </div>
+      
+      <!-- Risk Legend -->
+      <div class="risk-legend">
+        <span class="legend-item"><span class="legend-color high"></span> High</span>
+        <span class="legend-item"><span class="legend-color medium"></span> Medium</span>
+        <span class="legend-item"><span class="legend-color risky"></span> Risky</span>
+      </div>
+      
+      <!-- Explanation, quick summary, recommendations -->
+      <a-row>
+        <a-col :span="24" class="info-block">
+          <a-typography-title :level="3">What is Straight Walking Stability?</a-typography-title>
+          <a-typography-paragraph>
+            This metric measures how stable your gait is when walking on a flat, even surface. Higher values indicate better stability.
+          </a-typography-paragraph>
+        </a-col>
+        <a-col :span="24" class="info-block">
+          <a-typography-title :level="3">How it's measured</a-typography-title>
+          <a-typography-paragraph>
+            Data is collected using sensors that measure body movement, step regularity, and balance while walking.
+          </a-typography-paragraph>
+        </a-col>
+      </a-row>
+    </a-modal>
+  </div>
 </template>
 
 <style scoped>
-.chart-container {
-  position: relative;
-  height: 230px;
+.mobility-card {
+  background-color: #2d6596 !important;
+  border-radius: 12px !important;
+  color: white;
+  cursor: pointer;
+  height: 100%;
+  transition: transform 0.2s;
+}
+
+.mobility-card:hover {
+  transform: scale(1.02);
+}
+
+:deep(.ant-card-body) {
+  padding: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-icon {
+  margin-right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon-svg {
+  color: #ff9500;
+  font-size: 20px;
+}
+
+.card-title {
+  font-weight: 500;
+  flex-grow: 1;
+}
+
+.card-time {
+  font-size: 12px;
+  color: #999;
+}
+
+.card-content {
+  display: flex;
+  flex-grow: 1;
+}
+
+.card-value-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+
+.card-value {
+  font-size: 36px;
+  font-weight: 600;
+}
+
+.card-unit {
+  font-size: 16px;
+  margin-left: 2px;
+}
+
+.trend-indicator {
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.trend-indicator.up {
+  color: #4caf50;
+}
+
+.trend-indicator.down {
+  color: #f44336;
+}
+
+.trend-indicator.stable {
+  color: #999;
+}
+
+.mini-chart {
+  width: 120px;
+  height: 50px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+/* Modal content styling */
+:deep(.ant-modal-body) {
+  padding: 24px 32px;
+}
+
+:deep(.ant-modal-header) {
+  padding: 16px 32px;
+}
+
+:deep(.ant-modal-title) {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.current-value {
+  font-size: 48px !important;
+  font-weight: 600 !important;
+  margin-bottom: 0 !important;
+  margin-left: 24px !important;
+}
+
+.trend-text {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.high-stability-badge {
+  margin-top: 8px;
+  background-color: #357b39;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+.medium-stability-badge {
+  margin-top: 8px;
+  background-color: #f3b014;
+  color: rgb(4, 0, 0);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+.risky-stability-badge {
+  margin-top: 8px;
+  background-color: #f44336;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+/* Override Ant Design's default typography spacing */
+:deep(.ant-typography) {
+  margin-bottom: 0 !important;
+}
+
+:deep(.ant-typography + .ant-typography) {
+  margin-top: 2px !important;
+}
+
+.info-block {
+  margin-bottom: 20px;
+}
+
+:deep(.ant-typography.ant-typography-h5) {
+  margin-bottom: 4px !important;
+}
+
+.detailed-chart {
+  height: 350px;
+  margin-bottom: 32px;
+}
+
+.chart-legend {
+  margin-bottom: 32px;
+}
+
+.right-aligned-column {
+  margin-left: auto;
+  text-align: right;
+}
+
+.risk-legend {
+  display: flex;
+  gap: 24px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+  font-size: 16px;
+  align-items: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend-color {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 4px;
+}
+.legend-color.high {
+  background: #222;
+}
+.legend-color.medium {
+  background: #1976d2;
+}
+.legend-color.risky {
+  background: #d32f2f;
 }
 </style>

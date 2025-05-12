@@ -28,20 +28,20 @@
         padding: 1rem;
 
     }
-    
-    .intro-right{
-        margin-top: 3rem;
-    }
+
 
     .quote{
       font-size: 0.7rem;
     }
 
     .card-img-top{
-        width:80vw;
+        width:100%;
         height:20vh;
         object-fit:cover;
         object-position: top;
+    }
+    .hero-title{
+        font-size: 2rem;
     }
 }
 
@@ -71,10 +71,14 @@
         font-size:1.5rem;
     }
     .card-img-top{
-        width:40vw;
+        width:100%;
         height:40vh;
         object-fit:cover;
         object-position: top;
+    }
+
+    .hero-title{
+        font-size: 3.5rem;
     }
 }
 
@@ -97,7 +101,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start; /* Center items horizontally */
+  align-items: flex-start;
   color: black;
   text-align: left;
   margin-left: 10vw;
@@ -105,44 +109,24 @@
 }
 
 .hero-title {
-  font-size: 2.5em;
-  margin-bottom: 10px;
   width: 80%;
+  font-family: 'Montserrat', sans-serif;
   overflow-wrap: break-word;
   word-break: break-word;
+
 }
 
 .hero-subtitle {
   font-size: 1.2em;
   margin-bottom: 20px;
+  color:white;
 }
-
-.hero-button {
-  padding: 10px 20px;
-  font-size: 1em;
-  background-color: #1f212f;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.contents{
-    display:flex;
-    width: 100%;
-    background: white;
-    height: 100%;
-    padding-top:10vh;
-    flex-direction: column;
-
-}
-
-
 
 .intro {
 
-  color: rgb(0, 0, 0);
-  padding-top:15vh;
+  color: #042f56;
+  padding-top:7vh;
+  padding-bottom:3vh;
 
 }
 
@@ -164,29 +148,34 @@
 
 
 .quote {
-  font-weight: bold;
   overflow-wrap: break-word;
   word-break: break-word;
+  font-size: 20px;
+  padding: 0 4rem;
 }
 
 .contents{
-  display: flex;
+  display:flex;
+  background: white;
+  height: 100%;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  width: 100%;
-  padding: 2rem;
   color: rgb(0, 0, 0);
+  margin: 0 2rem;
 }
 
 .devices{
-    width: 100%;
+    width: 89%;
     display:flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    padding:2rem;
+    background-color: rgb(232, 232, 232);
+    padding: 2rem 0;
+    margin: 0 5.5vw;
 }
+
 
 .video-container {
   position: relative;
@@ -208,7 +197,7 @@
 }
 .text-category {
     text-transform: uppercase;
-    color: rgb(93, 89, 128);
+    color: #042f56;
     font-weight: 600;
     font-size: 0.75rem;
     margin-bottom: 0.25rem;
@@ -222,9 +211,19 @@
     color: #fff;
 }
 
-footer{
-    position:relative;
+.btn-dark{
+    background-color: #042f56 !important;
+    border: 3px solid #042f56;
 }
+
+.btn-dark:hover{
+    background-color: #2d6596 !important;
+}
+
+.subtitle{
+    margin-left: 5.5vw;
+}
+
 
 </style>
 <template>
@@ -233,9 +232,9 @@ footer{
 
 
     <div class="hero-section">
-        <img class="hero-image" alt="hero image" src="https://plus.unsplash.com/premium_photo-1661573482597-9e5de5964c6d?q=80&w=2342&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+        <img class="hero-image" alt="hero image" src="https://images.unsplash.com/photo-1508963493744-76fce69379c0?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
         <div class="hero-overlay">
-            <h1 class="hero-title">Take control on your life</h1>
+            <h1 class="hero-title" style="color:white;">Take control on your life</h1>
             <p class="hero-subtitle">A compelling subtitle</p>
             <button class="btn btn-dark"><router-link class="nav-link text-white" to="/userroleselect">Join Us</router-link></button>
         </div>
@@ -243,16 +242,12 @@ footer{
 
     <div class="bg-white">
         <div class="intro">
-            <div class="intro-left">
-                <h1 class="line">What's Senstride?</h1>
-            </div>
             <div class="intro-right">
-                <p class="quote">“ We enable and invent the most advanced technological ways to study and treat balance and movement disorders – changing lives as a result of what we do. ”</p>
+                <p class="quote" style="font-style: italic;">“ We enable and invent the most advanced technological ways to study and treat balance and movement disorders – changing lives as a result of what we do. ”</p>
             </div>
         </div>
 
         <div class="contents">
-            <h1 class="line pt-5">Our device</h1>
             <div class="devices">
                 <iframe
                     width="560"
@@ -265,9 +260,9 @@ footer{
                     ></iframe>
             </div>
 
-            <h1 class="line pt-5">Latest News</h1>
+            <h1 class="line pt-5 pb-5 subtitle" style="font-family: 'Montserrat', sans-serif;">Latest News</h1>
 
-            <div class="container my-5">
+            <div class="container px-0 mb-5">
                 <div class="row g-4">
                     <!-- Card 1 -->
                     <div class="col-md-6">
@@ -345,135 +340,21 @@ footer{
 
     </div>
 
-
-    
-
-    <!-- Footer -->
-    <footer class="text-center text-lg-start bg-body-tertiary text-muted">
-    <!-- Section: Social media -->
-    <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
-        <!-- Left -->
-        <div class="me-5 d-none d-lg-block">
-        <span>Get connected with us on social networks:</span>
-        </div>
-        <!-- Left -->
-
-        <!-- Right -->
-        <div>
-        <a href="" class="me-4 text-reset">
-            <i class="fab fa-facebook-f"></i>
-        </a>
-        <a href="" class="me-4 text-reset">
-            <i class="fab fa-twitter"></i>
-        </a>
-        <a href="" class="me-4 text-reset">
-            <i class="fab fa-google"></i>
-        </a>
-        <a href="" class="me-4 text-reset">
-            <i class="fab fa-instagram"></i>
-        </a>
-        <a href="" class="me-4 text-reset">
-            <i class="fab fa-linkedin"></i>
-        </a>
-        <a href="" class="me-4 text-reset">
-            <i class="fab fa-github"></i>
-        </a>
-        </div>
-        <!-- Right -->
-    </section>
-    <!-- Section: Social media -->
-
-    <!-- Section: Links  -->
-    <section class="">
-        <div class="container text-center text-md-start mt-5">
-        <!-- Grid row -->
-        <div class="row mt-3">
-            <!-- Grid column -->
-            <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
-            <!-- Content -->
-            <h6 class="text-uppercase fw-bold mb-4">
-                <i class="fas fa-gem me-3"></i>Company name
-            </h6>
-            <p>
-                Here you can use rows and columns to organize your footer content. Lorem ipsum
-                dolor sit amet, consectetur adipisicing elit.
-                </p>
-                </div>
-                <!-- Grid column -->
-
-                <!-- Grid column -->
-                <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
-                <!-- Links -->
-                <h6 class="text-uppercase fw-bold mb-4">
-                    Products
-                </h6>
-                <p>
-                    <a href="#!" class="text-reset">Angular</a>
-                </p>
-                <p>
-                    <a href="#!" class="text-reset">React</a>
-                </p>
-                <p>
-                    <a href="#!" class="text-reset">Vue</a>
-                </p>
-                <p>
-                    <a href="#!" class="text-reset">Laravel</a>
-                </p>
-                </div>
-                <!-- Grid column -->
-
-                <!-- Grid column -->
-                <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
-                <!-- Links -->
-                <h6 class="text-uppercase fw-bold mb-4">
-                    Useful links
-                </h6>
-                <p>
-                    <a href="#!" class="text-reset">Pricing</a>
-                </p>
-                <p>
-                    <a href="#!" class="text-reset">Settings</a>
-                </p>
-                <p>
-                    <a href="#!" class="text-reset">Orders</a>
-                </p>
-                <p>
-                    <a href="#!" class="text-reset">Help</a>
-                </p>
-                </div>
-                <!-- Grid column -->
-
-                <!-- Grid column -->
-                <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
-                <!-- Links -->
-                <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
-                <p><i class="fas fa-home me-3"></i> Parkville, Melbourne</p>
-                <p>
-                    <i class="fas fa-envelope me-3"></i>
-                    info@example.com
-                </p>
-                <p><i class="fas fa-phone me-3"></i> + 01 234 567 88</p>
-                <p><i class="fas fa-print me-3"></i> + 01 234 567 89</p>
-                </div>
-                <!-- Grid column -->
-            </div>
-            <!-- Grid row -->
-            </div>
-        </section>
-        <!-- Section: Links  -->
-    </footer>
-    <!-- Footer -->
+    <Footer/>
 
 
 </template>
 <script scoped>
 import BannerwButton from '@/components/BannerwButton.vue';
+import Footer from "@/components/Footer.vue";
 
 export default {
     name: 'Landing',
     components: {
         BannerwButton,
+        Footer,
     },
+
     data() {
         return {
             youtubeUrl:"https://www.youtube.com/embed/ptfWZs7ZdXE?si=5_69Fjvd0nmtYPx2"
