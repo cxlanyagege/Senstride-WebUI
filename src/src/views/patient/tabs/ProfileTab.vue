@@ -127,13 +127,48 @@ const initScrollingQuestions = () => {
 const fetchUserProfile = async () => {
   try {
     const currentEmail = localStorage.getItem('currentUserEmail');
-    userProfile.value = await getUserProfile(currentEmail);
+    
+    // Retrieve user profile from legacy sign up
+    let profile = await getUserProfile(currentEmail);
+    
+    // New Google OAuth sign up
+    if (!profile || (profile.fullName === "Guest User" && localStorage.getItem('user'))) {
+      try {
+        // Retrieve Google user data
+        const googleUser = JSON.parse(localStorage.getItem('user'));
+        if (googleUser) {
+          // Create or update user profile in localStorage
+          const profiles = JSON.parse(localStorage.getItem('mock-user-profiles')) || {};
+          
+          if (currentEmail) {
+            // Create a new user profile
+            profiles[currentEmail] = {
+              fullName: googleUser.displayName || 'Google User',
+              birthday: googleUser._json?.birthday || '1970-01-01',
+              email: currentEmail,
+              // TODO: Add logic to fetch and set the photo URL
+              photoUrl: googleUser.photos?.[0]?.value || ''
+            };
+            
+            localStorage.setItem('mock-user-profiles', JSON.stringify(profiles));
+            console.log('Created user profile for OAuth user:', currentEmail);
+            
+            // Retrieve the profile again
+            profile = profiles[currentEmail];
+          }
+        }
+      } catch (err) {
+        console.error('Failed to retrieve data from Google', err);
+      }
+    }
+    
+    userProfile.value = profile;
     isLoaded.value = true;
   } catch (error) {
     console.error('Get user profile failed', error);
     userProfile.value = {
       fullName: "Guest User",
-      birthday: "1960-01-01",
+      birthday: "1970-01-01",
       email: "guest@example.com"
     };
     isLoaded.value = true;

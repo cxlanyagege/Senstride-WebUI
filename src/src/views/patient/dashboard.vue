@@ -49,7 +49,10 @@ function confirmLogout() {
     showLogoutModal.value = false;
     // Clear the login token
     localStorage.removeItem('token');
-    router.push('/'); // Redirect to landing page
+    localStorage.removeItem('currentUserEmail');
+    localStorage.removeItem('user');
+    localStorage.removeItem('role');
+    router.push('/'); // Redirect to the landing page
 }
 
 const fetchUsername = async () => {

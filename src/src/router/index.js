@@ -40,8 +40,8 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
     // Check if the route requires authentication
     if (to.matched.some(record => record.meta.requiresAuth)) {
-        // Check if the user is logged in
-        const isLoggedIn = localStorage.getItem('token') !== null;
+        // Check if the user is logged in - either via JWT token or OAuth user info
+        const isLoggedIn = localStorage.getItem('token') !== null || localStorage.getItem('user') !== null;
         
         if (!isLoggedIn) {
             // If no, redirect to login page
