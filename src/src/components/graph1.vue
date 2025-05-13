@@ -38,9 +38,31 @@ const showDetailModal = ref(false);
 const filterOptions = ['Time of Day', 'Day', 'Week', 'Month'];
 const selectedFilter = ref('Time of Day');
 
-const timeOfDayData = [null, 70, 72, 80, 75, 60]; // nulls for gaps
+const timeOfDayData = [null, 70, 72, null, 80, 75, 60]; // nulls for gaps
 
 const date = 'Thu, May 8, 2025';
+const rangebarPlugin = {
+  id: 'rangebars',
+  beforeDatasetsDraw(chart) {
+    const {ctx, data, scales} = chart;
+    const dataset = data.datasets[0];
+    const {x, y} = scales;
+    ctx.save();
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = '#ff9800';
+    dataset.data.forEach((point) => {
+      const xPos = x.getPixelForValue(point.x);
+      const yHigh = y.getPixelForValue(point.high);
+      const yLow = y.getPixelForValue(point.low);
+      // Draw vertical line
+      ctx.beginPath();
+      ctx.moveTo(xPos, yLow);
+      ctx.lineTo(xPos, yHigh);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+};
 
 // Sample data for each view
 const dataByFilter = {
@@ -50,7 +72,6 @@ const dataByFilter = {
       {
         label: 'Stability',
         backgroundColor: 'rgba(0, 0, 0, 0.05)',
-        borderColor: '#000',
         data: timeOfDayData,
         pointBackgroundColor: timeOfDayData.map((v, i) => v === null ? 'transparent' : getStabilityColor(getStabilityLevel(v))),
         pointBorderColor: timeOfDayData.map((v, i) => v === null ? 'transparent' : getStabilityColor(getStabilityLevel(v))),
@@ -59,6 +80,14 @@ const dataByFilter = {
         tension: 0.4,
         fill: false,
         segment: {
+          borderColor: ctx => {
+            // Color the line segment based on the data point's stability level
+            const i = ctx.p1DataIndex; // Index of the second point in the segment
+            if (i > 0 && timeOfDayData[i] !== null) {
+              return getStabilityColor(getStabilityLevel(timeOfDayData[i]));
+            }
+            return '#000'; // Default color
+          },
           borderWidth: 3
         }
       }
@@ -68,19 +97,27 @@ const dataByFilter = {
     labels: ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'],
     datasets: [
       {
-        label: 'Current',
-        backgroundColor: 'rgba(0, 0, 0, 0.1)',
-        borderColor: '#000',
-        data: [70, 65, 80, 72, 75],
-        tension: 0.4
-      },
-      {
-        label: 'Previous',
-        backgroundColor: 'rgba(76, 175, 80, 0.1)',
-        borderColor: '#4caf50',
-        data: [60, 50, 65, 60, 62],
-        tension: 0.4
-      }
+        label: 'Range',
+        borderColor: 'rgba(0,0,0,0)', // No border
+        backgroundColor: 'rgba(0,0,0,0)', // No fill
+        borderWidth: 2,
+        data: [
+          { x: 'Day 1', low: 50, high: 85 },
+          { x: 'Day 2', low: 45, high: 100 },
+          { x: 'Day 3', low: 50, high: 100 }, 
+          { x: 'Day 4', low: 55, high: 85 },
+          { x: 'Day 5', low: 60, high: 90 }
+        ],
+        // No line between points
+        showLine: false,
+        pointRadius: 0,       // No points
+        // Custom drawing function
+        segment: {
+          borderColor: '#ff9800',
+          borderWidth: 8
+        },
+        pointStyle: false
+        }
     ]
   },
   'Week': {
@@ -91,13 +128,6 @@ const dataByFilter = {
         backgroundColor: 'rgba(0, 0, 0, 0.1)',
         borderColor: '#000',
         data: [72, 74, 70, 75],
-        tension: 0.4
-      },
-      {
-        label: 'Previous',
-        backgroundColor: 'rgba(76, 175, 80, 0.1)',
-        borderColor: '#4caf50',
-        data: [68, 70, 69, 71],
         tension: 0.4
       }
     ]
@@ -111,13 +141,6 @@ const dataByFilter = {
         borderColor: '#000',
         data: [70, 72, 74, 73, 75, 76],
         tension: 0.4
-      },
-      {
-        label: 'Previous',
-        backgroundColor: 'rgba(76, 175, 80, 0.1)',
-        borderColor: '#4caf50',
-        data: [68, 69, 70, 71, 72, 73],
-        tension: 0.4
       }
     ]
   }
@@ -129,9 +152,9 @@ const currentValue = ref(trendData[trendData.length - 1]);
 
 const chartTypeByFilter = {
   'Time of Day': 'line',
-  'Day': 'line',
-  'Week': 'line',
-  'Month': 'line',
+  'Day': 'bar',
+  'Week': 'bar',
+  'Month': 'bar',
 };
 
 const chartData = computed(() => dataByFilter[selectedFilter.value]);
@@ -168,42 +191,69 @@ const miniChartOptions = {
 };
 
 // Chart options for the detailed modal view
-const detailedChartOptions = computed(() => ({
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: {
-      display: true,
-      position: 'top',
-    }
-  },
-  scales: {
-    y: {
-      title: {
-        display: true,
-        text: 'Stability →',
-        font: {
-          weight: 'bold'
-        }
+const detailedChartOptions = computed(() => {
+  // Common options for all chart types
+  const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: false,
+        position: 'top',
       }
     },
-    x: {
-      title: {
-        display: true,
-        text: selectedFilter.value === 'Time of Day' ? 'Time of Day →' : selectedFilter.value + ' →',
-        font: {
-          weight: 'bold'
+    scales: {
+      y: {
+        title: {
+          display: true,
+          text: 'Stability →',
+          font: { weight: 'bold' }
+        },
+        min: 0,
+        max: 100
+      },
+      x: {
+        title: {
+          display: true,
+          text: selectedFilter.value === 'Time of Day' ? 'Time of Day →' : selectedFilter.value + ' →',
+          font: { weight: 'bold' }
         }
       }
     }
+  };
+  
+  // Add chart-specific options based on filter
+  if (selectedFilter.value === 'Day') {
+    return {
+      ...commonOptions,
+      parsing: {
+        xAxisKey: 'x',
+        yAxisKey: 'high'
+      },
+      elements: {
+        point: {
+          radius: 0
+        }
+      }
+    };
   }
-}));
+  // Return default options for other chart types
+  return commonOptions;
+});
 
 const dataRange = computed(() => {
-  const dataset = dataByFilter[selectedFilter.value].datasets[0].data.filter(val => val !== null);
-  const min = Math.min(...dataset);
-  const max = Math.max(...dataset);
-  return `${min} - ${max}`;
+  let graphData = dataByFilter[selectedFilter.value].datasets[0].data
+  if (selectedFilter.value === 'Day') { // only day has data range needed
+    const dataset = graphData[graphData.length - 1]
+    const min = dataset.low;
+    const max = dataset.high;
+    return `${min} - ${max}`;
+  } else {
+    const dataset = graphData.filter(val => val !== null);
+    const min = Math.min(...dataset);
+    const max = Math.max(...dataset);
+    return `${min} - ${max}`;
+  }
 });
 
 function getStabilityColor(stability) {
@@ -332,7 +382,12 @@ const getTrendIndicator = () => {
 
       <!-- Chart Details -->
       <div class="detailed-chart">
-        <component :is="chartType === 'bar' ? Bar : Line" :data="chartData" :options="detailedChartOptions" />
+        <component 
+          :is="chartType === 'bar' ? Bar : Line" 
+          :data="chartData" 
+          :options="detailedChartOptions" 
+          :plugins="selectedFilter === 'Day' ? [rangebarPlugin] : []"
+        />
       </div>
       
       <!-- Risk Legend -->
