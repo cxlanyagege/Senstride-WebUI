@@ -66,6 +66,32 @@ To set up and run the project locally, follow these steps:
 
 For more details, refer to the [Vite Configuration Reference](https://vite.dev/config/).
 
+## Development
+
+### Setting Up the Mock Backend Service
+
+To enable Google OAuth sign-in and other backend features, you need to set up the mock backend service:
+
+1. **Navigate to the mockBackend directory**
+
+   ```powershell
+   cd src/src/mockBackend
+   ```
+
+2. **Install Backend Dependencies**
+
+   ```powershell
+   npm install
+   ```
+
+3. **Start the Backend Service**
+
+   ```powershell
+   npm start
+   ```
+
+The mock backend service will run on http://localhost:3000 and handle authentication requests, including Google OAuth. Keep this service running alongside your development server for full functionality.
+
 ## Documentation
 
 - [**Changelog**](./CHANGELOG.md): View the project's update history.
@@ -83,6 +109,6 @@ For team communication and collaboration, please use the following resources:
 
 ## References
 
-- [**Node.js**](https://nodejs.org/en/)
-- [**Vue 3**](https://vuejs.org/)
-- [**Ant Design**](https://ant.design/)
+- [Node.js](https://nodejs.org/en/)
+- [Vue 3](https://vuejs.org/)
+- [Ant Design](https://ant.design/)
