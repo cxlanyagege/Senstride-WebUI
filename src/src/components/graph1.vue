@@ -41,6 +41,11 @@ const selectedFilter = ref('Time of Day');
 const timeOfDayData = [null, 70, 72, null, 80, 75, 60]; // nulls for gaps
 const weekData = [72, 74, 70, 75];
 const monthData = [70, 72, 74, 73, 75, 76];
+const dayData = [{ x: 'Day 1', low: 50, high: 85 }, 
+{ x: 'Day 2', low: 45, high: 100 }, 
+{ x: 'Day 3', low: 50, high: 100 },  
+{ x: 'Day 4', low: 55, high: 85 }, 
+{ x: 'Day 5', low: 60, high: 90 }]
 
 const rangebarPlugin = {
   id: 'rangebars',
@@ -115,13 +120,7 @@ const dataByFilter = {
         borderColor: 'rgba(0,0,0,0)', // No border
         backgroundColor: 'rgba(0,0,0,0)', // No fill
         borderWidth: 2,
-        data: [
-          { x: 'Day 1', low: 50, high: 85 },
-          { x: 'Day 2', low: 45, high: 100 },
-          { x: 'Day 3', low: 50, high: 100 }, 
-          { x: 'Day 4', low: 55, high: 85 },
-          { x: 'Day 5', low: 60, high: 90 }
-        ],
+        data: dayData,
         // No line between points
         showLine: false,
         pointRadius: 0,       // No points
@@ -162,7 +161,9 @@ const dataByFilter = {
 
 // default is always showing the time of day latest value on the modal card
 const trendData = dataByFilter['Time of Day'].datasets[0].data;
-const currentValue = ref(trendData[trendData.length - 1]);
+const nonNulls = trendData.filter(v => v !== null);
+const currentValue = ref(nonNulls[nonNulls.length - 1]);
+const previousValue = ref(nonNulls[nonNulls.length - 2]);
 
 const chartTypeByFilter = {
   'Time of Day': 'line',
@@ -403,7 +404,7 @@ const getTrendIndicator = () => {
               </a-typography-text>
               <a-typography-text type="secondary" class="trend-text">
                 Stability score
-                {{ currentValue - trendData[trendData.length - 2].toFixed(1) }}%
+                {{ (currentValue - previousValue).toFixed(1) }}%
                 from previous measurement
               </a-typography-text>
               <a-typography-text v-if="getStabilityLevel(currentValue) === 'risky'" type="danger" strong>
