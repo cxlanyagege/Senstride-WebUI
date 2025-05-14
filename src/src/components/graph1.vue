@@ -39,8 +39,14 @@ const filterOptions = ['Time of Day', 'Day', 'Week', 'Month'];
 const selectedFilter = ref('Time of Day');
 
 const timeOfDayData = [null, 70, 72, null, 80, 75, 60]; // nulls for gaps
+const weekData = [72, 74, 70, 75];
+const monthData = [70, 72, 74, 73, 75, 76];
+const dayData = [{ x: 'Day 1', low: 50, high: 85 }, 
+{ x: 'Day 2', low: 45, high: 100 }, 
+{ x: 'Day 3', low: 50, high: 100 },  
+{ x: 'Day 4', low: 55, high: 85 }, 
+{ x: 'Day 5', low: 60, high: 90 }]
 
-const date = 'Thu, May 8, 2025';
 const rangebarPlugin = {
   id: 'rangebars',
   beforeDatasetsDraw(chart) {
@@ -49,16 +55,29 @@ const rangebarPlugin = {
     const {x, y} = scales;
     ctx.save();
     ctx.lineWidth = 8;
-    ctx.strokeStyle = '#ff9800';
     dataset.data.forEach((point) => {
       const xPos = x.getPixelForValue(point.x);
-      const yHigh = y.getPixelForValue(point.high);
-      const yLow = y.getPixelForValue(point.low);
-      // Draw vertical line
-      ctx.beginPath();
-      ctx.moveTo(xPos, yLow);
-      ctx.lineTo(xPos, yHigh);
-      ctx.stroke();
+
+      // Define thresholds
+      const t1 = 35;
+      const t2 = 60;
+
+      // Clamp segment ends to the bar's range
+      const segs = [
+        { from: point.low, to: Math.min(point.high, t1), color: '#d32f2f' },      // risky
+        { from: Math.max(point.low, t1), to: Math.min(point.high, t2), color: '#1976d2' }, // medium
+        { from: Math.max(point.low, t2), to: point.high, color: '#eca308' }           // high
+      ];
+
+      segs.forEach(seg => {
+        if (seg.from < seg.to) {
+          ctx.strokeStyle = seg.color;
+          ctx.beginPath();
+          ctx.moveTo(xPos, y.getPixelForValue(seg.from));
+          ctx.lineTo(xPos, y.getPixelForValue(seg.to));
+          ctx.stroke();
+        }
+      });
     });
     ctx.restore();
   }
@@ -101,13 +120,7 @@ const dataByFilter = {
         borderColor: 'rgba(0,0,0,0)', // No border
         backgroundColor: 'rgba(0,0,0,0)', // No fill
         borderWidth: 2,
-        data: [
-          { x: 'Day 1', low: 50, high: 85 },
-          { x: 'Day 2', low: 45, high: 100 },
-          { x: 'Day 3', low: 50, high: 100 }, 
-          { x: 'Day 4', low: 55, high: 85 },
-          { x: 'Day 5', low: 60, high: 90 }
-        ],
+        data: dayData,
         // No line between points
         showLine: false,
         pointRadius: 0,       // No points
@@ -124,10 +137,10 @@ const dataByFilter = {
     labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
     datasets: [
       {
-        label: 'Current',
-        backgroundColor: 'rgba(0, 0, 0, 0.1)',
+        label: 'Average Stability',
+        backgroundColor: weekData.map(v => getStabilityColor(getStabilityLevel(v))),
         borderColor: '#000',
-        data: [72, 74, 70, 75],
+        data: weekData,
         tension: 0.4
       }
     ]
@@ -136,10 +149,10 @@ const dataByFilter = {
     labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
     datasets: [
       {
-        label: 'Current',
-        backgroundColor: 'rgba(0, 0, 0, 0.1)',
+        label: 'Average Stability',
+        backgroundColor: monthData.map(v => getStabilityColor(getStabilityLevel(v))),
         borderColor: '#000',
-        data: [70, 72, 74, 73, 75, 76],
+        data: monthData,
         tension: 0.4
       }
     ]
@@ -148,7 +161,9 @@ const dataByFilter = {
 
 // default is always showing the time of day latest value on the modal card
 const trendData = dataByFilter['Time of Day'].datasets[0].data;
-const currentValue = ref(trendData[trendData.length - 1]);
+const nonNulls = trendData.filter(v => v !== null);
+const currentValue = ref(nonNulls[nonNulls.length - 1]);
+const previousValue = ref(nonNulls[nonNulls.length - 2]);
 
 const chartTypeByFilter = {
   'Time of Day': 'line',
@@ -234,8 +249,35 @@ const detailedChartOptions = computed(() => {
         point: {
           radius: 0
         }
+      },
+      plugins: {
+        ...commonOptions.plugins,
+        tooltip: {
+          enabled: true,
+          callbacks: {
+            title: (context) => context[0].raw.x,
+            label: (context) => {
+              const { low, high } = context.raw;
+              return `Range: ${low} - ${high}`;
+            }
+          }
+        }
       }
     };
+  }
+
+  if (selectedFilter.value === 'Week') {
+    return {
+      ...commonOptions,
+      scales: {
+        ...commonOptions.scales,
+        x: {
+          ...commonOptions.scales.x,
+          barPercentage: 0.4,
+          categoryPercentage: 0.6,
+        }
+      }
+    }
   }
   // Return default options for other chart types
   return commonOptions;
@@ -256,8 +298,20 @@ const dataRange = computed(() => {
   }
 });
 
+const date = computed(() => {
+  if (selectedFilter.value === 'Time of Day') {
+    return 'Today'
+  } else if (selectedFilter.value === 'Day') {
+    return 'Thu, May 28, 2025'
+  } else if (selectedFilter.value === 'Week') {
+    return 'May 8-14, 2025'
+  } else {
+    return 'Apr 14 - May 14, 2025'
+  }
+})
+
 function getStabilityColor(stability) {
-  if (stability === 'high') return '#222';
+  if (stability === 'high') return '#eca308';
   if (stability === 'medium') return '#1976d2';
   if (stability === 'risky') return '#d32f2f';
   return '#222';
@@ -350,7 +404,7 @@ const getTrendIndicator = () => {
               </a-typography-text>
               <a-typography-text type="secondary" class="trend-text">
                 Stability score
-                {{ currentValue - trendData[trendData.length - 2].toFixed(1) }}%
+                {{ (currentValue - previousValue).toFixed(1) }}%
                 from previous measurement
               </a-typography-text>
               <a-typography-text v-if="getStabilityLevel(currentValue) === 'risky'" type="danger" strong>
@@ -406,9 +460,9 @@ const getTrendIndicator = () => {
           </a-typography-paragraph>
         </a-col>
         <a-col :span="24" class="info-block">
-          <a-typography-title :level="3">How it's measured</a-typography-title>
+          <a-typography-title :level="3">Recommendations</a-typography-title>
           <a-typography-paragraph>
-            Data is collected using sensors that measure body movement, step regularity, and balance while walking.
+            None. Keep up with the good stability!
           </a-typography-paragraph>
         </a-col>
       </a-row>
@@ -620,7 +674,7 @@ const getTrendIndicator = () => {
   margin-right: 4px;
 }
 .legend-color.high {
-  background: #222;
+  background: #eca308;
 }
 .legend-color.medium {
   background: #1976d2;
