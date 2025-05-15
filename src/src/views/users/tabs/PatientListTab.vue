@@ -94,7 +94,7 @@ onMounted(() => {
             </a-row>
         </div>
 
-        <a-table :dataSource="filteredPatients" :loading="loading" rowKey="id" :pagination="{ pageSize: 5 }">
+        <a-table :dataSource="filteredPatients" :loading="loading" rowKey="id" :pagination="{ pageSize: 10 }">
             <a-table-column title="Name" dataIndex="name" />
             <a-table-column title="Age" dataIndex="age" />
             <a-table-column title="Risk Level" dataIndex="riskLevel" :filters="[
@@ -108,8 +108,8 @@ onMounted(() => {
                     </a-tag>
                 </template>
             </a-table-column>
-            <a-table-column title="Last Incident" dataIndex="lastIncident" sorter />
-            <a-table-column title="Stability Score" dataIndex="stability" sorter>
+            <a-table-column title="Last Incident" dataIndex="lastIncident" :sorter="(a, b) => new Date(a.lastIncident) - new Date(b.lastIncident)" />
+            <a-table-column title="Stability Score" dataIndex="stability" :sorter="(a, b) => a.stability - b.stability">
                 <template #default="{ text }">
                     <a-progress :percent="text" :strokeColor="text < 70 ? '#ff4d4f' : text < 85 ? '#faad14' : '#52c41a'"
                         size="small" />
@@ -163,6 +163,14 @@ onMounted(() => {
 
 :deep(.ant-table-row:nth-child(even)) {
     background-color: #f8fafc;
+}
+
+:deep(.ant-table-thead th.ant-table-column-sort) {
+  background: #3376b1 !important;
+}
+
+:deep(.ant-table-thead th.ant-table-column-has-sorters:hover) {
+  background: #2d6596  !important; /* Default hover color */
 }
 
 .filter-container {

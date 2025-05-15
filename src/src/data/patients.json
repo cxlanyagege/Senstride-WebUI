@@ -21,36 +21,36 @@
     "id": 3,
     "name": "Maria Garcia",
     "age": 75,
+    "riskLevel": "high",
+    "lastIncident": "2025-03-12",
+    "status": "active",
+    "stability": 62
+  },
+  {
+    "id": 4,
+    "name": "William Davis",
+    "age": 80,
     "riskLevel": "low",
     "lastIncident": "2025-04-20",
     "status": "active",
     "stability": 92
   },
   {
-    "id": 4,
-    "name": "William Davis",
-    "age": 80,
-    "riskLevel": "high",
-    "lastIncident": "2025-05-15",
-    "status": "active",
-    "stability": 62
-  },
-  {
     "id": 5,
     "name": "Susan Miller",
     "age": 65,
-    "riskLevel": "medium",
-    "lastIncident": "2025-05-01",
+    "riskLevel": "low",
+    "lastIncident": "2025-05-15",
     "status": "active",
-    "stability": 81
+    "stability": 88
   },
   {
     "id": 6,
     "name": "James Wilson",
     "age": 78,
-    "riskLevel": "low",
-    "lastIncident": "2025-03-12",
+    "riskLevel": "medium",
+    "lastIncident": "2025-05-01",
     "status": "inactive",
-    "stability": 88
+    "stability": 81
   }
 ]
