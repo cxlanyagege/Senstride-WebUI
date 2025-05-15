@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "name": "Emily Johnson",
+    "age": 72,
+    "riskLevel": "high",
+    "lastIncident": "2025-05-14",
+    "status": "active",
+    "stability": 65
+  },
+  {
+    "id": 2,
+    "name": "Robert Chen",
+    "age": 68,
+    "riskLevel": "medium",
+    "lastIncident": "2025-05-10",
+    "status": "active",
+    "stability": 78
+  },
+  {
+    "id": 3,
+    "name": "Maria Garcia",
+    "age": 75,
+    "riskLevel": "low",
+    "lastIncident": "2025-04-20",
+    "status": "active",
+    "stability": 92
+  },
+  {
+    "id": 4,
+    "name": "William Davis",
+    "age": 80,
+    "riskLevel": "high",
+    "lastIncident": "2025-05-15",
+    "status": "active",
+    "stability": 62
+  },
+  {
+    "id": 5,
+    "name": "Susan Miller",
+    "age": 65,
+    "riskLevel": "medium",
+    "lastIncident": "2025-05-01",
+    "status": "active",
+    "stability": 81
+  },
+  {
+    "id": 6,
+    "name": "James Wilson",
+    "age": 78,
+    "riskLevel": "low",
+    "lastIncident": "2025-03-12",
+    "status": "inactive",
+    "stability": 88
+  }
+]

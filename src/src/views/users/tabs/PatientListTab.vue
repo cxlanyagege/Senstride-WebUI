@@ -2,6 +2,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
 import { SearchOutlined, FilterOutlined } from '@ant-design/icons-vue';
+import patientData from '@/data/patients.json';
 
 const loading = ref(true);
 const searchText = ref('');
@@ -10,62 +11,7 @@ const filterVisible = ref(false);
 const selectedRisk = ref(['high', 'medium', 'low']);
 const selectedStatus = ref(['active', 'inactive']);
 
-const patients = ref([
-    {
-        id: 1,
-        name: 'Emily Johnson',
-        age: 72,
-        riskLevel: 'high',
-        lastIncident: '2025-05-14',
-        status: 'active',
-        stability: 65
-    },
-    {
-        id: 2,
-        name: 'Robert Chen',
-        age: 68,
-        riskLevel: 'medium',
-        lastIncident: '2025-05-10',
-        status: 'active',
-        stability: 78
-    },
-    {
-        id: 3,
-        name: 'Maria Garcia',
-        age: 75,
-        riskLevel: 'low',
-        lastIncident: '2025-04-20',
-        status: 'active',
-        stability: 92
-    },
-    {
-        id: 4,
-        name: 'William Davis',
-        age: 80,
-        riskLevel: 'high',
-        lastIncident: '2025-05-15',
-        status: 'active',
-        stability: 62
-    },
-    {
-        id: 5,
-        name: 'Susan Miller',
-        age: 65,
-        riskLevel: 'medium',
-        lastIncident: '2025-05-01',
-        status: 'active',
-        stability: 81
-    },
-    {
-        id: 6,
-        name: 'James Wilson',
-        age: 78,
-        riskLevel: 'low',
-        lastIncident: '2025-03-12',
-        status: 'inactive',
-        stability: 88
-    }
-]);
+const patients = ref(patientData);
 
 // Filtered patients computed property
 const filteredPatients = computed(() => {
