@@ -1,7 +1,8 @@
 import Landing from '@/views/landing/Landing.vue';
 import Login from '@/views/login/LogIn.vue';
 import ForgotPassword from '@/views/login/ForgotPassword.vue';
-import Dashboard from '@/views/patient/dashboard.vue'
+import PatientDashboard from '@/views/users/PatientDashboard.vue'
+import ClinicianDashboard from '@/views/users/ClinicianDashboard.vue'
 import UserRoleSelect from '@/views/signup/UserRoleSelect.vue';
 import UserRegister from '@/views/signup/UserRegister.vue';
 import PreScreenForm from '@/views/signup/PreScreenForm.vue';
@@ -15,7 +16,12 @@ const routes = [
     { path: '/forgotpw', component: ForgotPassword},
     { 
         path: '/patient', 
-        component: Dashboard,
+        component: PatientDashboard,
+        meta: { requiresAuth: true } // Need authentication
+    },
+    { 
+        path: '/clinician',
+        component: ClinicianDashboard, 
         meta: { requiresAuth: true } // Need authentication
     },
     { path: '/prescreenform',  component: PreScreenForm},

@@ -266,11 +266,11 @@ onMounted(() => {
 }
 
 .trend.positive {
-    color: #f5222d;
+    color: #52c41a;
 }
 
 .trend.negative {
-    color: #52c41a;
+    color: #f5222d;
 }
 
 .risk-level {
