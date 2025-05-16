@@ -1,5 +1,5 @@
 <template>
-    <div class="incidents-tab" style="background-color: #e4f0f8;">
+    <div class="incidents-tab">
         <h2 class="incidents-title">Incidents</h2>
         
         <!-- New incident banner -->
@@ -141,7 +141,7 @@ onMounted(() => {
 <style scoped>
 .incidents-tab {
     padding: 24px;
-    background-color: white;
+    background-color: #e4f0f8;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }

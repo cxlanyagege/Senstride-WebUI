@@ -7,15 +7,33 @@ import {
     WarningOutlined,
     LogoutOutlined,
     MenuOutlined,
-    QuestionCircleOutlined
+    QuestionCircleOutlined,
+    TeamOutlined,
+    FileTextOutlined
 } from '@ant-design/icons-vue';
-import MainTab from './tabs/MainTab.vue';
-import ProfileTab from './tabs/ProfileTab.vue';
-import IncidentsTab from './tabs/IncidentsTab.vue';
 
 import { getUserProfile } from '@/api/mockUser';
 
-const selectedKeys = ref(['1']);
+const props = defineProps({
+  menuItems: {
+    type: Array,
+    default: () => [
+      { key: '1', icon: HomeOutlined, label: 'Main' },
+      { key: '2', icon: WarningOutlined, label: 'Incidents' }
+    ]
+  },
+  defaultSelectedKey: {
+    type: String,
+    default: '1'
+  },
+  tabs: {
+    type: Object,
+    required: true
+  },
+});
+
+const emit = defineEmits(['tabChange']);
+const selectedKeys = ref([props.defaultSelectedKey]);
 const showLogoutModal = ref(false);
 const router = useRouter();
 const username = ref('Loading...');
@@ -31,7 +49,8 @@ const mainContentStyle = computed(() => {
 });
 
 function showProfile() {
-    selectedKeys.value = ['3'];
+    selectedKeys.value = ['profile'];
+    emit('tabChange', 'profile');
 }
 
 // Handle avatar container style
@@ -81,10 +100,10 @@ function toggleSidebar() {
     sidebarVisible.value = !sidebarVisible.value;
 }
 
-// Function to handle tab switching from MainTab component
-function handleSwitchToIncidents() {
-    console.log('Switching to Incidents tab from Dashboard component');
-    selectedKeys.value = ['2'];
+// Function to handle menu item clicks
+function handleMenuItemClick(key) {
+    selectedKeys.value = [key];
+    emit('tabChange', key);
 }
 
 onMounted(() => {
@@ -127,13 +146,14 @@ onBeforeUnmount(() => {
                 </div>
             </div>
             <a-menu v-model:selectedKeys="selectedKeys" theme="light" mode="inline" class="custom-menu">
-                <a-menu-item key="1" class="custom-menu-item">
-                    <HomeOutlined />
-                    <span>Main</span>
-                </a-menu-item>
-                <a-menu-item key="2" class="custom-menu-item">
-                    <WarningOutlined />
-                    <span>Incidents</span>
+                <a-menu-item 
+                  v-for="item in menuItems" 
+                  :key="item.key" 
+                  class="custom-menu-item"
+                  @click="handleMenuItemClick(item.key)"
+                >
+                    <component :is="item.icon" />
+                    <span>{{ item.label }}</span>
                 </a-menu-item>
             </a-menu>
             
@@ -154,16 +174,10 @@ onBeforeUnmount(() => {
         <!-- Main Content -->
         <a-layout class="main-content-wrapper" :style="mainContentStyle">
             <a-layout-content style="margin: 24px 16px 0">
-                <template v-if="selectedKeys[0] === '1'">
-                    <!-- Added the event listener to handle switchToIncidents events -->
-                    <MainTab @switchToIncidents="handleSwitchToIncidents" />
-                </template>
-                <template v-else-if="selectedKeys[0] === '2'">
-                    <IncidentsTab />
-                </template>
-                <template v-else-if="selectedKeys[0] === '3'">
-                    <ProfileTab />
-                </template>
+                <component 
+                  :is="tabs[selectedKeys[0]]" 
+                  @switchToIncidents="handleMenuItemClick('2')"
+                />
             </a-layout-content>
         </a-layout>
     </a-layout>
@@ -219,6 +233,10 @@ onBeforeUnmount(() => {
 .dashboard-card {
   height: 350px;
   background-color: #2d6596;
+}
+
+:deep(.ant-menu-item) {
+  color: #042f56;
 }
 
 :deep(.custom-menu .ant-menu-item:hover) {
