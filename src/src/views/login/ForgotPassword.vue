@@ -1,8 +1,6 @@
 <template>
-    <div style="height:6vh;background-color: white;padding-top: 0.5rem;padding-left: 1rem;">
-        <div class="d-flex justify-content-between align-items-centre">
-            <a class="text-decoration-none fs-5 fw-bold text-black" href="/">Senstride</a>
-        </div>
+    <div>
+      <Banner />
     </div>
     <div class="login-container">
         <div class="login-card">
@@ -27,9 +25,14 @@
 </template>
   
 <script scoped>
+import Banner from '@/components/Banner.vue'
 
 export default {
-    name: 'ForgotPassword',  
+    name: 'ForgotPassword',
+    components: {
+      Banner,
+    }
+
 
 }
 
@@ -84,7 +87,7 @@ input[type="email"] {
 }
 
 .btn-primary {
-  background-color: rgb(93, 89, 128);
+  background-color: #2d6596;
   color: white;
   padding: 12px;
   width: 100%;
@@ -96,7 +99,7 @@ input[type="email"] {
 }
 
 .btn-primary:hover {
-  background-color:rgb(135, 131, 179);
+  background-color:#042f56;
 }
 
 .links {

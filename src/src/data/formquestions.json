@@ -8,7 +8,7 @@
       ]
     },
     {
-      "text": "Do you experience congnitive difficulties? (e.g. forgets limitations, poor judgement)",
+      "text": "Do you experience congnitive difficulties?",
       "options": [
         { "label": "No issue", "score": 0 },
         { "label": "Sometimes", "score": 1 },
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "text": "Are you always caution and aware of the dangers around you?",
+      "text": "Are you always cautious and aware of the dangers around you?",
       "options": [
         { "label": "Too caution", "score": 1 },
         { "label": "Normal", "score": 0 },

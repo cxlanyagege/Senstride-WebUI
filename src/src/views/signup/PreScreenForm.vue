@@ -1,28 +1,28 @@
 <style scoped>
 .btn-check + .btn {
-  border: 3px solid rgb(93, 89, 128) !important;
+  border: 3px solid #2d6596 !important;
   background-color: white;
 }
 
 .btn-check:checked + .btn {
-  border: 2px solid rgb(93, 89, 128) !important; 
-  background-color: rgb(93, 89, 128) !important;
+  border: 2px solid #2d6596 !important; 
+  background-color: #2d6596 !important;
 }
 
 .circle:hover{
-  border: 3px solid rgb(93, 89, 128) !important;
-  background-color: rgb(135, 133, 160);
+  border: 3px solid #2d6596 !important;
+  background-color: rgb(176, 174, 204)
   
 }
 
 .btn-primary{
-  background: rgb(93, 89, 128) !important;
+  background: #2d6596 !important;
   border: none;
 
 }
 
 .btn-primary:hover{
-  background-color: rgb(69, 66, 98) !important;
+  background-color: #042f56 !important;
 }
 
 .overlay {
