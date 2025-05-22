@@ -5,7 +5,9 @@ import {
     UserOutlined,
     ArrowUpOutlined,
     ArrowDownOutlined,
-    WarningOutlined 
+    WarningOutlined,
+    DownOutlined,
+    UpOutlined
 } from '@ant-design/icons-vue';
 import IncidentMedia from '@/components/IncidentMedia.vue';
 import GraphContainer from '@/components/GraphContainer.vue';
@@ -97,13 +99,19 @@ onMounted(() => {
             </div>
         </a-card>
 
-
         <!-- Incident Media Section -->
         <a-card class="content-card">
             <template #title>
                 <div class="card-title" @click="toggleSection('media')">
                     <span>Incident Media (Near Miss / Falls)</span>
-                    <a-icon :type="expandedSection === 'media' ? 'up' : 'down'" />
+                    <DownOutlined 
+                        v-if="expandedSection !== 'media'" 
+                        class="expand-icon"
+                    />
+                    <UpOutlined 
+                        v-else 
+                        class="expand-icon"
+                    />
                 </div>
             </template>
             <div v-if="expandedSection === 'media'">
@@ -116,7 +124,14 @@ onMounted(() => {
             <template #title>
                 <div class="card-title" @click="toggleSection('incidents')">
                     <span>Incidents Over Time</span>
-                    <a-icon :type="expandedSection === 'incidents' ? 'up' : 'down'" />
+                    <DownOutlined 
+                        v-if="expandedSection !== 'incidents'" 
+                        class="expand-icon"
+                    />
+                    <UpOutlined 
+                        v-else 
+                        class="expand-icon"
+                    />
                 </div>
             </template>
 
@@ -128,7 +143,9 @@ onMounted(() => {
         <!-- Gait Stability Charts -->
         <a-card class="content-card">
             <template #title>
-                <span>Gait Stability Analysis</span>
+                <div class="card-title">
+                    <span>Gait Stability Analysis</span>
+                </div> 
             </template>
             <GraphContainer />
         </a-card>
@@ -136,7 +153,9 @@ onMounted(() => {
         <!-- Patient Incidents Table -->
         <a-card class="content-card">
             <template #title>
-                <span>Incident History</span>
+                <div class="card-title">
+                    <span>Incident History</span>
+                </div> 
             </template>
             <a-table 
                 :dataSource="patientIncidents" 
@@ -247,4 +266,29 @@ onMounted(() => {
     margin-bottom: 24px;
 }
 
+.content-card {
+    margin-bottom: 12px;
+}
+
+.card-title {
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    gap: 8px;
+    padding: 4px 0;
+    transition: all 0.2s ease;
+}
+
+.card-title:hover {
+    color: #2d6596   ;
+}
+
+.expand-icon {
+    font-size: 16px;
+    color: #2d6596 ;
+    transition: all 0.3s ease;
+    margin-left: 8px;
+}
 </style>

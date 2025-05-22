@@ -35,7 +35,14 @@
                     <template #title>
                         <div class="card-title" @click="toggleSection('media')">
                             <span>Incident Media (Near Miss / Falls)</span>
-                            <a-icon :type="expandedSection === 'media' ? 'up' : 'down'" />
+                            <DownOutlined 
+                                v-if="expandedSection !== 'media'" 
+                                class="expand-icon"
+                            />
+                            <UpOutlined 
+                                v-else 
+                                class="expand-icon"
+                            />
                         </div>
                     </template>
                     <div v-if="expandedSection === 'media'">
@@ -48,7 +55,14 @@
                     <template #title>
                         <div class="card-title" @click="toggleSection('incidents')">
                             <span>Incidents Over Time</span>
-                            <a-icon :type="expandedSection === 'incidents' ? 'up' : 'down'" />
+                            <DownOutlined 
+                                v-if="expandedSection !== 'incidents'" 
+                                class="expand-icon"
+                            />
+                            <UpOutlined 
+                                v-else 
+                                class="expand-icon"
+                            />
                         </div>
                     </template>
 
@@ -58,7 +72,14 @@
                 </a-card>
 
                 <!-- Graphs Container -->
-                <GraphContainer />
+                 <a-card class="content-card">
+                    <template #title>
+                        <div class="card-title">
+                            <span>Gait Stability Analysis</span>
+                        </div>
+                    </template>
+                    <GraphContainer />
+                </a-card>
             </div>
         </a-layout-content>
     </a-layout>
@@ -68,7 +89,7 @@
 <script setup>
 import { ref, defineEmits, onMounted, h } from 'vue';
 import { notification } from 'ant-design-vue';
-import { ArrowUpOutlined, WarningOutlined } from '@ant-design/icons-vue';
+import { ArrowUpOutlined, WarningOutlined, DownOutlined, UpOutlined } from '@ant-design/icons-vue';
 import IncidentMedia from '@/components/IncidentMedia.vue';
 import incidents from '@/components/ChartTotalEvents.vue';
 import GraphContainer from '@/components/GraphContainer.vue';
@@ -249,7 +270,6 @@ onMounted(() => {
 
 .content-card {
     margin-top: 12px;
-    margin-bottom: 24px;
 }
 
 .card-title {
@@ -259,5 +279,19 @@ onMounted(() => {
     justify-content: space-between;
     cursor: pointer;
     gap: 8px;
+    padding: 4px 0;
+    transition: all 0.2s ease;
+}
+
+
+.card-title:hover {
+    color: #2d6596   ;
+}
+
+.expand-icon {
+    font-size: 16px;
+    color: #2d6596 ;
+    transition: all 0.3s ease;
+    margin-left: 8px;
 }
 </style>

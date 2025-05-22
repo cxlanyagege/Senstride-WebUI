@@ -3,12 +3,6 @@
         <a-row :gutter="[16, 16]">
             <a-col :span="24" :md="12" v-for="(graph, index) in graphs" :key="index">
                 <a-card :bordered="false" class="dashboard-card">
-                    <template #title>
-                        <div class="card-title">
-                            <component :is="graph.icon" />
-                            <span>{{ graph.title }}</span>
-                        </div>
-                    </template>
                     <component :is="graph.component" />
                 </a-card>
             </a-col>
@@ -32,14 +26,4 @@ const graphs = [
 </script>
 
 <style scoped>
-.dashboard-card {
-    margin-bottom: 16px;
-}
-
-.card-title {
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
 </style>
