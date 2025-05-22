@@ -1,14 +1,17 @@
 <!-- PatientListTab.vue -->
 <script setup>
 import { ref, onMounted, computed } from 'vue';
-import { SearchOutlined, FilterOutlined, SaveOutlined, CloseOutlined} from '@ant-design/icons-vue';
+import { SearchOutlined, FilterOutlined, ArrowLeftOutlined, SaveOutlined, CloseOutlined } from '@ant-design/icons-vue';
 import patientData from '@/data/patients.json';
 import { message } from 'ant-design-vue';
 import dayjs from 'dayjs';
+import PatientDetailView from '@/components/PatientDetailView.vue';
 
 const loading = ref(true);
 const searchText = ref('');
 const filterVisible = ref(false);
+const selectedPatient = ref(null);
+const showPatientDetail = ref(false);
 
 const selectedRisk = ref(['high', 'medium', 'low']);
 const selectedStatus = ref(['active', 'inactive']);
@@ -41,9 +44,16 @@ const filteredPatients = computed(() => {
 });
 
 function viewPatientDetails(patientId) {
-    console.log('Viewing details for patient:', patientId);
-    // In a real app, this would navigate to the patient details page
-    // or open a detailed modal
+    const patient = patients.value.find(p => p.id === patientId);
+    if (patient) {
+        selectedPatient.value = patient;
+        showPatientDetail.value = true;
+    }
+}
+
+function backToPatientList() {
+    showPatientDetail.value = false;
+    selectedPatient.value = null;
 }
 
 function addNotes(patientId) {
@@ -89,49 +99,62 @@ onMounted(() => {
 
 <template>
     <div class="patient-list-container">
-        <div class="page-header">
-            <h1>Patient List</h1>
-            <a-button class="addNewBtn" type="primary">Add New Patient</a-button>
+        <!-- Show patient detail view when a patient is selected -->
+        <div v-if="showPatientDetail && selectedPatient">
+            <div class="back-navigation">
+                <a-button type="link" @click="backToPatientList" class="back-button">
+                    <ArrowLeftOutlined />
+                    Back to Patient List
+                </a-button>
+            </div>
+            <PatientDetailView :patient="selectedPatient" />
         </div>
 
-        <div class="filter-container">
-            <a-input-search v-model:value="searchText" placeholder="Search patients by name" style="width: 300px"
-                :loading="loading">
-                <template #prefix>
-                    <SearchOutlined />
-                </template>
-            </a-input-search>
+        <!-- Show patient list when no patient is selected -->
+        <div v-else>
+            <div class="page-header">
+                <h1>Patient List</h1>
+                <a-button class="addNewBtn" type="primary">Add New Patient</a-button>
+            </div>
 
-            <a-button @click="filterVisible = !filterVisible">
-                <FilterOutlined />
-                Filters
-            </a-button>
-        </div>
+            <div class="filter-container">
+                <a-input-search v-model:value="searchText" placeholder="Search patients by name" style="width: 300px"
+                    :loading="loading">
+                    <template #prefix>
+                        <SearchOutlined />
+                    </template>
+                </a-input-search>
 
-        <div v-if="filterVisible" class="advanced-filters">
-            <a-row :gutter="[16, 16]">
-                <a-col :xs="24" :md="12">
-                    <div class="filter-section">
-                        <h4>Risk Level</h4>
-                        <a-checkbox-group v-model:value="selectedRisk">
-                            <a-checkbox value="high">High Risk</a-checkbox>
-                            <a-checkbox value="medium">Medium Risk</a-checkbox>
-                            <a-checkbox value="low">Low Risk</a-checkbox>
-                        </a-checkbox-group>
-                    </div>
-                </a-col>
+                <a-button @click="filterVisible = !filterVisible">
+                    <FilterOutlined />
+                    Filters
+                </a-button>
+            </div>
 
-                <a-col :xs="24" :md="12">
-                    <div class="filter-section">
-                        <h4>Status</h4>
-                        <a-checkbox-group v-model:value="selectedStatus">
-                            <a-checkbox value="active">Active</a-checkbox>
-                            <a-checkbox value="inactive">Inactive</a-checkbox>
-                        </a-checkbox-group>
-                    </div>
-                </a-col>
-            </a-row>
-        </div>
+            <div v-if="filterVisible" class="advanced-filters">
+                <a-row :gutter="[16, 16]">
+                    <a-col :xs="24" :md="12">
+                        <div class="filter-section">
+                            <h4>Risk Level</h4>
+                            <a-checkbox-group v-model:value="selectedRisk">
+                                <a-checkbox value="high">High Risk</a-checkbox>
+                                <a-checkbox value="medium">Medium Risk</a-checkbox>
+                                <a-checkbox value="low">Low Risk</a-checkbox>
+                            </a-checkbox-group>
+                        </div>
+                    </a-col>
+
+                    <a-col :xs="24" :md="12">
+                        <div class="filter-section">
+                            <h4>Status</h4>
+                            <a-checkbox-group v-model:value="selectedStatus">
+                                <a-checkbox value="active">Active</a-checkbox>
+                                <a-checkbox value="inactive">Inactive</a-checkbox>
+                            </a-checkbox-group>
+                        </div>
+                    </a-col>
+                </a-row>
+            </div>
 
         <!-- Table data -->
         <a-table :dataSource="filteredPatients" :loading="loading" rowKey="id" :pagination="{ pageSize: 10 }">
@@ -243,6 +266,20 @@ onMounted(() => {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
+.back-navigation {
+    margin-bottom: 16px;
+}
+
+.back-button {
+    color: #2d6596;
+    font-weight: 500;
+    padding-left: 0;
+}
+
+.back-button:hover {
+    color: #042f56;
+}
+
 .page-header {
     display: flex;
     justify-content: space-between;
@@ -275,7 +312,7 @@ onMounted(() => {
 }
 
 :deep(.ant-table-thead th.ant-table-column-has-sorters:hover) {
-  background: #2d6596  !important; /* Default hover color */
+  background: #2d6596  !important;
 }
 
 .filter-container {
