@@ -97,27 +97,6 @@ onMounted(() => {
             </div>
         </a-card>
 
-        <!-- Summary Card with Risk Score -->
-        <a-card class="summary-card">
-            <div class="summary-content">
-                <div class="risk-info-container">
-                    <div class="risk-label">Current Risk Score:</div>
-                    <div class="risk-level-container">
-                        <span class="risk-level" :style="{ color: riskLevelConfig.color }">
-                            {{ riskLevelConfig.label }}
-                        </span>
-                        <div class="risk-score">
-                            <span class="score">{{ patient.stability }}</span>
-                            <span class="trend" :class="Math.random() > 0.5 ? 'positive' : 'negative'">
-                                <ArrowUpOutlined v-if="Math.random() > 0.5" style="font-size: 20px;" />
-                                <ArrowDownOutlined v-else style="font-size: 20px;" />
-                                <span>{{ Math.random() > 0.5 ? '+' : '-' }}{{ Math.floor(Math.random() * 10) + 1 }} from last month</span>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </a-card>
 
         <!-- Incident Media Section -->
         <a-card class="content-card">
