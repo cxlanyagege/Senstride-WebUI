@@ -1,14 +1,17 @@
 <!-- PatientListTab.vue -->
 <script setup>
 import { ref, onMounted, computed } from 'vue';
-import { SearchOutlined, FilterOutlined, SaveOutlined, CloseOutlined} from '@ant-design/icons-vue';
+import { SearchOutlined, FilterOutlined, ArrowLeftOutlined, SaveOutlined, CloseOutlined } from '@ant-design/icons-vue';
 import patientData from '@/data/patients.json';
 import { message } from 'ant-design-vue';
 import dayjs from 'dayjs';
+import PatientDetailView from '@/components/PatientDetailView.vue';
 
 const loading = ref(true);
 const searchText = ref('');
 const filterVisible = ref(false);
+const selectedPatient = ref(null);
+const showPatientDetail = ref(false);
 
 const selectedRisk = ref(['high', 'medium', 'low']);
 const selectedStatus = ref(['active', 'inactive']);
@@ -41,9 +44,16 @@ const filteredPatients = computed(() => {
 });
 
 function viewPatientDetails(patientId) {
-    console.log('Viewing details for patient:', patientId);
-    // In a real app, this would navigate to the patient details page
-    // or open a detailed modal
+    const patient = patients.value.find(p => p.id === patientId);
+    if (patient) {
+        selectedPatient.value = patient;
+        showPatientDetail.value = true;
+    }
+}
+
+function backToPatientList() {
+    showPatientDetail.value = false;
+    selectedPatient.value = null;
 }
 
 function addNotes(patientId) {
@@ -89,150 +99,164 @@ onMounted(() => {
 
 <template>
     <div class="patient-list-container">
-        <div class="page-header">
-            <h1>Patient List</h1>
-            <a-button class="addNewBtn" type="primary">Add New Patient</a-button>
+        <!-- Show patient detail view when a patient is selected -->
+        <div v-if="showPatientDetail && selectedPatient">
+            <div class="back-navigation">
+                <a-button type="link" @click="backToPatientList" class="back-button">
+                    <ArrowLeftOutlined />
+                    Back to Patient List
+                </a-button>
+            </div>
+            <PatientDetailView :patient="selectedPatient" />
         </div>
 
-        <div class="filter-container">
-            <a-input-search v-model:value="searchText" placeholder="Search patients by name" style="width: 300px"
-                :loading="loading">
-                <template #prefix>
-                    <SearchOutlined />
-                </template>
-            </a-input-search>
+        <!-- Show patient list when no patient is selected -->
+        <div v-else>
+            <div class="page-header">
+                <h1>Patient List</h1>
+                <a-button class="addNewBtn" type="primary">Add New Patient</a-button>
+            </div>
 
-            <a-button @click="filterVisible = !filterVisible">
-                <FilterOutlined />
-                Filters
-            </a-button>
+            <div class="filter-container">
+                <a-input-search v-model:value="searchText" placeholder="Search patients by name" style="width: 300px"
+                    :loading="loading">
+                    <template #prefix>
+                        <SearchOutlined />
+                    </template>
+                </a-input-search>
+
+                <a-button @click="filterVisible = !filterVisible">
+                    <FilterOutlined />
+                    Filters
+                </a-button>
+            </div>
+
+            <div v-if="filterVisible" class="advanced-filters">
+                <a-row :gutter="[16, 16]">
+                    <a-col :xs="24" :md="12">
+                        <div class="filter-section">
+                            <h4>Risk Level</h4>
+                            <a-checkbox-group v-model:value="selectedRisk">
+                                <a-checkbox value="high">High Risk</a-checkbox>
+                                <a-checkbox value="medium">Medium Risk</a-checkbox>
+                                <a-checkbox value="low">Low Risk</a-checkbox>
+                            </a-checkbox-group>
+                        </div>
+                    </a-col>
+
+                    <a-col :xs="24" :md="12">
+                        <div class="filter-section">
+                            <h4>Status</h4>
+                            <a-checkbox-group v-model:value="selectedStatus">
+                                <a-checkbox value="active">Active</a-checkbox>
+                                <a-checkbox value="inactive">Inactive</a-checkbox>
+                            </a-checkbox-group>
+                        </div>
+                    </a-col>
+                </a-row>
+            </div>
+
+            <!-- Table data -->
+            <a-table :dataSource="filteredPatients" :loading="loading" rowKey="id" :pagination="{ pageSize: 10 }">
+                <a-table-column title="Name" dataIndex="name" />
+                <a-table-column title="Age" dataIndex="age" />
+                <a-table-column title="Risk Level" dataIndex="riskLevel" :filters="[
+                    { text: 'High', value: 'high' },
+                    { text: 'Medium', value: 'medium' },
+                    { text: 'Low', value: 'low' }
+                ]" :filterMode="'tree'" :onFilter="(value, record) => record.riskLevel === value">
+                    <template #default="{ text }">
+                        <a-tag :color="text === 'high' ? 'red' : text === 'medium' ? 'orange' : 'green'">
+                            {{ text.charAt(0).toUpperCase() + text.slice(1) }}
+                        </a-tag>
+                    </template>
+                </a-table-column>
+                <a-table-column title="Last Incident" dataIndex="lastIncident" :sorter="(a, b) => new Date(a.lastIncident) - new Date(b.lastIncident)" />
+                <a-table-column title="Stability Score" dataIndex="stability" :sorter="(a, b) => a.stability - b.stability">
+                    <template #default="{ text }">
+                        <a-progress :percent="text" :strokeColor="text < 70 ? '#ff4d4f' : text < 85 ? '#faad14' : '#52c41a'"
+                            size="small" />
+                    </template>
+                </a-table-column>
+                <a-table-column title="Actions" align="center">
+                    <template #default="{ record }">
+                        <a-space>
+                            <a-button class="viewDetailBtn" type="primary" size="small"
+                                @click="viewPatientDetails(record.id)">
+                                View Details
+                            </a-button>
+                            <a-button class="addNoteBtn" size="small" @click="addNotes(record.id)">Add Notes</a-button>
+                        </a-space>
+                    </template>
+                </a-table-column>
+            </a-table>
         </div>
 
-        <div v-if="filterVisible" class="advanced-filters">
-            <a-row :gutter="[16, 16]">
-                <a-col :xs="24" :md="12">
-                    <div class="filter-section">
-                        <h4>Risk Level</h4>
-                        <a-checkbox-group v-model:value="selectedRisk">
-                            <a-checkbox value="high">High Risk</a-checkbox>
-                            <a-checkbox value="medium">Medium Risk</a-checkbox>
-                            <a-checkbox value="low">Low Risk</a-checkbox>
-                        </a-checkbox-group>
+        <!-- Add note modal -->
+        <a-modal
+            v-model:visible="notesModalVisible"
+            :title="`Add Notes for ${currentPatientName}`"
+            width="800px"
+            :footer="null"
+            :maskClosable="false"
+            class="notes-modal"
+        >
+            <div class="notes-form">
+                <a-form layout="vertical">
+                    <a-form-item label="Note Title" required>
+                        <a-input
+                            v-model:value="noteTitle"
+                            placeholder="Enter a title for this note"
+                            :maxLength="100"
+                            show-count
+                        />
+                    </a-form-item>
+                    <a-form-item label="Date" required>
+                        <a-date-picker
+                            v-model:value="noteDate"
+                            style="width: 100%"
+                            :disabledDate="(current) => current && current < dayjs().endOf('day')"
+                            format="YYYY-MM-DD"
+                        />
+                    </a-form-item>
+                    <a-form-item label="Priority Level" required>
+                        <a-radio-group v-model:value="notePriority" button-style="solid">
+                            <a-radio-button value="low">
+                                <span class="priority-label low">Low</span>
+                            </a-radio-button>
+                            <a-radio-button value="medium">
+                                <span class="priority-label medium">Medium</span>
+                            </a-radio-button>
+                            <a-radio-button value="high">
+                                <span class="priority-label high">High</span>
+                            </a-radio-button>
+                        </a-radio-group>
+                    </a-form-item>
+                    <a-form-item label="Note Content" required>
+                        <a-textarea
+                            v-model:value="noteContent"
+                            placeholder="Enter your notes here..."
+                            :rows="6"
+                            :maxLength="1000"
+                            show-count
+                        />
+                    </a-form-item>
+                    <div class="modal-footer">
+                        <a-space>
+                            <a-button @click="notesModalVisible = false">
+                                <template #icon><CloseOutlined /></template>
+                                Cancel
+                            </a-button>
+                            <a-button type="primary" @click="saveNote" :disabled="!noteTitle || !noteContent">
+                                <template #icon><SaveOutlined /></template>
+                                Save Note
+                            </a-button>
+                        </a-space>
                     </div>
-                </a-col>
-
-                <a-col :xs="24" :md="12">
-                    <div class="filter-section">
-                        <h4>Status</h4>
-                        <a-checkbox-group v-model:value="selectedStatus">
-                            <a-checkbox value="active">Active</a-checkbox>
-                            <a-checkbox value="inactive">Inactive</a-checkbox>
-                        </a-checkbox-group>
-                    </div>
-                </a-col>
-            </a-row>
-        </div>
-
-        <!-- Table data -->
-        <a-table :dataSource="filteredPatients" :loading="loading" rowKey="id" :pagination="{ pageSize: 10 }">
-            <a-table-column title="Name" dataIndex="name" />
-            <a-table-column title="Age" dataIndex="age" />
-            <a-table-column title="Risk Level" dataIndex="riskLevel" :filters="[
-                { text: 'High', value: 'high' },
-                { text: 'Medium', value: 'medium' },
-                { text: 'Low', value: 'low' }
-            ]" :filterMode="'tree'" :onFilter="(value, record) => record.riskLevel === value">
-                <template #default="{ text }">
-                    <a-tag :color="text === 'high' ? 'red' : text === 'medium' ? 'orange' : 'green'">
-                        {{ text.charAt(0).toUpperCase() + text.slice(1) }}
-                    </a-tag>
-                </template>
-            </a-table-column>
-            <a-table-column title="Last Incident" dataIndex="lastIncident" :sorter="(a, b) => new Date(a.lastIncident) - new Date(b.lastIncident)" />
-            <a-table-column title="Stability Score" dataIndex="stability" :sorter="(a, b) => a.stability - b.stability">
-                <template #default="{ text }">
-                    <a-progress :percent="text" :strokeColor="text < 70 ? '#ff4d4f' : text < 85 ? '#faad14' : '#52c41a'"
-                        size="small" />
-                </template>
-            </a-table-column>
-            <a-table-column title="Actions" align="center">
-                <template #default="{ record }">
-                    <a-space>
-                        <a-button class="viewDetailBtn" type="primary" size="small"
-                            @click="viewPatientDetails(record.id)">
-                            View Details
-                        </a-button>
-                        <a-button class="addNoteBtn" size="small" @click="addNotes(record.id)">Add Notes</a-button>
-                    </a-space>
-                </template>
-            </a-table-column>
-        </a-table>
+                </a-form>
+            </div>
+        </a-modal>
     </div>
-
-    <!-- Add note modal -->>
-    <a-modal
-        v-model:visible="notesModalVisible"
-        :title="`Add Notes for ${currentPatientName}`"
-        width="800px"
-        :footer="null"
-        :maskClosable="false"
-        class="notes-modal"
-    >
-        <div class="notes-form">
-            <a-form layout="vertical">
-                <a-form-item label="Note Title" required>
-                    <a-input
-                        v-model:value="noteTitle"
-                        placeholder="Enter a title for this note"
-                        :maxLength="100"
-                        show-count
-                    />
-                </a-form-item>
-                <a-form-item label="Date" required>
-                    <a-date-picker
-                        v-model:value="noteDate"
-                        style="width: 100%"
-                        :disabledDate="(current) => current && current < dayjs().endOf('day')"
-                        format="YYYY-MM-DD"
-                    />
-                </a-form-item>
-                <a-form-item label="Priority Level" required>
-                    <a-radio-group v-model:value="notePriority" button-style="solid">
-                        <a-radio-button value="low">
-                            <span class="priority-label low">Low</span>
-                        </a-radio-button>
-                        <a-radio-button value="medium">
-                            <span class="priority-label medium">Medium</span>
-                        </a-radio-button>
-                        <a-radio-button value="high">
-                            <span class="priority-label high">High</span>
-                        </a-radio-button>
-                    </a-radio-group>
-                </a-form-item>
-                <a-form-item label="Note Content" required>
-                    <a-textarea
-                        v-model:value="noteContent"
-                        placeholder="Enter your notes here..."
-                        :rows="6"
-                        :maxLength="1000"
-                        show-count
-                    />
-                </a-form-item>
-                <div class="modal-footer">
-                    <a-space>
-                        <a-button @click="notesModalVisible = false">
-                            <template #icon><CloseOutlined /></template>
-                            Cancel
-                        </a-button>
-                        <a-button type="primary" @click="saveNote" :disabled="!noteTitle || !noteContent">
-                            <template #icon><SaveOutlined /></template>
-                            Save Note
-                        </a-button>
-                    </a-space>
-                </div>
-            </a-form>
-        </div>
-    </a-modal>
 </template>
 
 <style scoped>
@@ -241,6 +265,20 @@ onMounted(() => {
     background-color: #e4f0f8;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.back-navigation {
+    margin-bottom: 16px;
+}
+
+.back-button {
+    color: #2d6596;
+    font-weight: 500;
+    padding-left: 0;
+}
+
+.back-button:hover {
+    color: #042f56;
 }
 
 .page-header {
@@ -275,7 +313,7 @@ onMounted(() => {
 }
 
 :deep(.ant-table-thead th.ant-table-column-has-sorters:hover) {
-  background: #2d6596  !important; /* Default hover color */
+  background: #2d6596  !important;
 }
 
 .filter-container {
@@ -417,10 +455,12 @@ onMounted(() => {
 }
 
 .modal-footer .ant-btn-primary {
-    background-color: #3376b1;
+    background-color: #cce7f8 ;
+    color: #042f56;
 }
 
 .modal-footer .ant-btn-primary:hover {
     background-color: #2d6596;
+    color: #e4f0f8;
 }
 </style>
