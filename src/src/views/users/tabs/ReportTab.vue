@@ -358,7 +358,6 @@ onMounted(() => {
 .page-header h1 {
     margin: 0;
     color: #2d6596;
-    font-size: 24px;
 }
 
 .header-actions {
@@ -424,7 +423,12 @@ onMounted(() => {
 
 :deep(.ant-table-thead > tr > th) {
     background-color: #3376b1;
-    color: #fff;
+    color: #f8fafc;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 16px 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 :deep(.ant-list-item) {
