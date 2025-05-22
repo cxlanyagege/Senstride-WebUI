@@ -1,8 +1,10 @@
 <!-- PatientListTab.vue -->
 <script setup>
 import { ref, onMounted, computed } from 'vue';
-import { SearchOutlined, FilterOutlined } from '@ant-design/icons-vue';
+import { SearchOutlined, FilterOutlined, SaveOutlined, CloseOutlined} from '@ant-design/icons-vue';
 import patientData from '@/data/patients.json';
+import { message } from 'ant-design-vue';
+import dayjs from 'dayjs';
 
 const loading = ref(true);
 const searchText = ref('');
@@ -10,6 +12,15 @@ const filterVisible = ref(false);
 
 const selectedRisk = ref(['high', 'medium', 'low']);
 const selectedStatus = ref(['active', 'inactive']);
+
+// for note modal
+const notesModalVisible = ref(false);
+const currentPatientId = ref(null);
+const currentPatientName = ref('');
+const noteContent = ref('');
+const noteTitle = ref('');
+const notePriority = ref('medium');
+const noteDate = ref(dayjs());
 
 const patients = ref(patientData);
 
@@ -36,8 +47,36 @@ function viewPatientDetails(patientId) {
 }
 
 function addNotes(patientId) {
-    console.log('Adding notes for patient:', patientId);
-    // In a real app, this would open a notes modal
+    // console.log('Adding notes for patient:', patientId);
+    const patient = patients.value.find(p => p.id === patientId);
+    if (patient) {
+        currentPatientId.value = patientId;
+        currentPatientName.value = patient.name;
+        noteContent.value = '';
+        noteTitle.value = '';
+        notePriority.value = 'medium';
+        noteDate.value = dayjs();
+        notesModalVisible.value = true;
+    }
+}
+
+// saving notes
+function saveNote() {
+    // typically save to a backend
+    console.log('Saving note:', {
+        patientId: currentPatientId.value,
+        patientName: currentPatientName.value,
+        title: noteTitle.value,
+        content: noteContent.value,
+        priority: notePriority.value,
+        date: noteDate.value.format('YYYY-MM-DD')
+    });
+    
+    // Show success message
+    message.success('Note saved successfully');
+    
+    // Close the modal
+    notesModalVisible.value = false;
 }
 
 onMounted(() => {
@@ -94,6 +133,7 @@ onMounted(() => {
             </a-row>
         </div>
 
+        <!-- Table data -->
         <a-table :dataSource="filteredPatients" :loading="loading" rowKey="id" :pagination="{ pageSize: 10 }">
             <a-table-column title="Name" dataIndex="name" />
             <a-table-column title="Age" dataIndex="age" />
@@ -128,6 +168,71 @@ onMounted(() => {
             </a-table-column>
         </a-table>
     </div>
+
+    <!-- Add note modal -->>
+    <a-modal
+        v-model:visible="notesModalVisible"
+        :title="`Add Notes for ${currentPatientName}`"
+        width="800px"
+        :footer="null"
+        :maskClosable="false"
+        class="notes-modal"
+    >
+        <div class="notes-form">
+            <a-form layout="vertical">
+                <a-form-item label="Note Title" required>
+                    <a-input
+                        v-model:value="noteTitle"
+                        placeholder="Enter a title for this note"
+                        :maxLength="100"
+                        show-count
+                    />
+                </a-form-item>
+                <a-form-item label="Date" required>
+                    <a-date-picker
+                        v-model:value="noteDate"
+                        style="width: 100%"
+                        :disabledDate="(current) => current && current < dayjs().endOf('day')"
+                        format="YYYY-MM-DD"
+                    />
+                </a-form-item>
+                <a-form-item label="Priority Level" required>
+                    <a-radio-group v-model:value="notePriority" button-style="solid">
+                        <a-radio-button value="low">
+                            <span class="priority-label low">Low</span>
+                        </a-radio-button>
+                        <a-radio-button value="medium">
+                            <span class="priority-label medium">Medium</span>
+                        </a-radio-button>
+                        <a-radio-button value="high">
+                            <span class="priority-label high">High</span>
+                        </a-radio-button>
+                    </a-radio-group>
+                </a-form-item>
+                <a-form-item label="Note Content" required>
+                    <a-textarea
+                        v-model:value="noteContent"
+                        placeholder="Enter your notes here..."
+                        :rows="6"
+                        :maxLength="1000"
+                        show-count
+                    />
+                </a-form-item>
+                <div class="modal-footer">
+                    <a-space>
+                        <a-button @click="notesModalVisible = false">
+                            <template #icon><CloseOutlined /></template>
+                            Cancel
+                        </a-button>
+                        <a-button type="primary" @click="saveNote" :disabled="!noteTitle || !noteContent">
+                            <template #icon><SaveOutlined /></template>
+                            Save Note
+                        </a-button>
+                    </a-space>
+                </div>
+            </a-form>
+        </div>
+    </a-modal>
 </template>
 
 <style scoped>
@@ -227,5 +332,95 @@ onMounted(() => {
 .addNewBtn {
     background-color: #3376b1;
     color: white;
+}
+
+/* For add note modal*/
+.notes-modal :deep(.ant-modal-content) {
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.notes-modal :deep(.ant-modal-header) {
+    border-bottom: 2px solid #e4f0f8;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+
+.notes-modal :deep(.ant-modal-title) {
+    font-size: 24px;
+    color: #2d6596;
+    font-weight: 600;
+}
+
+.notes-form {
+    padding: 0 16px;
+}
+
+.notes-form :deep(.ant-form-item-label) {
+    font-size: 16px;
+    font-weight: 500;
+    color: #2d6596;
+}
+
+.notes-form :deep(.ant-input),
+.notes-form :deep(.ant-input-textarea) {
+    font-size: 16px;
+    border-radius: 8px;
+    border: 2px solid #e4f0f8;
+    padding: 12px;
+}
+
+.notes-form :deep(.ant-input:hover),
+.notes-form :deep(.ant-input-textarea:hover) {
+    border-color: #3376b1;
+}
+
+.notes-form :deep(.ant-input:focus),
+.notes-form :deep(.ant-input-textarea:focus) {
+    border-color: #3376b1;
+    box-shadow: 0 0 0 2px rgba(51, 118, 177, 0.2);
+}
+
+.priority-label {
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.priority-label.low {
+    background-color: #f6ffed;
+    color: #52c41a;
+}
+
+.priority-label.medium {
+    background-color: #fff7e6;
+    color: #fa8c16;
+}
+
+.priority-label.high {
+    background-color: #fff1f0;
+    color: #f5222d;
+}
+
+.modal-footer {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 2px solid #e4f0f8;
+    text-align: right;
+}
+
+.modal-footer .ant-btn {
+    height: 40px;
+    font-size: 16px;
+    padding: 0 24px;
+    border-radius: 8px;
+}
+
+.modal-footer .ant-btn-primary {
+    background-color: #3376b1;
+}
+
+.modal-footer .ant-btn-primary:hover {
+    background-color: #2d6596;
 }
 </style>
