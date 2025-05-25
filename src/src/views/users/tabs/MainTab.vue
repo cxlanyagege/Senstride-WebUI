@@ -1,3 +1,4 @@
+<!-- MainTab.vue -->
 <template>
     <a-layout style="background-color: #e4f0f8;">
         <!-- Header -->
@@ -27,70 +28,25 @@
                             </div>
                         </div>
                     </div>
-                </a-card>                <!-- Incident Media Section -->
+                </a-card>                
+                
+                <!-- Incident Media Section -->
                 <a-card class="content-card">
                     <template #title>
                         <div class="card-title" @click="toggleSection('media')">
                             <span>Incident Media (Near Miss / Falls)</span>
-                            <a-icon :type="expandedSection === 'media' ? 'up' : 'down'" />
+                            <DownOutlined 
+                                v-if="expandedSection !== 'media'" 
+                                class="expand-icon"
+                            />
+                            <UpOutlined 
+                                v-else 
+                                class="expand-icon"
+                            />
                         </div>
                     </template>
-
-                    <div v-if="expandedSection === 'media'" class="incident-media-container">
-                        <a-alert
-                            v-if="mediaError"
-                            :message="mediaError"
-                            type="error"
-                            show-icon
-                            style="margin-bottom: 16px;"
-                        />
-                        <a-list
-                            bordered
-                            :data-source="mediaItems"
-                            item-layout="vertical"
-                            :loading="loadingMedia"
-                        >
-                            <template #renderItem="{ item, index }">
-                                <a-list-item>
-                                    <a-list-item-meta>
-                                        <template #title>
-                                            <a @click="toggleMedia(index)" style="cursor: pointer;">
-                                                {{ item.title }}
-                                            </a>
-                                        </template>
-                                        <template #description>
-                                            {{ item.timestamp }}
-                                        </template>
-                                    </a-list-item-meta>
-                                    <img
-                                        v-if="!item.expanded && item.type === 'image'"
-                                        :src="item.url"
-                                        :alt="'Thumbnail of ' + item.title"
-                                        style="width: 100px; height: auto; border-radius: 4px; margin-top: 8px;"
-                                    />
-                                    <video
-                                        v-if="!item.expanded && item.type === 'video'"
-                                        :src="item.url"
-                                        muted
-                                        style="width: 100px; height: auto; border-radius: 4px; margin-top: 8px;"
-                                    />
-                                    <div v-if="item.expanded" style="margin-top: 12px;">
-                                        <img
-                                            v-if="item.type === 'image'"
-                                            :src="item.url"
-                                            :alt="item.title"
-                                            style="max-width: 100%; height: auto; border-radius: 8px;"
-                                        />
-                                        <video
-                                            v-else-if="item.type === 'video'"
-                                            :src="item.url"
-                                            controls
-                                            aria-label="Incident video"
-                                            style="width: 100%; border-radius: 8px;"
-                                        />                                    </div>
-                                </a-list-item>
-                            </template>
-                        </a-list>
+                    <div v-if="expandedSection === 'media'">
+                        <IncidentMedia />
                     </div>
                 </a-card>
 
@@ -99,7 +55,14 @@
                     <template #title>
                         <div class="card-title" @click="toggleSection('incidents')">
                             <span>Incidents Over Time</span>
-                            <a-icon :type="expandedSection === 'incidents' ? 'up' : 'down'" />
+                            <DownOutlined 
+                                v-if="expandedSection !== 'incidents'" 
+                                class="expand-icon"
+                            />
+                            <UpOutlined 
+                                v-else 
+                                class="expand-icon"
+                            />
                         </div>
                     </template>
 
@@ -109,7 +72,14 @@
                 </a-card>
 
                 <!-- Graphs Container -->
-                <GraphContainer />
+                 <a-card class="content-card">
+                    <template #title>
+                        <div class="card-title">
+                            <span>Gait Stability Analysis</span>
+                        </div>
+                    </template>
+                    <GraphContainer />
+                </a-card>
             </div>
         </a-layout-content>
     </a-layout>
@@ -119,7 +89,8 @@
 <script setup>
 import { ref, defineEmits, onMounted, h } from 'vue';
 import { notification } from 'ant-design-vue';
-import { ArrowUpOutlined, WarningOutlined } from '@ant-design/icons-vue';
+import { ArrowUpOutlined, WarningOutlined, DownOutlined, UpOutlined } from '@ant-design/icons-vue';
+import IncidentMedia from '@/components/IncidentMedia.vue';
 import incidents from '@/components/ChartTotalEvents.vue';
 import GraphContainer from '@/components/GraphContainer.vue';
 import { getIncidentMedia } from '@/api/mockIncidentMedia';
@@ -299,7 +270,6 @@ onMounted(() => {
 
 .content-card {
     margin-top: 12px;
-    margin-bottom: 24px;
 }
 
 .card-title {
@@ -309,5 +279,19 @@ onMounted(() => {
     justify-content: space-between;
     cursor: pointer;
     gap: 8px;
+    padding: 4px 0;
+    transition: all 0.2s ease;
+}
+
+
+.card-title:hover {
+    color: #2d6596   ;
+}
+
+.expand-icon {
+    font-size: 16px;
+    color: #2d6596 ;
+    transition: all 0.3s ease;
+    margin-left: 8px;
 }
 </style>
