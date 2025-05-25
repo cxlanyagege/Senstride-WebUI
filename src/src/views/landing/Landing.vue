@@ -234,8 +234,8 @@
     <div class="hero-section">
         <img class="hero-image" alt="hero image" src="https://images.unsplash.com/photo-1508963493744-76fce69379c0?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
         <div class="hero-overlay">
-            <h1 class="hero-title" style="color:white;">Take control on your life</h1>
-            <p class="hero-subtitle">A compelling subtitle</p>
+            <h1 class="hero-title" style="color:white;">Take control of your life</h1>
+            <p class="hero-subtitle">Next-generation fall prevention strategy</p>
             <button class="btn btn-dark"><router-link class="nav-link text-white" to="/userroleselect">Join Us</router-link></button>
         </div>
     </div>
@@ -243,7 +243,8 @@
     <div class="bg-white">
         <div class="intro">
             <div class="intro-right">
-                <p class="quote" style="font-style: italic;">“ We enable and invent the most advanced technological ways to study and treat balance and movement disorders – changing lives as a result of what we do. ”</p>
+                <p class="quote" style="font-style: italic;">“ Empowering Elderly Care Through Insightful Data and Communication - Our ultimate goal is to significantly reduce fall incidents among older adults by empowering proactive care, early intervention, and continuous monitoring.
+ ”</p>
             </div>
         </div>
 
@@ -357,7 +358,7 @@ export default {
 
     data() {
         return {
-            youtubeUrl:"https://www.youtube.com/embed/ptfWZs7ZdXE?si=5_69Fjvd0nmtYPx2"
+            youtubeUrl:"https://www.youtube.com/embed/tx3Oc0SIZnI?si=o3bl9UL_VJrAox7D"
         }
     },
 
