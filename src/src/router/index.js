@@ -15,6 +15,7 @@ const routes = [
     { path: '/forgotpw', component: ForgotPassword},
     { 
         path: '/patient', 
+        name: Dashboard,
         component: Dashboard,
         meta: { requiresAuth: true } // Need authentication
     },

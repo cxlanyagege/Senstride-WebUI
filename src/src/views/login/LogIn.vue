@@ -1,132 +1,129 @@
 <template>
-    <div>
-      <Banner />
-    </div>
-    <div class="login-container">
-        <div class="login-card">
-            <h2>Log in</h2>
+  <div>
+    <Banner />
+  </div>
+  <div class="login-container">
+    <div class="login-card">
+      <h2>Log in</h2>
 
-            <form @submit.prevent="handleLogin">
-            <div class="form-group">
-              <input type="email" v-model="email" placeholder="Account Number/Email Address" required>
-            </div>
-
-            <div class="form-group password-group" style="position: relative;">
-            <!-- Password input -->
-            <input
-              placeholder="Enter password"
-              :type="showPassword ? 'text' : 'password'"
-              class="input"
-              v-model="password"
-              required
-              style="padding-right: 40px;"
-            />
-
-            <!-- Toggle button -->
-            <button
-              type="button"
-              @click="showPassword = !showPassword"
-              style="
-                position: absolute;
-                top: 50%;
-                right: 10px;
-                transform: translateY(-50%);
-                background: none;
-                border: none;
-                cursor: pointer;
-              "
-            >
-            <img
-                :src="passwordIcon"
-                alt="Toggle visibility"
-                style="width: 20px; height: 20px;"
-              />
-            </button>
-          </div>
-
-            <div class="form-check">
-                <input type="checkbox" id="remember">
-                <label for="remember">Remember me</label>
-            </div>
-
-            <button type="submit" class="btn-primary">Log in</button>
-
-            <div class="links">
-              <router-link to="/forgotpw">Forgot my password</router-link>
-            </div>
-
-            <p class="bottom-text" style="margin-top:5%; color: #adadad;">
-              Don't have an account? <router-link class="back" to="/userroleselect">Go to Register</router-link>
-            </p>
-            </form>
-            <div class="back">
-              <router-link to="/" style="color:grey">< Back to homepage</router-link>
-            </div>
+      <form @submit.prevent="handleLogin">
+        <div class="form-group">
+          <input
+            type="text"
+            v-model="username"
+            placeholder="Account Number/Username"
+            required
+          />
         </div>
+
+        <div class="form-group password-group" style="position: relative;">
+          <input
+            placeholder="Enter password"
+            :type="showPassword ? 'text' : 'password'"
+            class="input"
+            v-model="password"
+            required
+            style="padding-right: 40px;"
+          />
+          <button
+            type="button"
+            @click="showPassword = !showPassword"
+            style="
+              position: absolute;
+              top: 50%;
+              right: 10px;
+              transform: translateY(-50%);
+              background: none;
+              border: none;
+              cursor: pointer;
+            "
+          >
+            <img
+              :src="passwordIcon"
+              alt="Toggle visibility"
+              style="width: 20px; height: 20px;"
+            />
+          </button>
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="remember" />
+          <label for="remember">Remember me</label>
+        </div>
+
+        <button type="submit" class="btn-primary">Log in</button>
+
+        <div class="links">
+          <router-link to="/forgotpw">Forgot my password</router-link>
+        </div>
+
+        <p class="bottom-text" style="margin-top: 5%; color: #adadad;">
+          Don't have an account?
+          <router-link class="back" to="/userroleselect">Go to Register</router-link>
+        </p>
+      </form>
+
+      <div class="back">
+        <router-link to="/" style="color: grey">< Back to homepage</router-link>
+      </div>
     </div>
-
-
+  </div>
 </template>
-  
+
 <script scoped>
-import eyeOpen from '@/components/icons/visible.png'
-import eyeClosed from '@/components/icons/eye.png'
-import { postAction } from '@/api/manage.js'
-import { login } from '@/api/api.js'
-import Banner from "@/components/Banner.vue"
+import eyeOpen from '@/components/icons/visible.png';
+import eyeClosed from '@/components/icons/eye.png';
+import Banner from '@/components/Banner.vue';
+import axios from 'axios';
 
 export default {
-    name: 'Login',
-    components: {
-      Banner,
-    },
-    data() {
+  name: 'Login',
+  components: {
+    Banner,
+  },
+  data() {
     return {
       showPassword: false,
-      password: null,
-      email: null
+      password: '',
+      username: '',
     };
   },
   computed: {
     passwordIcon() {
-      return (this.showPassword) ? eyeOpen : eyeClosed;
-    }
+      return this.showPassword ? eyeOpen : eyeClosed;
+    },
   },
   methods: {
-    toggleShowPassword() {
-      this.showPassword = !this.showPassword;
-    },    
     async handleLogin() {
       try {
-        // 使用mockBackend中的login函数
-        const response = await login({
-          email: this.email,
-          password: this.password,
-        });
+        const response = await axios.post(
+          'http://localhost:3000/auth/login',
+          {
+            username: this.username,
+            password: this.password,
+          },
+          { withCredentials: true }
+        );
 
-        // Store the JWT token in localStorage (or sessionStorage)
+        // Save token and user info as needed
         localStorage.setItem('token', response.data.token);
-        // 保存当前用户的email，用于获取个人资料
-        localStorage.setItem('currentUserEmail', this.email);
+        localStorage.setItem('currentUser', JSON.stringify(response.data.user));
 
-        // Get previous route query
         const redirectPath = this.$route.query.redirect || '/patient';
-        
-        // Redirect
         this.$router.push(redirectPath);
       } catch (error) {
         console.error('Login failed:', error);
-        alert('Invalid credentials!');
+        alert('Invalid username or password!');
       }
     },
   },
-}
-
+};
 </script>
+
 <style scoped>
-.header{
-    position:relative;
-    height: 5vh;
+.header {
+  position: relative;
+  height: 5vh;
 }
 body {
   margin: 0;
@@ -135,7 +132,7 @@ body {
 }
 
 .login-container {
-  position:relative;
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -146,16 +143,15 @@ body {
 .back {
   font-size: 0.7rem;
   color: grey;
-
 }
 
-.back:hover{
+.back:hover {
   text-decoration: underline;
 }
 
 .login-card h2 {
   font-size: 1.5rem;
-  margin-top:0.5rem;
+  margin-top: 0.5rem;
   margin-bottom: 0.5rem;
 }
 
@@ -164,9 +160,9 @@ body {
   position: relative;
 }
 
-input[type="email"],
-input[type="password"],
-input[type="text"] {
+input[type='email'],
+input[type='password'],
+input[type='text'] {
   width: 100%;
   padding: 12px;
   border-radius: 10px;
@@ -231,8 +227,8 @@ input[type="text"] {
   text-decoration: underline;
 }
 
-.links a:hover{
-  color:#042f56;
+.links a:hover {
+  color: #042f56;
 }
 
 .divider {
@@ -243,7 +239,7 @@ input[type="text"] {
 
 .divider::before,
 .divider::after {
-  content: "";
+  content: '';
   height: 1px;
   background: #ccc;
   position: absolute;
@@ -283,12 +279,11 @@ input[type="text"] {
   text-decoration: underline;
 }
 
-.bottom-text a:hover{
-  color:#042f56;
+.bottom-text a:hover {
+  color: #042f56;
 }
 
-@media(max-width: 800px){
-
+@media (max-width: 800px) {
   .login-card {
     background-color: white;
     border-radius: 12px;
@@ -296,17 +291,15 @@ input[type="text"] {
     height: 50%;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     padding: 4%;
-    min-height:450px;
+    min-height: 450px;
   }
 
-  form{
-    margin-top:10%;
+  form {
+    margin-top: 10%;
   }
-
 }
 
-@media(min-width:801px){
-
+@media (min-width: 801px) {
   .login-card {
     background-color: white;
     border-radius: 12px;
@@ -315,14 +308,11 @@ input[type="text"] {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     padding: 4%;
     min-width: 300px;
-    min-height:450px;
-  }
-  
-  form{
-    margin-top:15%;
+    min-height: 450px;
   }
 
+  form {
+    margin-top: 15%;
+  }
 }
-
-
 </style>
