@@ -1,7 +1,6 @@
 import axios from "axios";
 import { mockRegister, mockLogin } from './mockBackend'; 
 
-// 后端访问的基础地址
 axios.defaults.baseURL = "http://127.0.0.1:5000";
 
 // Add a request interceptor to include the JWT token in the headers
@@ -44,14 +43,13 @@ export const getAction = (url, params) => {
 
 export const postAction = (url, data) => {
     if (url === "/register") {
-        // 确保将name和dateOfBirth字段作为fullName和birthday传递给mockRegister
+        // Prepare registration data
         const registrationData = {
             ...data,
-            fullName: data.name,
-            birthday: data.dateOfBirth
+            fullName: data.name
         };
         return mockRegister(registrationData);
-    } else if (url === "/login") {
+    } else if (url === "/login" || url === "/auth/login") {
         return mockLogin(data);
     } else {
         return axios({
@@ -61,14 +59,6 @@ export const postAction = (url, data) => {
         });
     }
 }
-
-// export const postAction = (url, data) => {
-//     return axios({
-//         url: url,
-//         method: 'post',
-//         data
-//     })
-// }
 
 export const putAction = (url, data) => {
     return axios({
