@@ -51,7 +51,8 @@ export const postAction = (url, data) => {
             birthday: data.dateOfBirth
         };
         return mockRegister(registrationData);
-    } else if (url === "/login") {
+    } else if (url === "/login" || url === "/auth/login") {
+        // 允许使用/login或/auth/login路径
         return mockLogin(data);
     } else {
         return axios({

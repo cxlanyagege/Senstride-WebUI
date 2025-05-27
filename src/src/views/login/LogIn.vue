@@ -75,6 +75,7 @@ import eyeOpen from '@/components/icons/visible.png';
 import eyeClosed from '@/components/icons/eye.png';
 import Banner from '@/components/Banner.vue';
 import axios from 'axios';
+import { postAction } from '@/api/manage.js';
 
 export default {
   name: 'Login',
@@ -92,23 +93,20 @@ export default {
     passwordIcon() {
       return this.showPassword ? eyeOpen : eyeClosed;
     },
-  },
-  methods: {
+  },  methods: {
     async handleLogin() {
       try {
-        const response = await axios.post(
-          'http://localhost:3000/auth/login',
-          {
-            username: this.username,
-            password: this.password,
-          },
-          { withCredentials: true }
-        );
+        // 使用postAction而不是直接使用axios，以便使用mockBackend
+        const email = `${this.username}@example.com`;
+        const response = await postAction('/login', {
+          email: email, // mockBackend期望email而不是username
+          password: this.password,
+        });
 
         // Save token and user info as needed
         localStorage.setItem('token', response.data.token);
         // 保存当前用户的email，用于获取个人资料
-        localStorage.setItem('currentUserEmail', this.email);
+        localStorage.setItem('currentUserEmail', email);
         // 保存用户角色
         localStorage.setItem('userRole', response.data.userRole);
 

@@ -28,8 +28,10 @@ if (!localStorage.getItem('mock-user-profiles')) {
 }
 
 export function mockRegister(data) {
-    const { email, password, role } = data;
-    const existingUser = mockUsers.find(user => user.email === email);    if (existingUser) {
+    const { email, password, role, name } = data;
+    const existingUser = mockUsers.find(user => user.email === email);    
+    
+    if (existingUser) {
         return Promise.reject({
             response: {
                 status: 400,
@@ -37,13 +39,15 @@ export function mockRegister(data) {
             }
         });
     }
+    
+    // 添加用户到列表
     mockUsers.push({ email, password, role });
     localStorage.setItem('mock-users', JSON.stringify(mockUsers));
-      // 创建新用户的个人资料
+    
+    // 创建新用户的个人资料 - 简化版本只需要 name 和 role
     if (!mockUserProfiles[email]) {
         mockUserProfiles[email] = {
-            fullName: data.fullName || data.name || email.split('@')[0] || "New User",
-            birthday: data.birthday || data.dateOfBirth || "1960-01-01",
+            fullName: name || email.split('@')[0] || "New User",
             email: email,
             role: role || "patient" // 默认为patient角色
         };
@@ -59,11 +63,34 @@ export function mockRegister(data) {
 }
 
 export function mockLogin(data) {
-    const { email, password } = data;
-    const user = mockUsers.find(user => user.email === email && user.password === password);
-    if (user) {
+    const { email, password, username } = data;
+    
+    // 支持通过email或username@example.com形式登录
+    let userEmail = email;
+    if (!email && username) {
+        userEmail = `${username}@example.com`;
+    }
+    
+    // 查找匹配的用户
+    const user = mockUsers.find(user => user.email === userEmail && user.password === password);
+    
+    // 添加默认用户用于测试 (如果没有用户存在)
+    const defaultUsers = [
+        { email: 'test@example.com', password: 'password', role: 'patient' },
+        { email: 'doctor@example.com', password: 'password', role: 'clinician' },
+        { email: 'admin@example.com', password: 'password', role: 'admin' }
+    ];
+    
+    // 检查是否匹配默认用户
+    const defaultUser = defaultUsers.find(user => 
+        (user.email === userEmail || user.email.split('@')[0] === username) && 
+        user.password === password
+    );
+    
+    if (user || defaultUser) {
+        const matchedUser = user || defaultUser;
         // 获取用户角色
-        const userProfile = mockUserProfiles[email] || { role: "patient" };
+        const userProfile = mockUserProfiles[matchedUser.email] || { role: matchedUser.role || "patient" };
         
         return Promise.resolve({
             data: {

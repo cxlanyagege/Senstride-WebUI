@@ -17,8 +17,12 @@ const routes = [
     { path: '/forgotpw', component: ForgotPassword},
     { 
         path: '/patient', 
-        name: Dashboard,
-        component: Dashboard,
+        component: PatientDashboard,
+        meta: { requiresAuth: true } // Need authentication
+    },
+    { 
+        path: '/clinician',
+        component: ClinicianDashboard, 
         meta: { requiresAuth: true } // Need authentication
     },
     { path: '/prescreenform',  component: PreScreenForm},
