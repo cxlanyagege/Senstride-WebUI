@@ -111,42 +111,36 @@ function saveReport() {
     showReportForm.value = false;
 }
 
-// function printReport(report) {
-//     // this would generate a proper PDF
-//     const printWindow = window.open('', '_blank');
-//     printWindow.document.write(`
-//         <html>
-//             <head>
-//                 <title>${report.title}</title>
-//                 <style>
-//                     body { font-family: Arial, sans-serif; padding: 20px; }
-//                     .header { text-align: center; margin-bottom: 30px; }
-//                     .section { margin-bottom: 20px; }
-//                     .footer { margin-top: 50px; text-align: center; }
-//                 </style>
-//             </head>
-//             <body>
-//                 <div class="header">
-//                     <h1>${report.title}</h1>
-//                     <p>Date: ${report.date}</p>
-//                 </div>
-//                 <div class="section">
-//                     <h2>Content</h2>
-//                     <p>${report.content}</p>
-//                 </div>
-//                 <div class="section">
-//                     <h2>Recommendations</h2>
-//                     <p>${report.recommendations}</p>
-//                 </div>
-//                 <div class="footer">
-//                     <p>Follow-up Date: ${report.followUpDate}</p>
-//                 </div>
-//             </body>
-//         </html>
-//     `);
-//     printWindow.document.close();
-//     printWindow.print();
-// }
+function downloadReport(report) {
+    // Create the content for the file
+    const content = `
+    Title: ${report.title}
+    Date: ${report.date}
+
+    Content:
+    ${report.content}
+
+    Recommendations:
+    ${report.recommendations}
+
+    Follow-up Date: ${report.followUpDate}
+    `;
+
+    // Create a Blob from the content
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+
+    // Create a temporary link and trigger download
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${report.title.replace(/\s+/g, '_')}_${report.date}.txt`;
+    document.body.appendChild(link);
+    link.click();
+
+    // Clean up
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+}
 
 onMounted(() => {
     setTimeout(() => {
@@ -257,16 +251,21 @@ onMounted(() => {
                                     :title="item.title"
                                     :description="`Date: ${item.date}`"
                                 />
-                                <!-- <template #actions>
-                                    <a-button type="link" @click="printReport(item)">
+                                <template #actions>
+                                    <!-- <a-button type="link" @click="printReport(item)">
                                         <template #icon><PrinterOutlined /></template>
                                         Print
-                                    </a-button>
-                                    <a-button type="link">
+                                    </a-button> -->
+                                    <!-- <a-button type="link">
                                         <template #icon><DownloadOutlined /></template>
                                         Download
-                                    </a-button>
-                                </template> -->
+                                    </a-button> -->
+                                    <a-tooltip title="Download">
+                                        <a-button type="link" @click="downloadReport(item)" class="compact-action-btn">
+                                            <template #icon><DownloadOutlined /></template>
+                                        </a-button>
+                                    </a-tooltip>
+                                </template>
                                 <div class="report-content">
                                     <p><strong>Content:</strong> {{ item.content }}</p>
                                     <p><strong>Recommendations:</strong> {{ item.recommendations }}</p>
@@ -397,6 +396,12 @@ onMounted(() => {
 
 .report-list {
     margin-bottom: 32px;
+}
+
+.compact-action-btn {
+  padding: 0 4px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
 }
 
 .report-content {
