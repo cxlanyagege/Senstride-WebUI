@@ -52,13 +52,13 @@ export default {
     async registerLocally() {
       // 验证密码是否匹配
       if (this.password !== this.confirmPassword) {
-        this.error = '密码不匹配';
+        this.error = 'Passwords do not match';
         return;
       }
       
       // 验证必填字段
       if (!this.name || !this.username || !this.password) {
-        this.error = '请填写所有必填字段';
+        this.error = 'All fields are required';
         return;
       }
       
@@ -87,13 +87,13 @@ export default {
           this.$router.push('/login');
           
           // 显示成功消息
-          alert('注册成功！请登录。');
+          alert('Registration successful! Please log in.');
         } else {
-          this.error = '注册失败：未返回令牌。';
+          this.error = 'Registration failed. Please try again.';
         }
       } catch (err) {
         console.error(err);
-        this.error = '注册失败。请重试。';
+        this.error = 'Registration failed. Please try again.';
       }
     },
   },
