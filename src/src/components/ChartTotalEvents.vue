@@ -1,6 +1,15 @@
 <!-- SimpleInstabilityEventsChart.vue -->
 <template>
     <div class="chart-card">
+        <div class="filter-row">
+            <label for="timeFilter">Time Range:</label>
+            <select id="timeFilter" v-model="selectedRange" @change="updateChart">
+                <option value="halfMonth">Half Month</option>
+                <option value="oneMonth">1 Month</option>
+                <option value="threeMonth">3 Month</option>
+                <option value="halfYear">Half Year</option>
+            </select>
+        </div>
         <div class="result">
             <p class="desc">The most unstable environment is:</p>
             <p class="most">{{ mostUnstableEnvironment }}</p>
@@ -15,27 +24,33 @@ import * as echarts from 'echarts';
 
 const chartEl = ref(null);
 const mostUnstableEnvironment = ref('');
+const selectedRange = ref('halfMonth');
+let myChart = null;
 
-onMounted(() => {
-    const myChart = echarts.init(chartEl.value);
+// Example data (can be dynamically fetched based on selectedRange)
+const dataMap = {
+    halfMonth: {
+        falls: [0, 1, 0, 1],
+        nearMisses: [1, 2, 1, 2]
+    },
+    oneMonth: {
+        falls: [1, 1, 1, 2],
+        nearMisses: [2, 3, 2, 3]
+    },
+    threeMonth: {
+        falls: [2, 3, 2, 3],
+        nearMisses: [4, 5, 4, 5]
+    },
+    halfYear: {
+        falls: [4, 5, 4, 6],
+        nearMisses: [7, 8, 7, 9]
+    }
+};
 
-    const environments = ['Straight Walking', 'Uneven Ground', 'Wet Environment', 'Stair Climbing'];
-    const fallsData = [1, 2, 2, 3];
-    const nearMissesData = [2, 4, 6, 7];
+const environments = ['Straight Walking', 'Uneven Ground', 'Wet Environment', 'Stair Climbing'];
 
-    // Calculate total events for each environment
-    const totalEvents = environments.map((env, index) => ({
-        environment: env,
-        total: fallsData[index] + nearMissesData[index]
-    }));
-
-    // Find the environment with the highest total events
-    const mostUnstable = totalEvents.reduce((max, current) => 
-        current.total > max.total ? current : max, totalEvents[0]
-    );
-    mostUnstableEnvironment.value = mostUnstable.environment;
-
-    const option = {
+function getChartOption(fallsData, nearMissesData) {
+    return {
         title: {
             text: 'Total Number of Instability Events by Environment Type',
             left: 'center',
@@ -71,7 +86,7 @@ onMounted(() => {
         },
         xAxis: {
             type: 'category',
-            data: ['Straight Walking', 'Uneven Ground', 'Wet Environment', 'Stair Climbing'],
+            data: environments,
             axisLabel: {
                 interval: 0,
                 rotate: 30
@@ -102,10 +117,31 @@ onMounted(() => {
             }
         ]
     };
+}
 
-    myChart.setOption(option);
+function updateChart() {
+    const fallsData = dataMap[selectedRange.value].falls;
+    const nearMissesData = dataMap[selectedRange.value].nearMisses;
 
-    // Handle window resize
+    // Calculate the most unstable environment
+    const totalEvents = environments.map((env, index) => ({
+        environment: env,
+        total: fallsData[index] + nearMissesData[index]
+    }));
+    const mostUnstable = totalEvents.reduce((max, current) =>
+        current.total > max.total ? current : max, totalEvents[0]
+    );
+    mostUnstableEnvironment.value = mostUnstable.environment;
+
+    if (myChart) {
+        myChart.setOption(getChartOption(fallsData, nearMissesData), true);
+    }
+}
+
+onMounted(() => {
+    myChart = echarts.init(chartEl.value);
+    updateChart();
+
     window.addEventListener('resize', () => {
         myChart.resize();
     });
@@ -119,6 +155,13 @@ onMounted(() => {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     padding: 16px;
     margin-bottom: 20px;
+}
+
+.filter-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 8px;
 }
 
 .chart-title {
@@ -149,5 +192,15 @@ onMounted(() => {
     font-size: 25px;
     font-weight: 500;
     color: #2d6596;
+}
+
+.filter-row label {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.filter-row select {
+    font-size: 18px;
+    padding: 4px 8px;
 }
 </style>
