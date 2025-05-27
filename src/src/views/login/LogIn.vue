@@ -108,11 +108,30 @@ export default {
         localStorage.setItem('token', response.data.token);
         // 保存当前用户的email，用于获取个人资料
         localStorage.setItem('currentUserEmail', this.email);
+        // 保存用户角色
+        localStorage.setItem('userRole', response.data.userRole);
 
-        // Get previous route query
-        const redirectPath = this.$route.query.redirect || '/patient';
+        // 获取重定向路径
+        let redirectPath = this.$route.query.redirect;
         
-        // Redirect
+        // 如果没有指定重定向路径，根据用户角色确定仪表板路径
+        if (!redirectPath) {
+          const userRole = response.data.userRole || 'patient';
+          
+          // 根据角色选择不同的仪表板
+          switch (userRole) {
+            case 'clinician':
+            case 'admin':
+              redirectPath = '/clinician'; // 医生和管理员都进入clinician仪表板
+              break;
+            case 'patient':
+            default:
+              redirectPath = '/patient'; // 默认为patient仪表板
+              break;
+          }
+        }
+        
+        // 重定向到相应仪表板
         this.$router.push(redirectPath);
       } catch (error) {
         console.error('Login failed:', error);

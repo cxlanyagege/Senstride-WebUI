@@ -6,6 +6,19 @@ const mockUserProfiles = JSON.parse(localStorage.getItem('mock-user-profiles')) 
         fullName: "Isabella",
         birthday: "1965-05-15",
         email: "isabella@gmail.com",
+        role: "patient"
+    },
+    'doctor@example.com': {
+        fullName: "Doctor Example",
+        birthday: "1975-03-20",
+        email: "doctor@example.com",
+        role: "clinician"
+    },
+    'admin@example.com': {
+        fullName: "Admin User",
+        birthday: "1980-01-10",
+        email: "admin@example.com",
+        role: "admin"
     }
 };
 
@@ -15,7 +28,7 @@ if (!localStorage.getItem('mock-user-profiles')) {
 }
 
 export function mockRegister(data) {
-    const { email, password } = data;
+    const { email, password, role } = data;
     const existingUser = mockUsers.find(user => user.email === email);    if (existingUser) {
         return Promise.reject({
             response: {
@@ -24,14 +37,15 @@ export function mockRegister(data) {
             }
         });
     }
-    mockUsers.push({ email, password });
+    mockUsers.push({ email, password, role });
     localStorage.setItem('mock-users', JSON.stringify(mockUsers));
       // 创建新用户的个人资料
     if (!mockUserProfiles[email]) {
         mockUserProfiles[email] = {
             fullName: data.fullName || data.name || email.split('@')[0] || "New User",
             birthday: data.birthday || data.dateOfBirth || "1960-01-01",
-            email: email
+            email: email,
+            role: role || "patient" // 默认为patient角色
         };
         localStorage.setItem('mock-user-profiles', JSON.stringify(mockUserProfiles));
     }
@@ -48,10 +62,14 @@ export function mockLogin(data) {
     const { email, password } = data;
     const user = mockUsers.find(user => user.email === email && user.password === password);
     if (user) {
+        // 获取用户角色
+        const userProfile = mockUserProfiles[email] || { role: "patient" };
+        
         return Promise.resolve({
             data: {
                 message: "Login successful",
-                token: "mock-jwt-token-987654321"
+                token: "mock-jwt-token-987654321",
+                userRole: userProfile.role // 返回用户角色
             }
         });
     } else {
