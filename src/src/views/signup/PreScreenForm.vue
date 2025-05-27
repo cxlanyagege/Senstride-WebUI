@@ -110,7 +110,10 @@ export default {
     },
     submit() {
       const total = this.responses.reduce((sum, score) => sum + Number(score || 0), 0);
-      //alert(`Total Risk Score: ${total}`);
+      // Save the total score to localStorage
+      localStorage.setItem('fallRiskScore', total);
+      // Redirect to the patient dashboard
+      this.$router.push('/patient');
     },
   },
 };
