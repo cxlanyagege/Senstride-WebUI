@@ -53,7 +53,7 @@ const mainContentStyle = computed(() => {
 const logoContainerStyle = computed(() => {
   return {
     backgroundColor: profileVisible.value ? '#e6e6e6' : 'transparent',
-    height: profileVisible.value ? '200px' : '42px',
+    height: profileVisible.value ? '200px' : '46px',
   };
 });
 
@@ -166,8 +166,9 @@ onBeforeUnmount(() => {
                         </a-avatar>
                         <div class="username">{{ username }}</div>
                     </div>                    <!-- 自定义菜单（为了保持与Ant Design菜单一致） -->                    
-                    <div v-else class="blank-spacer"></div>
                     <a-menu v-else class="custom-menu profile-menu" :selectedKeys="selectedKeys" theme="light" mode="inline">
+                        <!-- 添加上方空白区域 -->
+                        <div class="blank-spacer"></div>
                         <a-menu-item 
                             key="profile" 
                             class="custom-menu-item"
@@ -270,7 +271,7 @@ onBeforeUnmount(() => {
 
 /* 添加Profile按钮上方的空白区域 */
 .blank-spacer {
-  height: 50px;  /* 可调整高度来控制间距大小 */
+  height: 4px;  /* 可调整高度来控制间距大小 */
   width: 100%;
 }
 
