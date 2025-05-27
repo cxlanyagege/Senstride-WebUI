@@ -49,6 +49,14 @@ const mainContentStyle = computed(() => {
   return { marginLeft: '220px' };
 });
 
+// 控制logo-container的样式，当切换到Profile时改变背景颜色和高度
+const logoContainerStyle = computed(() => {
+  return {
+    backgroundColor: profileVisible.value ? '#e6e6e6' : 'transparent',
+    height: profileVisible.value ? '200px' : '42px',
+  };
+});
+
 function showProfile() {
     profileVisible.value = false; // 隐藏头像视图
     selectedKeys.value = ['profile'];
@@ -150,27 +158,24 @@ onBeforeUnmount(() => {
                 v-if="sidebarVisible"
                 width="220" 
                 theme="light"
-                class="sidebar">            <div class="logo-container">
-                <transition name="fade" mode="out-in">
+                class="sidebar">            <div class="logo-container" :style="logoContainerStyle">                <transition name="profile-fade" mode="out-in">
                     <!-- 头像区域 -->
                     <div v-if="profileVisible" class="avatar-container" @click="showProfile" :style="avatarContainerStyle">                    
                         <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }">
                             <template #icon><UserOutlined /></template>
                         </a-avatar>
                         <div class="username">{{ username }}</div>
-                    </div>
-                    <!-- 自定义菜单（为了保持与Ant Design菜单一致） -->
-                    <div v-else class="profile-menu-container">
-                        <a-menu class="custom-menu" :selectedKeys="selectedKeys" theme="light" mode="inline">
-                            <a-menu-item 
-                                key="profile" 
-                                class="custom-menu-item"
-                                @click="handleMenuItemClick('profile')">
-                                <UserOutlined />
-                                <span>Profile</span>
-                            </a-menu-item>
-                        </a-menu>
-                    </div>
+                    </div>                    <!-- 自定义菜单（为了保持与Ant Design菜单一致） -->                    
+                    <div v-else class="blank-spacer"></div>
+                    <a-menu v-else class="custom-menu profile-menu" :selectedKeys="selectedKeys" theme="light" mode="inline">
+                        <a-menu-item 
+                            key="profile" 
+                            class="custom-menu-item"
+                            @click="handleMenuItemClick('profile')">
+                            <UserOutlined />
+                            <span>Profile</span>
+                        </a-menu-item>
+                    </a-menu>
                 </transition>
             </div>
             <a-menu v-model:selectedKeys="selectedKeys" theme="light" mode="inline" class="custom-menu">
@@ -225,11 +230,10 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 200px;
-  background-color: #e6e6e6;
   padding: 0;
   margin: 0;
   overflow: hidden;
+  transition: height 0.4s ease, background-color 0.4s ease;
 }
 
 .avatar-container {
@@ -252,26 +256,32 @@ onBeforeUnmount(() => {
 }
 
 /* 添加Profile菜单容器样式 */
-.profile-menu-container {
+.profile-menu {
   width: 100%;
+  border-right: none !important;
+  background-color: transparent !important;
+  margin-top: 60px !important;
+  margin-bottom: 60px !important;
   display: flex;
   justify-content: center;
+  flex-direction: column;
   align-items: center;
 }
 
-.profile-menu-container :deep(.ant-menu) {
+/* 添加Profile按钮上方的空白区域 */
+.blank-spacer {
+  height: 50px;  /* 可调整高度来控制间距大小 */
   width: 100%;
-  border-right: none;
 }
 
-.profile-menu-container :deep(.ant-menu-item) {
+:deep(.profile-menu .ant-menu-item) {
   height: 40px;
   line-height: 40px;
   margin: 0;
-  margin-top: 0;
-  margin-bottom: 0;
-  padding-left: 24px;
+  padding-left: 24px !important;
   padding-right: 16px;
+  position: relative;
+  margin-left: 0 !important;
 }
 
 /* Profile菜单项样式调整 */
@@ -285,7 +295,7 @@ onBeforeUnmount(() => {
   margin-top: 4px;
   margin-bottom: 8px;
   width: 100%;
-  transition: color 0.3s, background 0.3s;
+  transition: all 0.4s ease;
 }
 
 :deep(.profile-menu-item span) {
@@ -398,13 +408,24 @@ onBeforeUnmount(() => {
 /* Fade in/out animation for overlay and profile transition */
 .fade-enter-active,
 .fade-leave-active {
-    transition: all 0.3s ease;
+    transition: all 0.4s ease;
 }
 
 .fade-enter-from,
 .fade-leave-to {
     opacity: 0;
     transform: translateY(10px);
+}
+
+/* Profile直接渐入渐出动画 */
+.profile-fade-enter-active,
+.profile-fade-leave-active {
+    transition: opacity 0.4s ease;
+}
+
+.profile-fade-enter-from,
+.profile-fade-leave-to {
+    opacity: 0;
 }
 
 /* Slide in/out animation for sidebar */
