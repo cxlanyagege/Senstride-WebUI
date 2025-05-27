@@ -126,12 +126,12 @@ export default {
               break;
             case 'patient':
             default:
-              redirectPath = '/patient'; // 默认为patient仪表板
+              redirectPath = '/prescreenform'; // Go to prescreen form first
               break;
           }
         }
         
-        // 重定向到相应仪表板
+        // Redirect to the specified path
         this.$router.push(redirectPath);
       } catch (error) {
         console.error('Login failed:', error);
