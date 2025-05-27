@@ -27,7 +27,7 @@ const mostUnstableEnvironment = ref('');
 const selectedRange = ref('halfMonth');
 let myChart = null;
 
-// 示例数据（实际可根据selectedRange动态获取）
+// Example data (can be dynamically fetched based on selectedRange)
 const dataMap = {
     halfMonth: {
         falls: [0, 1, 0, 1],
@@ -123,7 +123,7 @@ function updateChart() {
     const fallsData = dataMap[selectedRange.value].falls;
     const nearMissesData = dataMap[selectedRange.value].nearMisses;
 
-    // 计算最不稳定环境
+    // Calculate the most unstable environment
     const totalEvents = environments.map((env, index) => ({
         environment: env,
         total: fallsData[index] + nearMissesData[index]
