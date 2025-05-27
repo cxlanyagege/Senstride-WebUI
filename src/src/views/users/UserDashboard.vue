@@ -39,6 +39,7 @@ const router = useRouter();
 const username = ref('Loading...');
 const sidebarVisible = ref(true);
 const isMobile = ref(false);
+const profileVisible = ref(true); // 控制是否显示头像视图
 
 // Handle sidebar margin based on platform
 const mainContentStyle = computed(() => {
@@ -49,8 +50,14 @@ const mainContentStyle = computed(() => {
 });
 
 function showProfile() {
+    profileVisible.value = false; // 隐藏头像视图
     selectedKeys.value = ['profile'];
     emit('tabChange', 'profile');
+}
+
+// 返回头像视图
+function backToAvatar() {
+    profileVisible.value = true; // 显示头像视图
 }
 
 // Handle avatar container style
@@ -102,6 +109,13 @@ function toggleSidebar() {
 
 // Function to handle menu item clicks
 function handleMenuItemClick(key) {
+    if (key === 'profile') {
+        // 如果当前正在点击Profile，但我们需要保持它的状态
+        profileVisible.value = false;
+    } else {
+        // 如果点击其他菜单项，则显示头像视图
+        profileVisible.value = true;
+    }
     selectedKeys.value = [key];
     emit('tabChange', key);
 }
@@ -136,14 +150,28 @@ onBeforeUnmount(() => {
                 v-if="sidebarVisible"
                 width="220" 
                 theme="light"
-                class="sidebar">            
-            <div class="logo-container">
-                <div class="avatar-container" @click="showProfile" :style="avatarContainerStyle">                    
-                    <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }">
-                        <template #icon><UserOutlined /></template>
-                    </a-avatar>
-                    <div class="username">{{ username }}</div>
-                </div>
+                class="sidebar">            <div class="logo-container">
+                <transition name="fade" mode="out-in">
+                    <!-- 头像区域 -->
+                    <div v-if="profileVisible" class="avatar-container" @click="showProfile" :style="avatarContainerStyle">                    
+                        <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }">
+                            <template #icon><UserOutlined /></template>
+                        </a-avatar>
+                        <div class="username">{{ username }}</div>
+                    </div>
+                    <!-- 自定义菜单（为了保持与Ant Design菜单一致） -->
+                    <div v-else class="profile-menu-container">
+                        <a-menu class="custom-menu" :selectedKeys="selectedKeys" theme="light" mode="inline">
+                            <a-menu-item 
+                                key="profile" 
+                                class="custom-menu-item"
+                                @click="handleMenuItemClick('profile')">
+                                <UserOutlined />
+                                <span>Profile</span>
+                            </a-menu-item>
+                        </a-menu>
+                    </div>
+                </transition>
             </div>
             <a-menu v-model:selectedKeys="selectedKeys" theme="light" mode="inline" class="custom-menu">
                 <a-menu-item 
@@ -199,6 +227,9 @@ onBeforeUnmount(() => {
   align-items: center;
   height: 200px;
   background-color: #e6e6e6;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
 }
 
 .avatar-container {
@@ -218,6 +249,70 @@ onBeforeUnmount(() => {
   color: #333;
   font-size: 16px;
   font-weight: 500;
+}
+
+/* 添加Profile菜单容器样式 */
+.profile-menu-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-menu-container :deep(.ant-menu) {
+  width: 100%;
+  border-right: none;
+}
+
+.profile-menu-container :deep(.ant-menu-item) {
+  height: 40px;
+  line-height: 40px;
+  margin: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 24px;
+  padding-right: 16px;
+}
+
+/* Profile菜单项样式调整 */
+:deep(.profile-menu-item) {
+  margin-left: 0;
+  margin-right: 0;
+  height: 40px;
+  line-height: 40px;
+  padding: 0 24px;
+  border-radius: 0;
+  margin-top: 4px;
+  margin-bottom: 8px;
+  width: 100%;
+  transition: color 0.3s, background 0.3s;
+}
+
+:deep(.profile-menu-item span) {
+  font-size: 14px;
+  margin-left: 10px;
+}
+
+:deep(.profile-menu-item .anticon) {
+  font-size: 16px;
+  min-width: 16px;
+  margin-right: 10px;
+}
+
+:deep(.profile-menu-item:hover) {
+  background-color: #e4f0f8 !important;
+  color: #042f56;
+}
+
+:deep(.profile-menu-item.ant-menu-item-selected) {
+  background-color: #2d6596;
+  color: #e4f0f8;
+  font-weight: 600;
+}
+
+:deep(.profile-menu-item.ant-menu-item-selected:hover) {
+  background-color: #042f56 !important;
+  color: #e4f0f8 !important;
 }
 
 .card-title {
@@ -300,15 +395,16 @@ onBeforeUnmount(() => {
     }
 }
 
-/* Fade in/out animation for overlay */
+/* Fade in/out animation for overlay and profile transition */
 .fade-enter-active,
 .fade-leave-active {
-    transition: opacity 0.3s ease;
+    transition: all 0.3s ease;
 }
 
 .fade-enter-from,
 .fade-leave-to {
     opacity: 0;
+    transform: translateY(10px);
 }
 
 /* Slide in/out animation for sidebar */
