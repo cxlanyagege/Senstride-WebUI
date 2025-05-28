@@ -1,8 +1,12 @@
-<template>    
+<template>
     <div v-if="isLoaded" class="profile-tab">
         <h2 class="profile-title">Profile</h2>
         <a-row :gutter="{ xs: 8, sm: 16, md: 24, lg: 32 }">
-            <a-col :xs="24" :sm="24" :md="8" :lg="6" :xl="6">                <a-card :bordered="false" class="profile-card user-info animate-card" style="margin-bottom: 24px;">                    <div class="user-avatar-container">
+
+            <!-- User Info -->
+            <a-col :xs="24" :sm="24" :md="8" :lg="6" :xl="6">
+                <a-card :bordered="false" class="profile-card user-info animate-card" style="margin-bottom: 24px;">
+                    <div class="user-avatar-container">
                         <div class="avatar-upload-wrapper" :class="{ 'editable': isEditing }">
                             <a-avatar :size="100" class="user-avatar" :style="{ minWidth: '100px', minHeight: '100px' }"
                                 :src="avatarSrc">
@@ -25,10 +29,10 @@
                             </div>
                         </div>
                         <div v-else class="edit-form">
-                            <a-input 
-                                v-model:value="editableProfile.fullName" 
-                                placeholder="Full Name" 
-                                class="edit-input" 
+                            <a-input
+                                v-model:value="editableProfile.fullName"
+                                placeholder="Full Name"
+                                class="edit-input"
                             />
                             <div class="button-container">
                                 <div class="card-save-icon centered-edit-button" @click="toggleEdit">
@@ -38,14 +42,16 @@
                         </div>
                     </div>
                 </a-card>
-            </a-col>            <!-- 右侧内容区 -->            
+            </a-col>
+
+            <!-- Patient: Risk Assessment Form / Clinician: User Manual -->
             <a-col :xs="24" :sm="24" :md="16" :lg="18" :xl="18">
-                <!-- 患者可见的风险评估表单 -->                <a-card :bordered="false" class="profile-card risks-form animate-card animate-delay-1" style="margin-bottom: 24px;" v-if="isPatient">                
+                <a-card :bordered="false" class="profile-card risks-form animate-card animate-delay-1" style="margin-bottom: 24px;" v-if="isPatient">
                     <h3>Risk Form</h3>
                     <div class="questions-list">
-                        <div 
-                            v-for="(question, qIndex) in questionList" 
-                            :key="qIndex" 
+                        <div
+                            v-for="(question, qIndex) in questionList"
+                            :key="qIndex"
                             class="question-list-item"
                             :style="{ animationDelay: `${qIndex * 0.1}s` }"
                             @click="toggleQuestion(qIndex)"
@@ -53,15 +59,17 @@
                         >
                             <div class="question-header">
                                 <div class="question-number">{{ qIndex + 1 }}.</div>
-                                <div class="question-text">{{ question.text }}</div>                                <div class="question-icon">                                    <up-outlined v-if="expandedQuestions[qIndex]" class="collapse-icon" />
+                                <div class="question-text">{{ question.text }}</div>
+                                <div class="question-icon">
+                                    <up-outlined v-if="expandedQuestions[qIndex]" class="collapse-icon" />
                                     <down-outlined v-else class="expand-icon" />
                                 </div>
                             </div>
                             <transition name="slide-fade">
                                 <div v-if="expandedQuestions[qIndex]" class="question-answer">
                                     <div class="options-list">
-                                        <div v-for="(option, oIndex) in question.options" 
-                                            :key="oIndex" 
+                                        <div v-for="(option, oIndex) in question.options"
+                                            :key="oIndex"
                                             class="option-item"
                                             :class="{ 'selected': userAnswers[qIndex]?.optionIndex === oIndex }"
                                             @click.stop="selectAnswer(qIndex, oIndex, option)">
@@ -72,14 +80,32 @@
                                 </div>
                             </transition>
                         </div>
-                    </div>                </a-card>
-                
-                <!-- 医生/管理员可见的提示信息 -->                  <a-card :bordered="false" class="profile-card clinician-info animate-card animate-delay-1" style="margin-bottom: 24px;" v-else>
+                    </div>
+                </a-card>
+                <a-card :bordered="false" class="profile-card clinician-info animate-card animate-delay-1" style="margin-bottom: 24px;" v-else>
                     <div class="clinician-message">
-                        <book-outlined class="clinician-icon" />
-                        <h3>User Manual</h3>
-                        <p>Welcome to Senstride. Here you can learn about the latest features and usage instructions, including patient management, risk data view, and report generation.</p>
-                        <a-button type="primary" class="learn-button">Start Learning</a-button>
+                        <Carousel autoplay class="user-manual-carousel" :dots="true" :autoplaySpeed="5000">
+                            <div class="manual-slide">
+                                <div class="slide-icon-container"><team-outlined /></div>
+                                <h4>Welcome to Senstride</h4>
+                                <p>Learn about the latest features and usage instructions, including patient management, risk data view, and report generation.</p>
+                            </div>
+                            <div class="manual-slide">
+                                <div class="slide-icon-container"><user-add-outlined /></div>
+                                <h4>Patient Management</h4>
+                                <p>Add new patients, view their profiles and manage their treatment plans efficiently.</p>
+                            </div>
+                            <div class="manual-slide">
+                                <div class="slide-icon-container"><safety-outlined /></div>
+                                <h4>Risk Assessment</h4>
+                                <p>View and analyze patient risk data with our comprehensive visualization tools.</p>
+                            </div>
+                            <div class="manual-slide">
+                                <div class="slide-icon-container"><file-text-outlined /></div>
+                                <h4>Report Generation</h4>
+                                <p>Create detailed reports with a single click and export them in multiple formats.</p>
+                            </div>
+                        </Carousel>
                     </div>
                 </a-card>
             </a-col>
@@ -91,63 +117,69 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
-import { 
+import { ref, computed, onMounted } from 'vue';
+import {
     CheckOutlined,
     UserOutlined,
     EditOutlined,
     DownOutlined,
     UpOutlined,
     BookOutlined,
-    UploadOutlined
+    UploadOutlined,
+    TeamOutlined,
+    UserAddOutlined,
+    SafetyOutlined,
+    FileTextOutlined
 } from '@ant-design/icons-vue';
+import { Carousel } from 'ant-design-vue';
 import { getUserProfile, updateUserProfile } from '@/api/mockUser';
 import riskQuestionsData from '@/data/formquestions.json';
 
-const userProfile = ref(null); // User profile data
-const isLoaded = ref(false); // Data loading state
-const editableProfile = ref({}); // Editable profile data
-const isEditing = ref(false); // Edit mode state
-const riskQuestions = ref(riskQuestionsData); // Risk assessment questions data
-const questionList = ref([]); // Question list
-const expandedQuestions = ref({}); // 跟踪哪些问题被展开
-const userAnswers = ref({}); // 用户的选择
-const fileInput = ref(null); // 文件上传输入引用
-const avatarSrc = ref(''); // 头像图片源
+const userProfile = ref(null);                              // User profile data
+const isLoaded = ref(false);                                // Data loading state
+const editableProfile = ref({});                            // Editable profile data
+const isEditing = ref(false);                               // Edit mode state
+const riskQuestions = ref(riskQuestionsData);               // Risk assessment questions data
+const questionList = ref([]);                               // Question list
+const expandedQuestions = ref({});                          // Expanded question states
+const userAnswers = ref({});                                // Answers to risk questions
+const fileInput = ref(null);                                // File input reference
+const avatarSrc = ref('');                                  // Avatar source URL
 
-// 检查当前用户角色，用于决定是否显示风险表单
+// Check current user role from localStorage
 const userRole = ref(localStorage.getItem('userRole') || 'user');
 const isPatient = computed(() => userRole.value === 'user');
 
 // Initialize scrolling questions
 const initScrollingQuestions = () => {
-  // 只有患者角色才需要初始化问题列表
+
+  // Only patient has risk assessments
   if (isPatient.value) {
-    // Clear the list
+
+    // Prepare question list
     questionList.value = [];
-    
-    // Use setTimeout to create a small delay to trigger animation reset
     setTimeout(() => {
+
       // Repopulate the question list
       questionList.value = [...riskQuestions.value];
+
     }, 50);
   }
 };
 
-// 切换问题的展开/折叠状态
+// Switch between edit and view modes
 const toggleQuestion = (index) => {
   if (expandedQuestions.value[index]) {
     expandedQuestions.value[index] = false;
   } else {
     expandedQuestions.value[index] = true;
   }
-  // 使用Vue的响应性，确保组件更新
   expandedQuestions.value = {...expandedQuestions.value};
 };
 
-// 选择并保存回答
+// Select and save new answer
 const selectAnswer = (questionIndex, optionIndex, option) => {
-  // 更新用户回答
+  // Update the user answer for the selected question
   userAnswers.value[questionIndex] = {
     questionIndex: questionIndex,
     optionIndex: optionIndex,
@@ -155,11 +187,11 @@ const selectAnswer = (questionIndex, optionIndex, option) => {
     score: option.score
   };
   
-  // 保存更新后的回答到用户配置文件
+  // Save the updated answers to the user profile
   if (userProfile.value) {
     userProfile.value.riskAnswers = userAnswers.value;
     
-    // 保存到localStorage (在实际应用中，这应该是API调用)
+    // Save the updates to localStorage
     const profiles = JSON.parse(localStorage.getItem('mock-user-profiles') || '{}');
     if (profiles[userProfile.value.email]) {
       profiles[userProfile.value.email].riskAnswers = userAnswers.value;
@@ -167,7 +199,7 @@ const selectAnswer = (questionIndex, optionIndex, option) => {
     }
   }
   
-  // 确保问题保持展开状态
+  // Make sure the question is expanded after selection
   expandedQuestions.value[questionIndex] = true;
 };
 
@@ -182,13 +214,17 @@ const fetchUserProfile = async () => {
     // New Google OAuth sign up
     if (!profile || (profile.fullName === "Guest User" && localStorage.getItem('user'))) {
       try {
+
         // Retrieve Google user data
         const googleUser = JSON.parse(localStorage.getItem('user'));
+
         if (googleUser) {
+
           // Create or update user profile in localStorage
           const profiles = JSON.parse(localStorage.getItem('mock-user-profiles')) || {};
           
           if (currentEmail) {
+
             // Create a new user profile
             profiles[currentEmail] = {
               fullName: googleUser.displayName || 'Google User',
@@ -208,25 +244,29 @@ const fetchUserProfile = async () => {
       } catch (err) {
         console.error('Failed to retrieve data from Google', err);
       }
-    }      userProfile.value = profile;
+    }
 
-      // 设置头像源
-      if (profile && profile.avatarSrc) {
-        avatarSrc.value = profile.avatarSrc;
-      }
+    // Use the profile data if available
+    userProfile.value = profile;
+
+    // Set avatar source
+    if (profile && profile.avatarSrc) {
+      avatarSrc.value = profile.avatarSrc;
+    }
       
-      // 只有患者角色才需要初始化风险评估答案
+    // Only patient has risk assessments
     if (isPatient.value) {
-      // 初始化用户回答
+
+      // Initialize risk assessment questions
       if (profile && profile.riskAnswers) {
         userAnswers.value = profile.riskAnswers;
       } else {
-        // 如果用户没有风险评估答案，创建默认答案
-        // (在实际场景中，可能需要从另一个API获取这些数据)
+
+        // Create default risk assessment answers if not present
         userAnswers.value = {};
         riskQuestions.value.forEach((question, index) => {
-          // 为每个问题随机选择一个答案，用于演示
-          // 在实际应用中，这应该是用户真实选择的答案
+          
+          // Randomly select an option for each question
           const randomOptionIndex = Math.floor(Math.random() * question.options.length);
           userAnswers.value[index] = {
             questionIndex: index,
@@ -236,11 +276,11 @@ const fetchUserProfile = async () => {
           };
         });
         
-        // 将回答保存到用户配置文件中
+        // Save the default answers to the user profile
         if (profile) {
           profile.riskAnswers = userAnswers.value;
           
-          // 在实际应用中，这里应该调用API保存用户数据
+          // Update the user profile in localStorage
           const profiles = JSON.parse(localStorage.getItem('mock-user-profiles') || '{}');
           if (profiles[profile.email]) {
             profiles[profile.email].riskAnswers = userAnswers.value;
@@ -250,7 +290,9 @@ const fetchUserProfile = async () => {
       }
     }
     
+    // Initialize editable profile
     isLoaded.value = true;
+    
   } catch (error) {
     console.error('Get user profile failed', error);
     userProfile.value = {
@@ -259,7 +301,7 @@ const fetchUserProfile = async () => {
       email: "guest@example.com"
     };
     
-    // 创建默认风险评估答案
+    // Create default answers
     userAnswers.value = {};
     riskQuestions.value.forEach((question, index) => {
       const randomOptionIndex = Math.floor(Math.random() * question.options.length);
@@ -271,6 +313,7 @@ const fetchUserProfile = async () => {
       };
     });
     
+    // Initialize editable profile with default values
     isLoaded.value = true;
   }
 };
@@ -280,64 +323,68 @@ fetchUserProfile();
 
 // Initialize scrolling questions
 onMounted(() => {
+
   // Add a short delay to ensure DOM rendering is complete before showing animations
   setTimeout(() => {
     initScrollingQuestions();
   }, 100);
+
 });
 
-// 触发文件上传对话框
+// File upload reference
 const triggerFileUpload = () => {
     if (isEditing.value) {
         fileInput.value.click();
     }
 };
 
-// 处理文件上传
+// Handle file upload
 const handleFileUpload = (event) => {
     const file = event.target.files[0];
     if (!file) return;
     
-    // 检查文件类型
+    // Check if the file is an image
     if (!file.type.match('image.*')) {
-        alert('请上传图片文件!');
+        alert('Please upload a valid image file.');
         return;
     }
     
-    // 读取文件为DataURL(base64)
+    // Read file as DataURL (base64)
     const reader = new FileReader();
     reader.onload = (e) => {
         avatarSrc.value = e.target.result;
-        // 将头像添加到可编辑配置文件中
+
+        // Add the avatar source to editable profile
         editableProfile.value.avatarSrc = e.target.result;
+
     };
     reader.readAsDataURL(file);
 };
 
 function toggleEdit() {
-    if (isEditing.value) {        
+    if (isEditing.value) {
+
         // Save logic - use updated API
         const currentEmail = userProfile.value.email;
         updateUserProfile(currentEmail, editableProfile.value)
             .then(updatedProfile => {
                 userProfile.value = updatedProfile;
-                // 如果头像已更新，在非编辑模式下继续显示
+
+                // If avatarSrc has been updated, set it to userProfile
                 if (avatarSrc.value) {
                     userProfile.value.avatarSrc = avatarSrc.value;
                 }
                 
                 // Exit edit mode
                 isEditing.value = false;
-                
-                // Show success message or notification
-                // You can add a toast notification here if needed
-                
+
             })
             .catch(error => {
                 console.error('Failed to update profile', error);
-                // Error notification can be added here
             });
+
     } else {
+
         // Ensure deep copy of user profile and ensure all fields have values instead of undefined
         editableProfile.value = {
             fullName: userProfile.value?.fullName || '',
@@ -374,7 +421,6 @@ function toggleEdit() {
   background-color: #fff;
 }
 
-/* 个人信息卡片样式 */
 .profile-card.user-info {
   padding: 20px;
   text-align: center;
@@ -435,7 +481,6 @@ function toggleEdit() {
   margin-bottom: 10px;
 }
 
-/* 风险表单样式 - 移除了底色 */
 .profile-card.risks-form {
   padding: 24px;
   background-color: #fff;
@@ -490,7 +535,6 @@ function toggleEdit() {
   box-shadow: 0 4px 12px rgba(45, 101, 150, 0.25);
 }
 
-/* Mobile style optimization */
 @media (max-width: 768px) {
   .profile-card {
     margin-bottom: 16px !important;
@@ -584,8 +628,6 @@ function toggleEdit() {
   margin-right: 0;
 }
 
-/* 编辑状态样式已移至相应组件，此处已删除旧样式 */
-
 .loading-container {
   display: flex;
   justify-content: center;
@@ -594,21 +636,19 @@ function toggleEdit() {
   width: 100%;
 }
 
-/* Question list styles */
 .questions-list {
   width: 100%;
   max-height: 300px;
   overflow-y: scroll;
   overflow-x: hidden;
   padding: 5px 0;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-/* Hide scrollbar but keep scrolling functionality */
 .questions-list::-webkit-scrollbar {
   width: 0px;
-  background: transparent; /* Chrome/Safari/Webkit */
+  background: transparent;
   display: none;
 }
 
@@ -687,7 +727,6 @@ function toggleEdit() {
   to { opacity: 1; }
 }
 
-/* 添加滑动渐变效果 */
 .slide-fade-enter-active {
   transition: all 0.3s ease-out;
 }
@@ -762,7 +801,6 @@ function toggleEdit() {
   transform: translate(-50%, -50%);
 }
 
-/* Avatar upload styles */
 .avatar-upload-wrapper {
   position: relative;
   display: inline-block;
@@ -804,7 +842,6 @@ function toggleEdit() {
   font-size: 12px;
 }
 
-/* 卡片入场动画 */
 .animate-card {
   animation: cardEnter 0.6s ease-out forwards;
   opacity: 0;
@@ -824,5 +861,127 @@ function toggleEdit() {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.user-manual-carousel {
+  width: 100%;
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.manual-slide {
+  padding: 30px 20px;
+  height: 240px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 0;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide-icon-container {
+  margin-bottom: 20px;
+  font-size: 52px;
+  color: #2d6596;
+  height: 52px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.85;
+}
+
+.manual-slide h4 {
+  font-size: 26px;
+  color: #2d6596;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+.manual-slide p {
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 90%;
+  margin-bottom: 40px;
+}
+
+:deep(.ant-carousel .slick-dots) {
+  bottom: 20px;
+}
+
+:deep(.ant-carousel .slick-dots li) {
+  margin: 0 4px;
+}
+
+:deep(.ant-carousel .slick-dots li button) {
+  background: rgba(45, 101, 150, 0.3);
+  height: 8px;
+  width: 8px;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+:deep(.ant-carousel .slick-dots li.slick-active button) {
+  background: #2d6596;
+  width: 24px;
+}
+
+:deep(.ant-carousel .slick-prev),
+:deep(.ant-carousel .slick-next) {
+  color: #2d6596;
+  font-size: 18px;
+  z-index: 2;
+}
+
+:deep(.ant-carousel .slick-prev:hover),
+:deep(.ant-carousel .slick-next:hover) {
+  color: #042f56;
+}
+
+:deep(.ant-carousel .slick-slide) {
+  transition: opacity 0.5s ease;
+}
+
+@media (max-width: 768px) {
+  .manual-slide {
+    height: 220px;
+    padding: 20px 15px;
+  }
+  
+  .slide-icon-container {
+    margin-bottom: 15px;
+    font-size: 42px;
+    height: 42px;
+  }
+  
+  .manual-slide h4 {
+    font-size: 22px;
+    margin-bottom: 14px;
+  }
+  
+  .manual-slide p {
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+  
+  :deep(.ant-carousel .slick-dots) {
+    bottom: 15px;
+  }
+}
+
+.clinician-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+}
+
+.profile-card.clinician-info {
+  padding: 0;
+  overflow: hidden;
 }
 </style>
