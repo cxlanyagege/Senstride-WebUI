@@ -1,45 +1,40 @@
 <template>    
     <div v-if="isLoaded" class="profile-tab">
         <h2 class="profile-title">Profile</h2>
-        <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
-            <a-button 
-                :class="['edit-button', 
-                        isEditing && !showCheckmark ? 'primary' : '', 
-                        showCheckmark ? 'checkmark' : '',
-                        isButtonFading ? 'fading' : '']" 
-                @click="toggleEdit">
-                <template v-if="showCheckmark">
-                    <div class="success-circle">
-                        <check-outlined />
-                    </div>
-                </template>
-                <template v-else>
-                    {{ isEditing ? 'Done' : 'Edit' }}
-                </template></a-button>
-        </div>                      
         <a-row :gutter="{ xs: 8, sm: 16, md: 24, lg: 32 }">
-            <!-- 左侧个人信息栏 -->
-            <a-col :xs="24" :sm="24" :md="8" :lg="6" :xl="6">
-                <a-card :bordered="false" class="profile-card user-info" style="margin-bottom: 24px;">
+            <a-col :xs="24" :sm="24" :md="8" :lg="6" :xl="6">                <a-card :bordered="false" class="profile-card user-info" style="margin-bottom: 24px;">
                     <div class="user-avatar-container">
-                        <a-avatar :size="100" class="user-avatar">
+                        <a-avatar :size="100" class="user-avatar" :style="{ minWidth: '100px', minHeight: '100px' }">
                             <template #icon><UserOutlined /></template>
                         </a-avatar>
-                    </div>
-                    <div class="user-info-details">
-                        <h3 class="username">{{ userProfile?.email?.split('@')[0] || 'Username' }}</h3>
-                        <p class="fullname">{{ userProfile?.fullName || 'User' }}</p>
-                        <p class="email">{{ userProfile?.email || 'email@example.com' }}</p>
+                    </div>                    <div class="user-info-details">
+                        <div v-if="!isEditing">
+                            <h3 class="username">{{ userProfile?.email?.split('@')[0] || 'Username' }}</h3>
+                            <p class="fullname">{{ userProfile?.fullName || 'User' }}</p>
+                            <div class="button-container">
+                                <div class="card-edit-icon centered-edit-button" @click="toggleEdit">
+                                    <edit-outlined />
+                                </div>
+                            </div>
+                        </div>
+                        <div v-else class="edit-form">
+                            <a-input 
+                                v-model:value="editableProfile.fullName" 
+                                placeholder="Full Name" 
+                                class="edit-input" 
+                            />
+                            <div class="button-container">
+                                <div class="card-save-icon centered-edit-button" @click="toggleEdit">
+                                    <check-outlined />
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </a-card>
             </a-col>
-            <!-- 右侧内容区 -->
-            <a-col :xs="24" :sm="24" :md="16" :lg="18" :xl="18">
-                <a-card :bordered="false" class="profile-card risks-form" style="margin-bottom: 24px;">
-                    <div class="card-icon">
-                        <AlertOutlined />
-                    </div>                
-                    <h3>Risks Form</h3>
+            <!-- 右侧内容区 -->            <a-col :xs="24" :sm="24" :md="16" :lg="18" :xl="18">
+                <a-card :bordered="false" class="profile-card risks-form" style="margin-bottom: 24px;">                
+                    <h3>Risk Form</h3>
                     <div class="questions-list">
                         <div 
                             v-for="(question, qIndex) in questionList" 
@@ -64,8 +59,8 @@
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { 
     CheckOutlined,
-    AlertOutlined,
-    UserOutlined
+    UserOutlined,
+    EditOutlined
 } from '@ant-design/icons-vue';
 import { getUserProfile, updateUserProfile } from '@/api/mockUser';
 import riskQuestionsData from '@/data/formquestions.json';
@@ -74,8 +69,6 @@ const userProfile = ref(null); // User profile data
 const isLoaded = ref(false); // Data loading state
 const editableProfile = ref({}); // Editable profile data
 const isEditing = ref(false); // Edit mode state
-const showCheckmark = ref(false); // Checkmark visibility state
-const isButtonFading = ref(false); // Button fading state
 const riskQuestions = ref(riskQuestionsData); // Risk assessment questions data
 const questionList = ref([]); // Question list
 
@@ -162,20 +155,12 @@ function toggleEdit() {
             .then(updatedProfile => {
                 userProfile.value = updatedProfile;
                 
-                // First switch to checkmark state, then exit edit mode
-                showCheckmark.value = true;
-                // Immediately exit edit mode
+                // Exit edit mode
                 isEditing.value = false;
                 
-                // Restore to Edit button after 3 seconds
-                setTimeout(() => {
-                    isButtonFading.value = true;
-                    
-                    setTimeout(() => {
-                        showCheckmark.value = false;
-                        isButtonFading.value = false;
-                    }, 300); // Fade out then switch
-                }, 3000); // Show checkmark for 3 seconds
+                // Show success message or notification
+                // You can add a toast notification here if needed
+                
             })
             .catch(error => {
                 console.error('Failed to update profile', error);
@@ -227,15 +212,26 @@ function toggleEdit() {
   display: flex;
   justify-content: center;
   margin-bottom: 16px;
+  width: 100%;
+  overflow: visible;
 }
 
 .user-avatar {
   background-color: #1890ff;
   box-shadow: 0 2px 10px rgba(24, 144, 255, 0.3);
+  aspect-ratio: 1 / 1;
+  border-radius: 50% !important;
+  object-fit: cover;
 }
 
 .user-info-details {
   margin-top: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: 20px;
 }
 
 .user-info-details .username {
@@ -243,17 +239,28 @@ function toggleEdit() {
   font-weight: 600;
   margin-bottom: 8px;
   color: #1890ff;
+  text-align: center;
 }
 
 .user-info-details .fullname {
   font-size: 16px;
   color: #333;
   margin-bottom: 4px;
+  text-align: center;
 }
 
-.user-info-details .email {
-  font-size: 14px;
-  color: #666;
+.edit-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.edit-input {
+  width: 80%;
+  max-width: 250px;
+  margin-bottom: 10px;
 }
 
 /* 风险表单样式 - 移除了底色 */
@@ -267,18 +274,8 @@ function toggleEdit() {
   .profile-card {
     margin-bottom: 16px !important;
   }
-  
-  .profile-card h3 {
+    .profile-card h3 {
     margin-bottom: 12px;
-  }
-  
-  .card-icon {
-    font-size: 24px !important;
-    right: 16px !important;
-  }
-  
-  .profile-card.risks-form .card-icon {
-    top: 24px;
   }
   
   .questions-list {
@@ -288,6 +285,15 @@ function toggleEdit() {
   .question-list-item {
     padding: 8px 12px;
     margin-bottom: 6px;
+  }
+  
+  .user-avatar {
+    width: 80px !important;
+    height: 80px !important;
+    min-width: 80px !important;
+    min-height: 80px !important;
+    line-height: 80px !important;
+    font-size: 28px !important;
   }
 }
 
@@ -301,82 +307,63 @@ function toggleEdit() {
   font-size: 16px;
 }
 
-.card-icon {
+.card-edit-icon, .card-save-icon {
   position: absolute;
-  top: 32px;
-  right: 24px;
-  font-size: 32px;
-  opacity: 0.5;
-  transition: all 0.3s ease;
-  color: rgba(245, 34, 45, 0.8);
+  top: 12px;
+  right: 12px;
+  font-size: 18px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #f0f2f5;
+  color: #1890ff;
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 10;
 }
 
-.profile-card:hover .card-icon {
-  opacity: 0.8;
+.button-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.centered-edit-button {
+  position: static;
+}
+
+.card-edit-icon:hover {
+  background-color: #e6f7ff;
+  transform: rotate(15deg) scale(1.1);
+}
+
+.card-save-icon {
+  background-color: #1890ff;
+  color: white;
+}
+
+.card-save-icon:hover {
+  background-color: #40a9ff;
   transform: scale(1.1);
 }
 
-.profile-card h3,
-.profile-card p {
+.profile-card.risks-form h3,
+.profile-card.risks-form p {
   width: calc(100% - 50px);
   margin-right: 50px;
 }
 
-.edit-button {
-  border: 1px solid #1890ff;
-  color: #1890ff;
-  background-color: white;
-  transition: all 0.3s;
-  opacity: 1;
+.profile-card.user-info h3,
+.profile-card.user-info p {
+  width: 100%;
+  margin-right: 0;
 }
 
-.edit-button:hover {
-  background-color: #1890ff;
-  color: white;
-}
-
-.edit-button.primary {
-  border: none;
-  background-color: #1890ff;
-  color: white;
-}
-
-.edit-button.checkmark {
-  border: none;
-  background-color: transparent;
-  box-shadow: none;
-  padding: 0;
-  margin: 0;
-  min-width: auto;
-  height: auto;
-  top: 0;
-  z-index: 10;
-  overflow: visible;
-}
-
-.edit-button.checkmark:hover {
-  background-color: transparent;
-  color: inherit;
-}
-
-.edit-button.fading {
-  opacity: 0;
-  transition: opacity 0.3s ease-in-out;
-}
-
-.success-circle {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background-color: #52c41a;
-  color: white;
-  box-shadow: 0 2px 8px rgba(82, 196, 26, 0.5);
-  transform: scale(1);
-  transition: transform 0.2s ease;
-}
+/* 编辑状态样式已移至相应组件，此处已删除旧样式 */
 
 .loading-container {
   display: flex;

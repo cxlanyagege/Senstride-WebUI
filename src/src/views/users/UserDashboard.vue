@@ -63,11 +63,6 @@ function showProfile() {
     emit('tabChange', 'profile');
 }
 
-// 返回头像视图
-function backToAvatar() {
-    profileVisible.value = true; // 显示头像视图
-}
-
 // Handle avatar container style
 const avatarContainerStyle = computed(() => {
     return {
