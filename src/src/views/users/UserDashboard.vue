@@ -7,10 +7,10 @@ import {
     WarningOutlined,
     LogoutOutlined,
     MenuOutlined,
-    QuestionCircleOutlined,
     TeamOutlined,
     FileTextOutlined
 } from '@ant-design/icons-vue';
+import webAccessibilityIcon from '@/assets/web_accessibility.svg';
 
 import { getUserProfile } from '@/api/mockUser';
 
@@ -190,7 +190,7 @@ onBeforeUnmount(() => {
             <div class="sidebar-bottom">
                 <div class="bottom-buttons">
                     <a-button type="text" class="bottom-btn accessibility-btn">
-                        <QuestionCircleOutlined />
+                        <img :src="webAccessibilityIcon" alt="Accessibility" class="accessibility-icon" />
                     </a-button>
                     <a-button type="text" class="bottom-btn logout-btn" @click="handleLogoutTab">
                         <LogoutOutlined />
@@ -486,6 +486,12 @@ onBeforeUnmount(() => {
 .bottom-btn:hover {
     background-color: #e4f0f8;
     color: #042f56;
+}
+
+.accessibility-icon {
+    width: 22px;
+    height: 22px;
+    display: inline-block;
 }
 
 .accessibility-btn {
