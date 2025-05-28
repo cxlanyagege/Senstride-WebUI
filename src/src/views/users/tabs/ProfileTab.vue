@@ -105,6 +105,11 @@
                                 <h4>Report Generation</h4>
                                 <p>Create detailed reports with a single click and export them in multiple formats.</p>
                             </div>
+                            <div class="manual-slide">
+                                <div class="slide-icon-container"><book-outlined /></div>
+                                <h4>Need More Information?</h4>
+                                <p>Visit our comprehensive Wiki for detailed documentation: <a href="https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/wiki/User-Manual" target="_blank" class="manual-link">User Manual</a></p>
+                            </div>
                         </Carousel>
                     </div>
                 </a-card>
@@ -906,6 +911,18 @@ function toggleEdit() {
   line-height: 1.6;
   max-width: 90%;
   margin-bottom: 40px;
+}
+
+.manual-link {
+  color: #2d6596;
+  text-decoration: underline;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.manual-link:hover {
+  color: #1e4b72;
+  text-decoration: underline;
 }
 
 :deep(.ant-carousel .slick-dots) {
