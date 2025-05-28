@@ -2,7 +2,7 @@
     <div v-if="isLoaded" class="profile-tab">
         <h2 class="profile-title">Profile</h2>
         <a-row :gutter="{ xs: 8, sm: 16, md: 24, lg: 32 }">
-            <a-col :xs="24" :sm="24" :md="8" :lg="6" :xl="6">                <a-card :bordered="false" class="profile-card user-info" style="margin-bottom: 24px;">                    <div class="user-avatar-container">
+            <a-col :xs="24" :sm="24" :md="8" :lg="6" :xl="6">                <a-card :bordered="false" class="profile-card user-info animate-card" style="margin-bottom: 24px;">                    <div class="user-avatar-container">
                         <div class="avatar-upload-wrapper" :class="{ 'editable': isEditing }">
                             <a-avatar :size="100" class="user-avatar" :style="{ minWidth: '100px', minHeight: '100px' }"
                                 :src="avatarSrc">
@@ -40,9 +40,8 @@
                 </a-card>
             </a-col>            <!-- 右侧内容区 -->            
             <a-col :xs="24" :sm="24" :md="16" :lg="18" :xl="18">
-                <!-- 患者可见的风险评估表单 -->
-                <a-card :bordered="false" class="profile-card risks-form" style="margin-bottom: 24px;" v-if="isPatient">                
-                    <h3>Risk Form</h3>                    
+                <!-- 患者可见的风险评估表单 -->                <a-card :bordered="false" class="profile-card risks-form animate-card animate-delay-1" style="margin-bottom: 24px;" v-if="isPatient">                
+                    <h3>Risk Form</h3>
                     <div class="questions-list">
                         <div 
                             v-for="(question, qIndex) in questionList" 
@@ -75,8 +74,7 @@
                         </div>
                     </div>                </a-card>
                 
-                <!-- 医生/管理员可见的提示信息 -->                
-                <a-card :bordered="false" class="profile-card clinician-info" style="margin-bottom: 24px;" v-else>
+                <!-- 医生/管理员可见的提示信息 -->                  <a-card :bordered="false" class="profile-card clinician-info animate-card animate-delay-1" style="margin-bottom: 24px;" v-else>
                     <div class="clinician-message">
                         <book-outlined class="clinician-icon" />
                         <h3>User Manual</h3>
@@ -804,5 +802,27 @@ function toggleEdit() {
 .upload-text {
   color: white;
   font-size: 12px;
+}
+
+/* 卡片入场动画 */
+.animate-card {
+  animation: cardEnter 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.animate-delay-1 {
+  animation-delay: 0.3s;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 </style>
