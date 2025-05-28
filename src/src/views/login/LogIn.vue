@@ -115,17 +115,25 @@ export default {
         
         // 如果没有指定重定向路径，根据用户角色确定仪表板路径
         if (!redirectPath) {
-          const userRole = response.data.userRole || 'patient';
-          
-          // 根据角色选择不同的仪表板
+          const userRole = response.data.userRole || 'user';
+            // 根据角色选择不同的仪表板
           switch (userRole) {
             case 'clinician':
             case 'admin':
               redirectPath = '/clinician'; // 医生和管理员都进入clinician仪表板
-              break;
-            case 'patient':
+              break;            case 'user':
             default:
-              redirectPath = '/prescreenform'; // Go to prescreen form first
+              // 检查当前用户是否已经填写过风险评估表单
+              const userEmail = this.username + '@example.com'; // 完整的email
+              const userProfiles = JSON.parse(localStorage.getItem('mock-user-profiles') || '{}');
+              const userProfile = userProfiles[userEmail];
+              
+              // 只检查当前用户的风险评估状态
+              if (userProfile && userProfile.riskAnswers) {
+                redirectPath = '/patient'; // 用户已填写过表单，直接进入患者仪表板
+              } else {
+                redirectPath = '/prescreenform'; // 用户未填写过表单，需要先填写风险评估表单
+              }
               break;
           }
         }
