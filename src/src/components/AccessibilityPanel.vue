@@ -13,7 +13,7 @@ const props = defineProps({
 const emit = defineEmits(['update:visible']);
 
 // Font size adjustment value (1-5 scale)
-const fontSize = ref(3); // Default to medium size (3)
+const fontSize = ref(1); // Default to (1)
 
 // Font size adjustment function (currently no actual functionality)
 function onFontSizeChange(value) {
