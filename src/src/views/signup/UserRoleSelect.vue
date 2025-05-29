@@ -53,15 +53,6 @@
           <img :src="adminAvatar" alt="Admin Avatar" class="avatar" />
         </div>
       </div>
-      <div class="button-group">
-        <button
-          class="register-btn"
-          @click="goToRegister"
-          :disabled="!selectedRole"
-        >
-          Next
-        </button>
-      </div>
     </div>
   </div>
 </template>
@@ -88,14 +79,10 @@ export default {
   methods: {
     selectRole(role) {
       this.selectedRole = role;
-    },
-    goToRegister() {
-      if (this.selectedRole) {
-        this.$router.push({
-          name: 'UserRegister',
-          params: { role: this.selectedRole },
-        });
-      }
+      this.$router.push({
+        name: 'UserRegister',
+        params: { role: role },
+      });
     },
   },
 };
@@ -169,6 +156,7 @@ h1 {
   font-family: 'Open Sans', sans-serif;
   background: linear-gradient(90deg, #1E3A8A,rgb(94, 135, 200));
   -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
   margin-bottom: 0.2rem;
 }
@@ -193,6 +181,7 @@ h1 {
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   height: 100%;
   box-sizing: border-box;
+  position: relative;
 }
 
 .role-card:hover {
@@ -210,7 +199,7 @@ h1 {
 .avatar {
   width: 80%;
   aspect-ratio: 1/1;
-  margin-top: 1rem; /* Adjusted margin after reordering */
+  margin-top: 1rem;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #e0e4e8;
@@ -224,41 +213,12 @@ h1 {
 .role-card label {
   font-family: 'Open Sans', sans-serif;
   font-size: 1.5rem;
-  font-weight: bold; /* Bold the label */
+  font-weight: bold;
   background: linear-gradient(90deg, #1E3A8A,rgb(94, 135, 200));
   -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
   cursor: pointer;
-}
-
-.button-group {
-  margin-top: 2rem;
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.register-btn {
-  padding: 0.5rem 10rem; /* Thinner (0.5rem vertical) and 2x wider (10rem horizontal) */
-  font-size: 1.3rem;
-  font-weight: 600;
-  font-family: 'Open Sans', sans-serif;
-  border: none;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  transition: transform 0.2s;
-  background: linear-gradient(90deg, #1E3A8A,rgb(94, 135, 200));
-  color: white;
-}
-
-.register-btn:hover:enabled {
-  transform: scale(1.05);
-}
-
-button:disabled {
-  background: #d0d5dd;
-  color: #6b7280;
-  cursor: not-allowed;
 }
 
 @media (max-width: 768px) {
@@ -298,15 +258,6 @@ button:disabled {
   .role-card label {
     font-size: 1.25rem;
   }
-
-  .button-group {
-    margin-top: 1.5rem;
-  }
-
-  .register-btn {
-    padding: 0.4rem 6rem; /* Adjusted for mobile: thinner and wider */
-    font-size: 1.1rem;
-  }
 }
 
 @media (max-width: 480px) {
@@ -333,10 +284,201 @@ button:disabled {
   .role-card label {
     font-size: 1rem;
   }
+}
 
-  .register-btn {
-    padding: 0.3rem 4rem; /* Further adjusted for very small screens */
+@media screen and (max-width: 900px) {
+  .role-options {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    margin-bottom: 0;
+  }
+  
+  .content-wrapper {
+    max-height: 100vh;
+    height: 100vh;
+    overflow-y: hidden;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .avatar {
+    width: 40%;
+    min-width: 50px;
+    max-width: 80px;
+  }
+  
+  .role-card {
+    max-width: 100%;
+    padding: 0.8rem;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+  }
+
+  .role-card:hover {
+    transform: scale(1.02);
+  }
+  
+  .role-card label {
+    margin-left: 1rem;
+    flex: 1;
+    text-align: left;
+    font-size: 1.2rem;
+  }
+  
+  .role-card::after {
+    content: "→";
+    position: absolute;
+    right: 1rem;
+    font-size: 1.5rem;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+  }
+  
+  .role-card:hover::after {
+    opacity: 1;
+    transform: translateX(5px);
+  }
+  
+  .role-card.selected::after {
+    opacity: 1;
+    content: "✓";
+    color: #4a90e2;
+  }
+  
+  h1 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+  }
+  
+  .senstride-logo-fixed {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+  
+  .subtitle {
+    margin-bottom: 1.5rem;
     font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 900px) and (max-height: 700px) {
+  .role-card {
+    padding: 0.4rem;
+    margin-bottom: 0.3rem;
+  }
+  
+  .content-wrapper {
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+    justify-content: center;
+  }
+  
+  h1 {
+    font-size: 1.3rem;
+    margin-top: 0;
+    margin-bottom: 0.3rem;
+  }
+  
+  .subtitle {
+    font-size: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  
+  .avatar {
+    width: 35%;
+    min-width: 40px;
+    max-width: 60px;
+  }
+  
+  .role-card label {
+    font-size: 0.9rem;
+    margin-left: 0.5rem;
+  }
+  
+  .senstride-logo-fixed {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media screen and (max-width: 900px) and (min-height: 900px) {
+  .content-wrapper {
+    justify-content: center;
+  }
+  
+  .role-options {
+    gap: 1.5rem;
+  }
+  
+  .role-card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 1rem;
+    border-width: 3px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  }
+  
+  .role-card label {
+    font-size: 1.5rem;
+  }
+  
+  .avatar {
+    width: 45%;
+    max-width: 110px;
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .role-card::after {
+    font-size: 1.2rem;
+    right: 0.5rem;
+  }
+  
+  .role-card {
+    padding: 0.5rem;
+    margin-bottom: 0.3rem;
+  }
+  
+  .role-card label {
+    font-size: 0.85rem;
+    margin-left: 0.3rem;
+  }
+  
+  .avatar {
+    width: 30%;
+    min-width: 30px;
+    max-width: 50px;
+  }
+  
+  .content-wrapper {
+    padding: 1rem;
+  }
+  
+  h1 {
+    font-size: 1.2rem;
+  }
+  
+  .subtitle {
+    font-size: 0.7rem;
+    margin-bottom: 0.8rem;
   }
 }
 </style>
