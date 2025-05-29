@@ -877,7 +877,6 @@ function toggleEdit() {
 
 .manual-slide {
   padding: 30px 20px;
-  height: 240px;
   text-align: center;
   background: #ffffff;
   border-radius: 0;

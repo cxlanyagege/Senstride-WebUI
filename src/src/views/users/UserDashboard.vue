@@ -7,10 +7,9 @@ import {
     WarningOutlined,
     LogoutOutlined,
     MenuOutlined,
-    QuestionCircleOutlined,
-    TeamOutlined,
-    FileTextOutlined
+    SettingOutlined
 } from '@ant-design/icons-vue';
+import AccessibilityPanel from '@/components/AccessibilityPanel.vue';
 
 import { getUserProfile } from '@/api/mockUser';
 
@@ -40,6 +39,7 @@ const username = ref('Loading...');
 const sidebarVisible = ref(true);
 const isMobile = ref(false);
 const profileVisible = ref(true); // 控制是否显示头像视图
+const showAccessibilityOptions = ref(false); // 控制是否显示无障碍选项
 
 // Handle sidebar margin based on platform
 const mainContentStyle = computed(() => {
@@ -108,6 +108,11 @@ function handleResize() {
 // Function to toggle sidebar visibility
 function toggleSidebar() {
     sidebarVisible.value = !sidebarVisible.value;
+}
+
+// Function to toggle accessibility options
+function toggleAccessibilityOptions() {
+    showAccessibilityOptions.value = !showAccessibilityOptions.value;
 }
 
 // Function to handle menu item clicks
@@ -186,11 +191,14 @@ onBeforeUnmount(() => {
                 </a-menu-item>
             </a-menu>
             
+            <!-- Use standalone accessibility panel -->
+            <AccessibilityPanel v-model:visible="showAccessibilityOptions" />
+            
             <!-- Bottom buttons -->
             <div class="sidebar-bottom">
                 <div class="bottom-buttons">
-                    <a-button type="text" class="bottom-btn accessibility-btn">
-                        <QuestionCircleOutlined />
+                    <a-button type="text" class="bottom-btn accessibility-btn" @click="toggleAccessibilityOptions">
+                        <SettingOutlined />
                     </a-button>
                     <a-button type="text" class="bottom-btn logout-btn" @click="handleLogoutTab">
                         <LogoutOutlined />
