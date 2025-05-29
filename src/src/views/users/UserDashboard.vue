@@ -7,9 +7,7 @@ import {
     WarningOutlined,
     LogoutOutlined,
     MenuOutlined,
-    QuestionCircleOutlined,
-    TeamOutlined,
-    FileTextOutlined
+    SettingOutlined
 } from '@ant-design/icons-vue';
 import AccessibilityPanel from '@/components/AccessibilityPanel.vue';
 
@@ -200,7 +198,7 @@ onBeforeUnmount(() => {
             <div class="sidebar-bottom">
                 <div class="bottom-buttons">
                     <a-button type="text" class="bottom-btn accessibility-btn" @click="toggleAccessibilityOptions">
-                        <QuestionCircleOutlined />
+                        <SettingOutlined />
                     </a-button>
                     <a-button type="text" class="bottom-btn logout-btn" @click="handleLogoutTab">
                         <LogoutOutlined />
