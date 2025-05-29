@@ -4,10 +4,10 @@ import Antd from 'ant-design-vue'
 import 'ant-design-vue/dist/reset.css'
 import router from './router';
 import "leaflet/dist/leaflet.css";
-
-// createApp(App).mount('#app')
+import { initFontSize } from './services/fontSizeService';
 
 const app = createApp(App);
+initFontSize();    // Initialize font size service
 
 app.use(router)
 app.use(Antd).mount('#app');

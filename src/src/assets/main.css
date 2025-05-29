@@ -1,5 +1,13 @@
 @import './base.css';
 
+html.font-size-initialized * {
+  transition: font-size 0.2s ease;
+}
+
+[data-adjusted-font-size="true"] {
+  font-size: var(--adjusted-font-size) !important;
+}
+
 #app {
   max-width: 1280px;
   margin: 0 auto;

@@ -9,6 +9,7 @@ import PreScreenForm from '@/views/signup/PreScreenForm.vue';
 import { createWebHistory, createRouter } from 'vue-router';
 import MapDashboard from '@/views/map/MapDashboard.vue';
 import OAuthCallBack from '@/views/signup/OAuthCallback.vue';
+import { fontSize, applyFontSize } from '@/services/fontSizeService';
 
 const routes = [
     { path: '/', component: Landing },
@@ -61,6 +62,17 @@ router.beforeEach((to, from, next) => {
         // No authentication required, proceed to the route
         next();
     }
+});
+
+// Re-apply font size after each route change
+router.afterEach(() => {
+  // Delayed a bit to ensure the DOM is updated
+  setTimeout(() => {
+    const savedFontSize = localStorage.getItem('app-font-size');
+    if (savedFontSize) {
+      applyFontSize(parseInt(savedFontSize));
+    }
+  }, 50);
 });
 
 export default router

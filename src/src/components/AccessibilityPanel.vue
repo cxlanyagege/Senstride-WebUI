@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, onMounted, onUnmounted } from 'vue';
+import { fontSize, changeFontSize } from '../services/fontSizeService';
 
 // Define props, including visible property to control panel display
 const props = defineProps({
@@ -12,150 +12,9 @@ const props = defineProps({
 // Define emits, used to update the visible value in parent component
 const emit = defineEmits(['update:visible']);
 
-// Font size adjustment value (1-5 scale)
-const fontSize = ref(1); // Default to (1)
-
-// 需要调整字体大小的选择器列表
-const fontSizeSelectors = [
-  'h2', 'h3', 'h4', 'label', 'p',
-  '.username', '.fullname', '.desc', '.most', '.question-number', '.question-text',
-  '.risk-label', '.risk-level', '.score', '.trend', '.option-item', 
-  '.ant-menu', '.ant-list-item-meta-description', '.ant-notification-notice-with-icon',
-  '.ant-notification-notice-message', '.ant-notification-notice-description',
-  '.ant-typography', '.ant-modal-title', '.ant-modal-body', '.ant-modal-footer', '.ant-table-cell', 
-  '.card-title', '.card-time', '.card-value', '.alert-content',
-  '.risky-stability-badge', '.medium-stability-badge', '.high-stability-badge',
-  '.trend-indicator', 
-  // 添加其他需要调整的元素选择器
-];
-
-// 存储元素原始字体大小的 Map
-const originalFontSizes = new Map();
-
-// 字体缩放因子，表示相对于默认字体大小的缩放比例
-function calculateScaleFactor(value) {
-  const scaleFactors = {
-    1: 1.0,    // 默认大小
-    2: 1.1,    // 稍大
-    3: 1.2,    // 中等
-    4: 1.35,   // 大
-    5: 1.5     // 最大
-  };
-  
-  return scaleFactors[value] || 1.0;
-}
-
-// 获取存储的字体大小设置并应用
-onMounted(() => {
-  // 保存原始字体大小
-  storeOriginalFontSizes();
-  
-  // 恢复用户设置
-  const savedFontSize = localStorage.getItem('app-font-size');
-  if (savedFontSize) {
-    fontSize.value = parseInt(savedFontSize);
-    applyFontSize(fontSize.value);
-  }
-});
-
-// 存储页面上关键元素的原始字体大小
-function storeOriginalFontSizes() {
-  // 使用全局定义的选择器列表
-  
-  // 存储每个元素的原始字体大小
-  fontSizeSelectors.forEach(selector => {
-    document.querySelectorAll(selector).forEach(el => {
-      const key = generateUniqueKey(el);
-      if (!originalFontSizes.has(key)) {
-        const computedStyle = window.getComputedStyle(el);
-        originalFontSizes.set(key, parseFloat(computedStyle.fontSize));
-      }
-    });
-  });
-}
-
-// 为元素生成唯一键，用于在 Map 中存储
-function generateUniqueKey(element) {
-  // 使用元素的选择器路径作为键
-  // 这是一个简化实现，实际使用可能需要更复杂的唯一性保证
-  const path = [];
-  let current = element;
-  
-  while (current && current !== document.body) {
-    let selector = current.tagName.toLowerCase();
-    if (current.id) {
-      selector += `#${current.id}`;
-    } else if (current.className) {
-      selector += `.${current.className.split(' ').join('.')}`;
-    }
-    path.unshift(selector);
-    current = current.parentElement;
-  }
-  
-  return path.join(' > ');
-}
-
-// 监听字体大小变化并应用
-watch(fontSize, (newValue) => {
-  applyFontSize(newValue);
-});
-
-// 使用 JS 应用字体大小调整
-function applyFontSize(value) {
-  const scaleFactor = calculateScaleFactor(value);
-  
-  // 使用 MutationObserver 来监听 DOM 变化，处理动态添加的元素
-  if (!window.fontSizeObserver) {
-    window.fontSizeObserver = new MutationObserver(mutations => {
-      mutations.forEach(mutation => {
-        if (mutation.addedNodes.length) {
-          // 新节点添加，为它们应用字体大小
-          applyFontSizeToElements(document.body, scaleFactor);
-        }
-      });
-    });
-    
-    // 开始观察 DOM 变化
-    window.fontSizeObserver.observe(document.body, { 
-      childList: true, 
-      subtree: true 
-    });
-  }
-  
-  // 应用字体大小到所有现有元素
-  applyFontSizeToElements(document.body, scaleFactor);
-  
-  // 保存用户设置
-  localStorage.setItem('app-font-size', value);
-}
-
-// 为元素及其子元素应用字体大小缩放
-function applyFontSizeToElements(root, scaleFactor) {
-  // 使用全局定义的选择器列表
-  
-  fontSizeSelectors.forEach(selector => {
-    root.querySelectorAll(selector).forEach(el => {
-      const key = generateUniqueKey(el);
-      let originalSize;
-      
-      // 获取原始大小，如果没有存储过则计算并存储
-      if (originalFontSizes.has(key)) {
-        originalSize = originalFontSizes.get(key);
-      } else {
-        const computedStyle = window.getComputedStyle(el);
-        originalSize = parseFloat(computedStyle.fontSize);
-        originalFontSizes.set(key, originalSize);
-      }
-      
-      // 应用缩放后的字体大小
-      el.style.fontSize = `${originalSize * scaleFactor}px`;
-    });
-  });
-}
-
 // Font size adjustment function
 function onFontSizeChange(value) {
-  applyFontSize(value);
+  changeFontSize(value);
 }
 </script>
 
@@ -183,6 +42,8 @@ function onFontSizeChange(value) {
           :max="5" 
           :step="1"
           @change="onFontSizeChange" 
+          @update:value="onFontSizeChange"
+          @input="onFontSizeChange"
           class="font-size-slider" 
         />
         <span class="slider-label large">A</span>
@@ -197,7 +58,7 @@ function onFontSizeChange(value) {
   background-color: #ffffff;
   border-top: 1px solid #e9e9e9;
   position: absolute;
-  bottom: 70px; /* Position just above the bottom buttons */
+  bottom: 70px;
   left: 0;
   right: 0;
   z-index: 10;
@@ -271,7 +132,6 @@ h3 {
   font-weight: bold;
 }
 
-/* Fade in/out animation */
 .fade-enter-active,
 .fade-leave-active {
   transition: all 0.3s ease;
@@ -283,7 +143,6 @@ h3 {
   transform: translateY(20px);
 }
 
-/* 主题切换按钮样式 */
 .theme-controls {
   display: flex;
   justify-content: center;
@@ -324,7 +183,6 @@ h3 {
 </style>
 
 <style>
-/* 全局CSS变量，用于字体大小调整 */
 :root {
   --font-scale-factor: 1;
 }

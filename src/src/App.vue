@@ -1,5 +1,26 @@
 <script setup>
 import { RouterView } from 'vue-router';
+import { onMounted, onUnmounted } from 'vue';
+import { applyFontSize } from './services/fontSizeService';
+
+// Font size service initialization
+onMounted(() => {
+  // Get the saved font size
+  const savedFontSize = localStorage.getItem('app-font-size');
+  if (savedFontSize) {
+    applyFontSize(parseInt(savedFontSize));
+  }
+  
+  // Add CSS indicator
+  document.documentElement.classList.add('font-size-initialized');
+});
+
+onUnmounted(() => {
+  // Clear font size observer
+  if (window.fontSizeObserver) {
+    window.fontSizeObserver.disconnect();
+  }
+});
 </script>
 
 <template>
