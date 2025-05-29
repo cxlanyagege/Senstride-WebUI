@@ -168,11 +168,11 @@ h3 {
 }
 
 .theme-button.light-theme {
-  background-color: #ffffff;
+  background-color: #f0f0f0;
 }
 
 .theme-button.dark-theme {
-  background-color: #f0f0f0;
+  background-color: #ffffff;
 }
 
 .theme-icon {
