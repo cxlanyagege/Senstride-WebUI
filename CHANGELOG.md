@@ -54,3 +54,22 @@
 - 6nd group meeting notes [#91](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108725076&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C91)
 - Sprint 3 planning [#92](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108727788&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C92)
 - Demo video [#93](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108801593&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C93)
+
+## Sprint 3 - May 30, 2025
+
+### Code
+
+### Documentation
+- 4nd industry meeting notes [#118](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?filterQuery=industry&pane=issue&itemId=113046541&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C118)
+- 7nd mentor meeting notes [#119](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?filterQuery=mentor&pane=issue&itemId=113047083&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C119)
+- 8nd mentor meeting notes [#120](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?filterQuery=mentor&pane=issue&itemId=113047102&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C120)
+- 9nd mentor meeting notes [#121](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?filterQuery=mentor&pane=issue&itemId=113047117&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C121)
+- 10nd mentor meeting notes [#122](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?filterQuery=mentor&pane=issue&itemId=113047138&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C122)
+- 7nd group meeting notes
+- 8nd group meeting notes
+- 9nd group meeting notes
+- Sprint 3 retro and review [#125](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=113049182&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C125)
+- Ethics risk management [#123](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=113048576&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C123)
+- Security management [#124](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=113048663&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C124)
+- Sprint 3 code reviews [#114](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=113013192&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C114)
+- Sprint 4 planning [#126](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=113049338&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C126)
