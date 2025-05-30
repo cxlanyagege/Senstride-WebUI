@@ -58,6 +58,14 @@
 ## Sprint 3 - May 30, 2025
 
 ### Code
+- Update profile page [#76](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108716574&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C76) [#112](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/pull/112)
+- New patient dashboard UI and summary [#96](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=110224403&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C96)
+- Admin and clinician filtering page [#77](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108716618&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C77)
+- Iterative map for clinician/admin [#78](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108716644&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C78)
+- Add list of events on patients dashboard [#74](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108716526&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C74)
+- Create summarised view on patient's dashboard [#75](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108716558&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C75)
+- Admin and clinician note taking [#79](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108716664&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C79)
+- 
 
 ### Documentation
 - 4nd industry meeting notes [#118](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?filterQuery=industry&pane=issue&itemId=113046541&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C118)
