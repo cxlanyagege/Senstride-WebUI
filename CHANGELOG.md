@@ -65,7 +65,11 @@
 - Add list of events on patients dashboard [#74](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108716526&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C74)
 - Create summarised view on patient's dashboard [#75](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108716558&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C75)
 - Admin and clinician note taking [#79](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=108716664&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C79)
-- 
+- View patient details for clinician & admin [#102](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/pull/112)
+- Image and video clips [#127](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=113049925&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C127)
+- Accessibility option for user [#113](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/pull/113)
+- Simplify sign up flow
+- Report page for clinician to draft report [#105](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/pull/105)
 
 ### Documentation
 - 4nd industry meeting notes [#118](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?filterQuery=industry&pane=issue&itemId=113046541&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C118)
