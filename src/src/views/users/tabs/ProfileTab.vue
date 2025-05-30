@@ -379,10 +379,11 @@ function toggleEdit() {
                 if (avatarSrc.value) {
                     userProfile.value.avatarSrc = avatarSrc.value;
                 }
-                
-                // Exit edit mode
+                  // Exit edit mode
                 isEditing.value = false;
-
+                
+                // Notify other components of profile update
+                window.dispatchEvent(new CustomEvent('profile-updated'));
             })
             .catch(error => {
                 console.error('Failed to update profile', error);

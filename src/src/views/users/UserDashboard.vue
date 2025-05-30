@@ -84,11 +84,18 @@ function confirmLogout() {
     router.push('/'); // Redirect to the landing page
 }
 
+const userAvatar = ref('');
+
 const fetchUsername = async () => {
   try {
     const currentEmail = localStorage.getItem('currentUserEmail');
     const profile = await getUserProfile(currentEmail);
     username.value = profile.fullName || 'Guest User'; // Fallback to 'Guest User' if fullName is not available
+    
+    // Set user avatar if available
+    if (profile && profile.avatarSrc) {
+      userAvatar.value = profile.avatarSrc;
+    }
   } catch (error) {
     console.error('Get username failed', error);
     username.value = 'Guest User';
@@ -128,14 +135,30 @@ function handleMenuItemClick(key) {
     emit('tabChange', key);
 }
 
+// Handle profile update event
+const handleProfileUpdate = () => {
+  fetchUsername(); // When profile is updated, fetch the latest username
+};
+
 onMounted(() => {
   fetchUsername();
   handleResize();
   window.addEventListener('resize', handleResize);
+  
+  // Handle storage event to update sidebar profile
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'mock-user-profiles') {
+      fetchUsername(); // Refetch username when user profiles are updated
+    }
+  });
+  
+  // Listen for custom profile update event
+  window.addEventListener('profile-updated', handleProfileUpdate);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', handleResize);
+  window.removeEventListener('profile-updated', handleProfileUpdate);
 });
 </script>
 
@@ -158,14 +181,17 @@ onBeforeUnmount(() => {
                 v-if="sidebarVisible"
                 width="220" 
                 theme="light"
-                class="sidebar">            <div class="logo-container" :style="logoContainerStyle">                <transition name="profile-fade" mode="out-in">
-                    <!-- 头像区域 -->
+                class="sidebar">            
+                <div class="logo-container" :style="logoContainerStyle">                
+                    <transition name="profile-fade" mode="out-in">
+                      
+                    <!-- Avatar -->
                     <div v-if="profileVisible" class="avatar-container" @click="showProfile" :style="avatarContainerStyle">                    
-                        <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }">
+                        <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }" :src="userAvatar">
                             <template #icon><UserOutlined /></template>
                         </a-avatar>
                         <div class="username">{{ username }}</div>
-                    </div>                    <!-- 自定义菜单（为了保持与Ant Design菜单一致） -->                    
+                    </div><!-- 自定义菜单（为了保持与Ant Design菜单一致） -->                    
                     <a-menu v-else class="custom-menu profile-menu" :selectedKeys="selectedKeys" theme="light" mode="inline">
                         <!-- 添加上方空白区域 -->
                         <div class="blank-spacer"></div>
