@@ -6,8 +6,8 @@ import {
     HomeOutlined,
     WarningOutlined,
     LogoutOutlined,
-    MenuOutlined,
-    SettingOutlined
+    SettingOutlined,
+    RightOutlined
 } from '@ant-design/icons-vue';
 import AccessibilityPanel from '@/components/AccessibilityPanel.vue';
 
@@ -38,28 +38,34 @@ const router = useRouter();
 const username = ref('Loading...');
 const sidebarVisible = ref(true);
 const isMobile = ref(false);
-const profileVisible = ref(true); // 控制是否显示头像视图
-const showAccessibilityOptions = ref(false); // 控制是否显示无障碍选项
+const profileVisible = ref(true);
+const showAccessibilityOptions = ref(false);
 
 // Handle sidebar margin based on platform
 const mainContentStyle = computed(() => {
   if (!sidebarVisible.value || isMobile.value) {
     return { marginLeft: '0' };
   }
-  return { marginLeft: '220px' };
+  return { marginLeft: '240px' }; // Adjusted to match the new floating sidebar
 });
 
-// 控制logo-container的样式，当切换到Profile时改变背景颜色和高度
+// Handle logo container style
 const logoContainerStyle = computed(() => {
   return {
-    backgroundColor: profileVisible.value ? '#e6e6e6' : 'transparent',
-    height: profileVisible.value ? '200px' : '46px',
+    backgroundColor: profileVisible.value ? '#e4f0f8' : 'transparent',
+    height: profileVisible.value ? (isMobile.value ? '160px' : '180px') : '46px',
+    borderRadius: '8px'
   };
 });
 
 function showProfile() {
-    profileVisible.value = false; // 隐藏头像视图
+    profileVisible.value = false; // Hide avatar view
     selectedKeys.value = ['profile'];
+
+    if (isMobile.value) {
+        sidebarVisible.value = false;
+    }
+    
     emit('tabChange', 'profile');
 }
 
@@ -125,12 +131,17 @@ function toggleAccessibilityOptions() {
 // Function to handle menu item clicks
 function handleMenuItemClick(key) {
     if (key === 'profile') {
-        // 如果当前正在点击Profile，但我们需要保持它的状态
+        // If clicking profile, hide the avatar view
         profileVisible.value = false;
     } else {
-        // 如果点击其他菜单项，则显示头像视图
+        // If clicking other menu items, show the avatar view
         profileVisible.value = true;
     }
+    
+    if (isMobile.value) {
+        sidebarVisible.value = false;
+    }
+    
     selectedKeys.value = [key];
     emit('tabChange', key);
 }
@@ -164,11 +175,13 @@ onBeforeUnmount(() => {
 
 <template>
     <a-layout style="min-height: 100vh">
-        <div class="hamburger-menu" @click="toggleSidebar">
-            <a-button type="primary" shape="circle" size="large">
-                <template #icon><MenuOutlined /></template>
-            </a-button>
-        </div>
+        <transition name="menu-slide">
+            <div class="hamburger-menu" v-if="!sidebarVisible || !isMobile" @click="toggleSidebar">
+                <a-button type="primary" class="menu-button">
+                    <template #icon><RightOutlined class="menu-icon" /></template>
+                </a-button>
+            </div>
+        </transition>
         
         <!-- Overlay for mobile view -->
         <transition name="fade">
@@ -184,14 +197,13 @@ onBeforeUnmount(() => {
                 class="sidebar">            
                 <div class="logo-container" :style="logoContainerStyle">                
                     <transition name="profile-fade" mode="out-in">
-                      
-                    <!-- Avatar -->
+                        <!-- Avatar -->
                     <div v-if="profileVisible" class="avatar-container" @click="showProfile" :style="avatarContainerStyle">                    
-                        <a-avatar :size="{ xs: 24, sm: 32, md: 40, lg: 64, xl: 80, xxl: 100 }" :src="userAvatar">
+                        <a-avatar class="user-avatar" :size="isMobile ? 60 : 80" :src="userAvatar">
                             <template #icon><UserOutlined /></template>
                         </a-avatar>
                         <div class="username">{{ username }}</div>
-                    </div><!-- 自定义菜单（为了保持与Ant Design菜单一致） -->                    
+                    </div>
                     <a-menu v-else class="custom-menu profile-menu" :selectedKeys="selectedKeys" theme="light" mode="inline">
                         <!-- 添加上方空白区域 -->
                         <div class="blank-spacer"></div>
@@ -263,7 +275,7 @@ onBeforeUnmount(() => {
   padding: 0;
   margin: 0;
   overflow: hidden;
-  transition: height 0.4s ease, background-color 0.4s ease;
+  transition: height 0.4s ease, background-color 0.4s ease, border-radius 0.4s ease;
 }
 
 .avatar-container {
@@ -272,6 +284,8 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 12px;
   transition: transform 0.2s ease, opacity 0.2s ease;
+  padding: 16px 0;
+  width: 100%;
 }
 
 .avatar-container:hover {
@@ -279,13 +293,21 @@ onBeforeUnmount(() => {
   opacity: 0.9;
 }
 
+.user-avatar {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
 .username {
   color: #333;
   font-size: 16px;
   font-weight: 500;
+  text-align: center;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* 添加Profile菜单容器样式 */
 .profile-menu {
   width: 100%;
   border-right: none !important;
@@ -298,9 +320,8 @@ onBeforeUnmount(() => {
   align-items: center;
 }
 
-/* 添加Profile按钮上方的空白区域 */
 .blank-spacer {
-  height: 4px;  /* 可调整高度来控制间距大小 */
+  height: 4px;
   width: 100%;
 }
 
@@ -314,7 +335,6 @@ onBeforeUnmount(() => {
   margin-left: 0 !important;
 }
 
-/* Profile菜单项样式调整 */
 :deep(.profile-menu-item) {
   margin-left: 0;
   margin-right: 0;
@@ -393,9 +413,17 @@ onBeforeUnmount(() => {
     display: none;
     position: fixed;
     top: 20px;
-    left: 20px;
+    left: 0;
     z-index: 1000;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    box-shadow: 1px 0 6px rgba(0,0,0,0.12);
+    border-top-right-radius: 50%;
+    border-bottom-right-radius: 50%;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    padding: 0;
+    background-color: #ffffff;
+    animation: slideIn 0.4s ease;
+    line-height: 0;
 }
 
 .sidebar-overlay {
@@ -410,7 +438,7 @@ onBeforeUnmount(() => {
 
 /* Main content wrapper */
 .main-content-wrapper {
-    margin-left: 220px;
+    margin-left: 240px; /* Increased margin to accommodate floating sidebar */
     transition: margin-left 0.3s ease;
 }
 
@@ -419,19 +447,66 @@ onBeforeUnmount(() => {
         display: inline-block;
     }
     
+    .menu-button {
+        border-top-left-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+        border-top-right-radius: 50% !important;
+        border-bottom-right-radius: 50% !important;
+        box-shadow: 2px 0 8px rgba(0,0,0,0.15) !important;
+        margin-left: -4px !important;
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 12px !important;
+        transition: all 0.3s ease !important;
+        padding: 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        background-color: #2d6596 !important;
+        border-color: #2d6596 !important;
+    }
+    
+    .menu-button:hover {
+        transform: translateX(1px) !important;
+        box-shadow: 2px 0 6px rgba(0,0,0,0.15) !important;
+        color: #ffffff !important;
+        background-color: #042f56 !important;
+        border-color: #042f56 !important;
+    }
+    
+    .menu-icon {
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-left: -1px !important;
+    }
+    
     /* No need applying margin when sidebar is hidden */
     .main-content-wrapper {
         margin-left: 0;
     }
     
-    /* When sidebar is visible on mobile, make it fixed */
+    /* When sidebar is visible on mobile, adjust floating style */
     .sidebar {
         position: fixed !important;
-        height: 100vh;
+        height: calc(100vh - 16px);
         z-index: 999;
-        left: 0;
-        top: 0;
-        box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+        left: 8px;
+        top: 8px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        border-radius: 8px;
+        width: 200px !important;
+    }
+    
+    .avatar-container {
+        padding: 12px 0;
+    }
+    
+    .username {
+        font-size: 14px;
     }
 }
 
@@ -447,7 +522,6 @@ onBeforeUnmount(() => {
     transform: translateY(10px);
 }
 
-/* Profile直接渐入渐出动画 */
 .profile-fade-enter-active,
 .profile-fade-leave-active {
     transition: opacity 0.4s ease;
@@ -456,6 +530,28 @@ onBeforeUnmount(() => {
 .profile-fade-enter-from,
 .profile-fade-leave-to {
     opacity: 0;
+}
+
+@keyframes slideIn {
+    from { 
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to { 
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from { 
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to { 
+        transform: translateX(-100%);
+        opacity: 0;
+    }
 }
 
 /* Slide in/out animation for sidebar */
@@ -469,16 +565,26 @@ onBeforeUnmount(() => {
     transform: translateX(-100%);
 }
 
-/* Sidebar fixed style */
+.menu-slide-enter-active {
+    animation: slideIn 0.4s ease;
+}
+
+.menu-slide-leave-active {
+    animation: slideOut 0.3s ease forwards;
+}
+
+/* Sidebar floating style */
 .sidebar {
     position: fixed;
-    height: 100vh;
+    height: calc(100vh - 20px);
     overflow-y: auto;
-    left: 0;
-    top: 0;
+    left: 10px;
+    top: 10px;
     z-index: 999;
     display: flex;
     flex-direction: column;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 /* Extended sidebar */
