@@ -85,3 +85,11 @@
 - Security management [#124](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=113048663&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C124)
 - Sprint 3 code reviews [#114](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=113013192&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C114)
 - Sprint 4 planning [#126](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38/views/1?pane=issue&itemId=113049338&issue=FEIT-COMP90082-2025-SM1%7CSE-RedBack%7C126)
+
+## Sprint 4 - June 13, 2025
+
+### Code
+- Fix issues in sidebar floating button and avatar size [#128](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/pull/128)
+
+### Documentation
+- Finalize Wiki for handover [Home](./docs/Exported_wiki/)
