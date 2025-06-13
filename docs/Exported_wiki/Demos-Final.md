@@ -4,7 +4,7 @@
 [![Demo](https://img.youtube.com/vi/LWcxt1cz0zM/0.jpg)](https://youtu.be/LWcxt1cz0zM)
 
 ## Deployed Website
-[![Landing Page](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/blob/main/docs/img/Screenshot%202025-05-28%20201928.png)](https://cxlanyagege.github.io/)
+[![Landing Page](Screenshot%202025-05-28%20201928.png)](https://cxlanyagege.github.io/)
 
 Link: https://cxlanyagege.github.io/
 

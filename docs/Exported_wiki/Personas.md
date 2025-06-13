@@ -1,14 +1,14 @@
 ## Persona: Patient
 
-![isabella persona](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/blob/main/docs/img/isabella_persona.jpg)
+![isabella persona](isabella_persona.jpg)
 
 ## Persona: Admin
 
-![Baxton persona](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/blob/main/docs/img/baxton_persona.png)
+![Baxton persona](baxton_persona.png)
 
 ## Persona: Clinician
 
-![micheal persona](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/blob/main/docs/img/micheal_persona.jpg)
+![micheal persona](micheal_persona.jpg)
 
 ## Persona: Isabella
 

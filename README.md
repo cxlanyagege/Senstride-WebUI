@@ -24,9 +24,8 @@ The Redback team consists of the following members:
 ```plaintext
 ├── docs/                             # Documentations
 |   ├── Demo_video                    # Prototype and demo during active development
-│   ├── Diagrams/                     # Diagrams of the project
+│   ├── Diagrams/                     # Diagrams of models and prototypes
 │   ├── Export_wiki/                  # Exported GitHub Wiki
-│   ├── img/                          # Images
 │   ├── Research_doc/                 # Research documents
 |   ├── workflow-guideline.md         # Workflow Guideline (Version Control Plan)
 ├── finalpresentation/                # Final presentation slides and demo

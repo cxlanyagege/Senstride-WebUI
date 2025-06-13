@@ -34,4 +34,4 @@ Vue 3
 - **Phase 2:** Development (08/04/2025 - 30/05/2025)
 - **Phase 3:** Testing & Deployment (02/06/2025 - 13/06/2025)
 
-![Dev Journey](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/blob/main/docs/img/dev_journey.jpg)
+![Dev Journey](dev_journey.jpg)

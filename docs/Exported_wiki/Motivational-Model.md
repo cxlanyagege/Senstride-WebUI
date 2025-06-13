@@ -46,4 +46,4 @@ _How should stakeholders feel when interacting with the system?_
 
 ## **Motivational Model**  
 _Based on the above lists, consider creating a simple Motivational Model diagram (e.g., using Miro, Draw.io) to represent the relationships between these elements._  
-![Motivation Model](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/blob/main/docs/img/motivational_model.png)
+![Motivation Model](motivational_model.png)
