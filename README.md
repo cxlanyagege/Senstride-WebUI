@@ -2,6 +2,13 @@
 
 A front-end project which visualizes and analyzes data for fall risk assessment. Designed to support clinicians and researchers in reducing falls among the elderly.
 
+For demonstration of the project, please refer to the following video:
+[Demo Video](https://youtu.be/bgIT1NWHCbk).
+
+If you would like to see the project in action, you can visit the [Live demo](https://cxlanyagege.github.io/).
+
+Refer to our [Wiki](./docs/Exported_wiki/Home) to learn more about the project, including its features, architecture, and development process.
+
 ## Team: SE-Redback
 
 The Redback team consists of the following members:
@@ -16,10 +23,13 @@ The Redback team consists of the following members:
 
 ```plaintext
 ├── docs/                             # Documentations
-|   ├── Demo_video                    # Link to video + note for prototype validation sessions
-│   ├── Export_wiki/                  # Exported Wiki
+|   ├── Demo_video                    # Prototype and demo during active development
+│   ├── Diagrams/                     # Diagrams of the project
+│   ├── Export_wiki/                  # Exported GitHub Wiki
 │   ├── img/                          # Images
+│   ├── Research_doc/                 # Research documents
 |   ├── workflow-guideline.md         # Workflow Guideline (Version Control Plan)
+├── finalpresentation/                # Final presentation slides and demo
 ├── src/                              # Source code
 ├── CHANGELOG.md                      # Updates tracker
 └── README.md
@@ -97,6 +107,7 @@ The mock backend service will run on http://localhost:3000 and handle authentica
 - [**Changelog**](./CHANGELOG.md): View the project's update history.
 - [**Workflow & Version Control**](./docs/workflow-guideline.md): Learn about the team's development workflow.
 - [**GitHub Wiki**](https://github.com/FEIT-COMP90082-2025-SM1/SE-RedBack/wiki): Access detailed documentation and guides.
+  - [**Exported Wiki**](./docs/Export_wiki/): Exported version of the GitHub Wiki for offline access.
 - [**GitHub Project**](https://github.com/orgs/FEIT-COMP90082-2025-SM1/projects/38): Track project progress and tasks.
 
 ## Communication

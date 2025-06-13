@@ -69,17 +69,43 @@ Sprint 3 is the second and lst sprint for development. In this sprint, developer
 
 ### Sprint 4
 
+Sprint 4 is the final sprint for the project. In this sprint, developers should focus on finalising and handover the project to the client.
+
 - [Planning](./Sprint-4-Planning)
 - [Review](./Sprint-4-Review)
 - [Retrospective](./Sprint-4-Retrospective)
+
+## 🌐 Deployment
+
+Demostrations of the system's features and functionalities.
+
+- [Demonstrations](./Demos)  
+
+## 🎤 Presentation
+
+Presentation slides used during the project demonstration.
+
+- [Presentation Slides](./Slides)  
 
 ## 🔍 Code Review
 
 Guidelines and processes for code reviews, including checklists and best practices.
 
 - [Sprint 2](./Code-Review)
-
 - [Sprint 3](./Code-Review-Sprint3)
+
+## 🧐 Testing
+
+Testing strategies, methodologies, and results.
+
+- [Testing](./Testing1)
+
+## 📑 Handover
+
+- [Handover](./Handover)  
+  Final project handover files for the client.
+- [User Manual](./User-Manual)  
+  User manual for non-technical end-users, including patient, clinician and admin.
 
 ## 🏗 Task Management
 

@@ -27,34 +27,34 @@
 
 ## ⚡ Scrum Processes
 
-### Sprint 1
+### ✅ Sprint 1
 
 - [Review](./Sprint-1-Review)
 - [Retrospective](./Sprint-1-Retrospective)
 
-### Sprint 2
+### ✅ Sprint 2
 
 - [Planning](./Sprint-2-Planning)
 - [Review](./Sprint-2-Review)
 - [Retrospective](./Sprint-2-Retrospective)
 
-### Sprint 3
+### ✅ Sprint 3
 
 - [Planning](./Sprint-3-Planning)
 - [Review](./Sprint-3-Review)
 - [Retrospective](./Sprint-3-Retrospective)
 
-### Sprint 4
+### ✅ Sprint 4
 
 - [Planning](./Sprint-4-Planning)
 - [Review](./Sprint-4-Review)
 - [Retrospective](./Sprint-4-Retrospective)
 
-### Deployment
+## 🌐 Deployment
 
 - [Demonstrations](./Demos)
 
-### Presentation
+## 🎤 Presentation
 
 - [Presentation Slides](./Slides)
 
@@ -62,6 +62,15 @@
 
 - [Sprint 2](./Code-Review)
 - [Sprint 3](./Code-Review-Sprint3)
+
+## 🧐 Testing
+
+- [Testing](./Testing1)
+
+## 📑 Handover
+
+- [Handover](./Handover)
+- [User Manual](./User-Manual)
 
 ## 🏗 Task Management
 
