@@ -7,7 +7,7 @@ For demonstration of the project, please refer to the following video:
 
 If you would like to see the project in action, you can visit the [Live demo](https://cxlanyagege.github.io/).
 
-Refer to our [Wiki](./docs/Exported_wiki/Home) to learn more about the project, including its features, architecture, and development process.
+Refer to our [Wiki](./docs/Exported_wiki/Home.md) to learn more about the project, including its features, architecture, and development process.
 
 ## Team: SE-Redback
 
